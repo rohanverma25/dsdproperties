@@ -29,7 +29,8 @@
   "url": "{{ url('/') }}",
   "sameAs": [
     "https://www.google.com/maps?cid=14659186425526983202",
-    "https://www.linkedin.com/in/dheer-singh-416370137/"
+    "https://www.linkedin.com/in/dheer-singh-416370137/",
+    "{{ config('contact.instagram') }}"
   ]
 }
 </script>

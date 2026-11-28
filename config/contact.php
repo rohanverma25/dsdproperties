@@ -24,4 +24,8 @@ return [
     'spaced'  => substr($phone, 0, 5) . ' ' . substr($phone, 5),          // 85950 02933
     'dashed'  => substr($phone, 0, 5) . '-' . substr($phone, 5),          // 85950-02933
     'retired' => $retired,
+
+    // Instagram profile (footer link + Organization schema sameAs). Handle from the user's QR code, 29 Nov 2026.
+    'instagram'        => 'https://www.instagram.com/dsd_properties/',
+    'instagram_handle' => 'dsd_properties',
 ];

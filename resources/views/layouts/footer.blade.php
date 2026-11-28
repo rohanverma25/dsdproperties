@@ -224,6 +224,15 @@
           <p class="ft-ct"><a href="mailto:dheer@dsdproperties.in?subject=Property%20Inquiry&body=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20your%20properties.">dheer@dsdproperties.in</a></p>
         </div>
 
+        @if(config('contact.instagram'))
+        <div class="ft-contact-row">
+          <div class="ft-ci">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <p class="ft-ct"><a href="{{ config('contact.instagram') }}" target="_blank" rel="noopener" aria-label="DSD Properties on Instagram">Instagram &middot; {{ '@' . config('contact.instagram_handle') }}</a></p>
+        </div>
+        @endif
+
         <div style="margin-top:22px;padding:16px;border-radius:10px;background:rgba(0,128,128,.08);border:1px solid rgba(0,128,128,.2);">
           <p style="font-size:10px;color:rgba(255,255,255,.3);margin:0 0 6px;text-transform:uppercase;letter-spacing:1.4px;font-weight:600;">Free Estimate</p>
           <p style="font-size:13px;color:rgba(255,255,255,.5);margin:0 0 12px;line-height:1.55;">Get an instant data-driven valuation for any Lucknow property.</p>

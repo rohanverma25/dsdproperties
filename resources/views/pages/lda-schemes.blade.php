@@ -152,7 +152,7 @@
   },
   "sameAs": [
     "https://www.facebook.com/dsdproperties",
-    "https://www.instagram.com/dsdproperties"
+    "{{ config('contact.instagram') }}"
   ],
   "contactPoint": {
     "@type": "ContactPoint",
