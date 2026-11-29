@@ -45,8 +45,9 @@ return [
         // Random wait between two messages, in seconds.
         'gap_min'     => 90,
         'gap_max'     => 240,
-        // Sending hours (IST). Nothing goes out outside these windows.
-        'windows'     => [['11:00', '13:00'], ['18:30', '20:30']],
+        // Sending hours (IST), e.g. [['11:00', '13:00'], ['18:30', '20:30']].
+        // Empty = no time limit: sending starts as soon as Start is pressed (user, 30 Nov 2026).
+        'windows'     => [],
         // Auto-pause after this many failed sends in a row.
         'max_consecutive_failures' => 3,
         // Auto-pause when this many angry replies ("who is this", "spam") arrive in one day.

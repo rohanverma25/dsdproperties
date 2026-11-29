@@ -86,7 +86,7 @@
         <p class="help mt-3">
             Today (all broadcasts): <b>{{ $today['sent'] }} / {{ $today['limit'] }}</b> sent.
             Limits: {{ implode(' → ', $cfg['daily_ramp']) }} a day, at most {{ $cfg['hourly_cap'] }} an hour,
-            {{ $cfg['gap_min'] / 60 }}–{{ $cfg['gap_max'] / 60 }} min apart, only {{ $windows }} (IST).
+            {{ $cfg['gap_min'] / 60 }}–{{ $cfg['gap_max'] / 60 }} min apart{{ $windows !== '' ? ', only ' . $windows . ' (IST)' : ', any time of day' }}.
             Auto-pause after {{ $cfg['max_consecutive_failures'] }} failures in a row, 10 numbers not on WhatsApp,
             or {{ $cfg['max_angry_per_day'] }} angry replies in a day.
             @if($byDay->isNotEmpty())

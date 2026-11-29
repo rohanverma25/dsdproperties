@@ -191,10 +191,15 @@ class WaBroadcast extends Model
     /** True inside one of the configured sending windows (app timezone, IST). */
     public static function inWindow(?Carbon $at = null): bool
     {
+        $windows = config('whatsapp.broadcast.windows');
+        if (empty($windows)) {
+            return true;
+        }
+
         $at ??= now();
         $hm = $at->format('H:i');
 
-        foreach (config('whatsapp.broadcast.windows') as [$from, $to]) {
+        foreach ($windows as [$from, $to]) {
             if ($hm >= $from && $hm < $to) {
                 return true;
             }
