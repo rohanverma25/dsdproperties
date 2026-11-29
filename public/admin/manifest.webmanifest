@@ -2,7 +2,7 @@
   "name": "DSD Properties — Leads",
   "short_name": "DSD Leads",
   "description": "Follow-up tracker for DSD Properties buyer leads.",
-  "start_url": "/admin/crm/leads",
+  "start_url": "/admin/whatsapp",
   "scope": "/admin/",
   "display": "standalone",
   "orientation": "portrait",

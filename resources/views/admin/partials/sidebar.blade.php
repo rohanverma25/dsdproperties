@@ -7,7 +7,8 @@
             ['label' => 'Follow-ups', 'icon' => 'fa-phone-volume', 'url' => route('admin.crm.leads.index'), 'active' => 'admin/crm*', 'badge' => $crmDue ?: null],
             ['label' => 'All Leads',  'icon' => 'fa-address-book', 'url' => route('admin.crm.leads.all'),   'active' => null],
             ['label' => 'Enquiries',  'icon' => 'fa-inbox',        'url' => route('admin.enquiries.index'), 'active' => 'admin/enquiries*'],
-            ['label' => 'WhatsApp',   'icon' => 'fa-whatsapp',     'url' => route('admin.whatsapp.index'),  'active' => 'admin/whatsapp*', 'badge' => $waUnread ?: null, 'brand' => true],
+            ['label' => 'WhatsApp',   'icon' => 'fa-whatsapp',     'url' => route('admin.whatsapp.index'),  'active' => ['admin/whatsapp', 'admin/whatsapp/chat*', 'admin/whatsapp/settings*', 'admin/whatsapp/connect*'], 'badge' => $waUnread ?: null, 'brand' => true],
+            ['label' => 'Broadcasts', 'icon' => 'fa-tower-broadcast', 'url' => route('admin.whatsapp.broadcasts.index'), 'active' => 'admin/whatsapp/broadcasts*'],
         ]],
         ['group' => 'Content', 'items' => [
             ['label' => 'Notifications', 'icon' => 'fa-bell', 'url' => route('admin.push.index'), 'active' => 'admin/push*'],
@@ -51,7 +52,7 @@
                 </p>
                 <ul class="space-y-1">
                     @foreach($section['items'] as $item)
-                        @php $isActive = $item['active'] && request()->is($item['active']); @endphp
+                        @php $isActive = $item['active'] && request()->is(...(array) $item['active']); @endphp
                         <li>
                             <a href="{{ $item['url'] }}" class="nav-item {{ $isActive ? 'nav-item-active' : '' }}">
                                 <i class="{{ empty($item['brand']) ? 'fa-solid' : 'fa-brands' }} {{ $item['icon'] }}"></i>
