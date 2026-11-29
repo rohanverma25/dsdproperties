@@ -84,7 +84,7 @@
             <div class="bc-stat"><b>{{ $counts['skipped'] }}</b><span>Skipped</span></div>
         </div>
         <p class="help mt-3">
-            Today: <b>{{ $today['sent'] }} / {{ $today['limit'] }}</b> sent.
+            Today (all broadcasts): <b>{{ $today['sent'] }} / {{ $today['limit'] }}</b> sent.
             Limits: {{ implode(' → ', $cfg['daily_ramp']) }} a day, at most {{ $cfg['hourly_cap'] }} an hour,
             {{ $cfg['gap_min'] / 60 }}–{{ $cfg['gap_max'] / 60 }} min apart, only {{ $windows }} (IST).
             Auto-pause after {{ $cfg['max_consecutive_failures'] }} failures in a row, 10 numbers not on WhatsApp,

@@ -80,8 +80,8 @@ class WhatsAppBroadcastController extends Controller
         ];
 
         $today = [
-            'sent'  => $broadcast->recipients()->where('status', 'sent')->where('sent_at', '>=', today())->count(),
-            'limit' => $broadcast->dailyLimit(),
+            'sent'  => WaBroadcast::sentSince(today()),
+            'limit' => WaBroadcast::dailyLimit(),
         ];
 
         $byDay = $broadcast->recipients()
@@ -177,19 +177,24 @@ class WhatsAppBroadcastController extends Controller
                 'Outside sending hours. Next window: ' . $next->format('D H:i') . '.');
         }
 
-        $sentToday = $broadcast->recipients()->where('status', 'sent')->where('sent_at', '>=', today())->count();
-        if ($sentToday >= $broadcast->dailyLimit()) {
-            return $this->reply($broadcast, 'wait', 600, "Today's limit ({$broadcast->dailyLimit()}) reached. Continues tomorrow.");
+        // Daily, hourly and gap limits count every broadcast: they protect the number.
+        $limit = WaBroadcast::dailyLimit();
+        if (WaBroadcast::sentSince(today()) >= $limit) {
+            return $this->reply($broadcast, 'wait', 600, "Today's limit ({$limit}, all broadcasts) reached. Continues tomorrow.");
         }
 
-        $lastHour = $broadcast->recipients()->where('status', 'sent')->where('sent_at', '>=', now()->subHour())->count();
-        if ($lastHour >= $cfg['hourly_cap']) {
+        if (WaBroadcast::sentSince(now()->subHour()) >= $cfg['hourly_cap']) {
             return $this->reply($broadcast, 'wait', 300, "Hourly limit ({$cfg['hourly_cap']}) reached. Waiting.");
         }
 
         $angry = $broadcast->replies(today())->where('kind', 'angry')->count();
         if ($angry >= $cfg['max_angry_per_day']) {
             return $this->pauseFor($broadcast, "Auto-paused: {$angry} angry replies today. Read them before going on.");
+        }
+
+        $lastSent = WaBroadcastRecipient::where('status', 'sent')->max('sent_at');
+        if ($lastSent && now()->diffInSeconds($lastSent) < $cfg['gap_min']) {
+            return $this->reply($broadcast, 'wait', $cfg['gap_min'] - now()->diffInSeconds($lastSent) + 5, 'Another broadcast sent a moment ago. Waiting.');
         }
 
         if (! $this->gateway->isConnected()) {
@@ -307,7 +312,7 @@ class WhatsAppBroadcastController extends Controller
             'wait'    => max(0, $wait),
             'message' => $message,
             'at'      => now()->format('H:i:s'),
-            'sent_today' => $broadcast->recipients()->where('status', 'sent')->where('sent_at', '>=', today())->count(),
+            'sent_today' => WaBroadcast::sentSince(today()),
             'pending'    => $broadcast->recipients()->where('status', 'pending')->count(),
         ])->header('Cache-Control', 'no-store');
     }

@@ -65,8 +65,21 @@ class WaBroadcast extends Model
                     $q->orWhere('body', 'like', '%' . $k . '%');
                 }
             })
-            ->distinct()
-            ->pluck('wa_chat_id');
+            ->get(['wa_chat_id', 'body'])
+            // Only what the customer wrote or the button they pressed counts —
+            // not the "Page: …" URL, which names whatever page they were on.
+            ->filter(function ($m) use ($keywords) {
+                $text = preg_replace('/^\s*Page:.*$/mu', '', (string) $m->body);
+                foreach ($keywords as $k) {
+                    if (mb_stripos($text, $k) !== false) {
+                        return true;
+                    }
+                }
+
+                return false;
+            })
+            ->pluck('wa_chat_id')
+            ->unique();
 
         $ownNumbers = array_filter([
             config('contact.wa'),
@@ -151,18 +164,28 @@ class WaBroadcast extends Model
         ]));
     }
 
-    /** How many may go out today: the ramp step is the number of earlier sending days. */
-    public function dailyLimit(): int
+    /**
+     * How many may go out today, across ALL broadcasts — the limit protects
+     * the one WhatsApp number, not a list. The ramp step is the number of
+     * earlier days anything was broadcast.
+     */
+    public static function dailyLimit(): int
     {
         $ramp = config('whatsapp.broadcast.daily_ramp');
 
-        $earlierDays = $this->recipients()
-            ->whereNotNull('sent_at')
+        $earlierDays = WaBroadcastRecipient::query()
+            ->where('status', 'sent')
             ->where('sent_at', '<', today())
             ->selectRaw('count(distinct date(sent_at)) as d')
             ->value('d');
 
         return $ramp[min((int) $earlierDays, count($ramp) - 1)];
+    }
+
+    /** Broadcast messages sent since a moment, across all broadcasts. */
+    public static function sentSince($since): int
+    {
+        return WaBroadcastRecipient::where('status', 'sent')->where('sent_at', '>=', $since)->count();
     }
 
     /** True inside one of the configured sending windows (app timezone, IST). */
