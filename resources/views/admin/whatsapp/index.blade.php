@@ -86,6 +86,8 @@
                            onclick="this.href = this.href.split('?')[0] + '?_=' + Date.now()"
                            class="text-slate-400 hover:text-brandNavy"
                            title="Export all contacts (CSV)"><i class="fa-solid fa-file-arrow-down"></i></a>
+                        <a href="{{ route('admin.whatsapp.broadcasts.index') }}" class="text-slate-400 hover:text-brandNavy"
+                           title="Broadcasts"><i class="fa-solid fa-bullhorn"></i></a>
                         <a href="{{ route('admin.whatsapp.settings') }}" class="text-slate-400 hover:text-brandNavy"
                            title="Quick replies and labels"><i class="fa-solid fa-gear"></i></a>
                         <a href="{{ route('admin.whatsapp.connect') }}" class="text-slate-400 hover:text-brandNavy"

@@ -890,6 +890,17 @@ Route::prefix('admin/whatsapp')->name('admin.whatsapp.')->group(function () {
 
     Route::post('chat/{chat}/label',   [WhatsAppController::class, 'toggleLabel'])->name('label.toggle');
 
+    // Paced broadcasts to existing chats — one message at a time, limits enforced server-side.
+    Route::get('broadcasts',                         [\App\Http\Controllers\Admin\WhatsAppBroadcastController::class, 'index'])->name('broadcasts.index');
+    Route::get('broadcasts/create',                  [\App\Http\Controllers\Admin\WhatsAppBroadcastController::class, 'create'])->name('broadcasts.create');
+    Route::post('broadcasts',                        [\App\Http\Controllers\Admin\WhatsAppBroadcastController::class, 'store'])->name('broadcasts.store');
+    Route::get('broadcasts/{broadcast}',             [\App\Http\Controllers\Admin\WhatsAppBroadcastController::class, 'show'])->name('broadcasts.show');
+    Route::put('broadcasts/{broadcast}',             [\App\Http\Controllers\Admin\WhatsAppBroadcastController::class, 'update'])->name('broadcasts.update');
+    Route::post('broadcasts/{broadcast}/start',      [\App\Http\Controllers\Admin\WhatsAppBroadcastController::class, 'start'])->name('broadcasts.start');
+    Route::post('broadcasts/{broadcast}/pause',      [\App\Http\Controllers\Admin\WhatsAppBroadcastController::class, 'pause'])->name('broadcasts.pause');
+    Route::post('broadcasts/{broadcast}/send-next',  [\App\Http\Controllers\Admin\WhatsAppBroadcastController::class, 'sendNext'])->name('broadcasts.send-next');
+    Route::post('broadcasts/{broadcast}/recipients/{recipient}/toggle', [\App\Http\Controllers\Admin\WhatsAppBroadcastController::class, 'toggle'])->name('broadcasts.toggle');
+
     // Browser notifications.
     Route::post('push/subscribe',      [WhatsAppController::class, 'subscribePush'])->name('push.subscribe');
     Route::post('push/unsubscribe',    [WhatsAppController::class, 'unsubscribePush'])->name('push.unsubscribe');

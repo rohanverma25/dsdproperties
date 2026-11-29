@@ -33,6 +33,31 @@ return [
     | Generate the pair once with `php artisan whatsapp:vapid` and paste it in.
     | The public key is handed to the browser; the private key never leaves here.
     */
+    /*
+    | Paced broadcasts (/admin/whatsapp/broadcasts). Baileys is not the official
+    | API, so a fast bulk send can get the business number banned. These limits
+    | are enforced on the server for every message, whatever the browser does.
+    */
+    'broadcast' => [
+        // Messages per day: day 1, day 2, then every later day.
+        'daily_ramp'  => [25, 40, 50],
+        'hourly_cap'  => 18,
+        // Random wait between two messages, in seconds.
+        'gap_min'     => 90,
+        'gap_max'     => 240,
+        // Sending hours (IST). Nothing goes out outside these windows.
+        'windows'     => [['11:00', '13:00'], ['18:30', '20:30']],
+        // Auto-pause after this many failed sends in a row.
+        'max_consecutive_failures' => 3,
+        // Auto-pause when this many angry replies ("who is this", "spam") arrive in one day.
+        'max_angry_per_day' => 3,
+        // Chats with any message in this many days are skipped (a live conversation).
+        'skip_active_days' => 7,
+        // Picked at random per message, so no two messages are byte-identical.
+        'greetings'   => ['Hi Sir', 'Hello Sir'],
+        'regards'     => ['Regards', 'Thanks & Regards'],
+    ],
+
     'vapid' => [
         'subject'     => env('WHATSAPP_VAPID_SUBJECT', 'mailto:dheer725@gmail.com'),
         'public_key'  => env('WHATSAPP_VAPID_PUBLIC_KEY', ''),
