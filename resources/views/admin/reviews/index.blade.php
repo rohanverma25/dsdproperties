@@ -27,7 +27,7 @@
     <div class="page-header">
         <div>
             <h4>⭐ Google Reviews</h4>
-            <p class="page-subtitle">Manage the Google reviews displayed on blog articles. Leave tags empty to show a review on <strong>all</strong> pages.</p>
+            <p class="page-subtitle">Tag each review with the topic it talks about. Pages show their topic's reviews first (e.g. IT City posts → IT City reviews), then the untagged ones. Leave tags empty for general reviews that fit <strong>all</strong> pages.</p>
         </div>
     </div>
 

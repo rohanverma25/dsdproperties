@@ -81,19 +81,8 @@ public function show($slug)
                                     ->latest()
                                     ->get();
 
-    // Option A: NULL tags = show on all pages; tagged = show only on matching blog category
-    // Option A: NULL tags = show on all pages; tagged = show only on matching blog category
-    $googleReviews = GoogleReview::active()
-                                 ->when($blog->tag, function ($q) use ($blog) {
-                                     $q->where(function ($inner) use ($blog) {
-                                         $inner->whereNull('tags')
-                                               ->orWhereJsonContains('tags', $blog->tag);
-                                     });
-                                 })
-                                 ->orderByRaw('CASE WHEN tags IS NOT NULL THEN 0 ELSE 1 END ASC')
-                                 ->orderBy('sort_order')
-                                 ->orderByDesc('review_date')
-                                 ->get();
+    // Reviews matched to the post's topic first (scheme, then category), then general ones — see ReviewTopics
+    $googleReviews = \App\Support\ReviewTopics::reviews(\App\Support\ReviewTopics::forBlog($blog));
 
     return view('blogs.show', compact('blog', 'recentBlogs', 'author', 'relatedPosts', 'approvedComments', 'googleReviews'));
 }

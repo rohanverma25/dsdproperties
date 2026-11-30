@@ -7,18 +7,10 @@ use Illuminate\Http\Request;
 
 class GoogleReviewController extends Controller
 {
-    private array $categories = [
-        'Property Law',
-        'Legal Advice',
-        'LDA Scheme Guide',
-        'Buying Tips',
-        'Selling Tips',
-    ];
-
     public function adminIndex()
     {
         $reviews    = GoogleReview::orderBy('sort_order')->orderByDesc('review_date')->get();
-        $categories = $this->categories;
+        $categories = \App\Support\ReviewTopics::TOPICS;
         return view('admin.reviews.index', compact('reviews', 'categories'));
     }
 

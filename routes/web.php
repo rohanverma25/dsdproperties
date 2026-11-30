@@ -286,15 +286,7 @@ Route::get('/how-property-prices-are-calculated-in-lucknow', function () {
     return view('CaseStudies.mapMethodology');
 });
 Route::get('/services/property-verification-lucknow', function () {
-    $googleReviews = \App\Models\GoogleReview::active()
-        ->where(function ($q) {
-            $q->whereNull('tags')
-              ->orWhereJsonContains('tags', 'Legal Advice');
-        })
-        ->orderByRaw('CASE WHEN tags IS NOT NULL THEN 0 ELSE 1 END ASC')
-        ->orderBy('sort_order')
-        ->orderByDesc('review_date')
-        ->get();
+    $googleReviews = \App\Support\ReviewTopics::reviews(\App\Support\ReviewTopics::PAGE_TOPICS['verification']);
     return view('pages.services.property-verification-lucknow', compact('googleReviews'));
 })->name('property.verification');
 
@@ -336,16 +328,7 @@ Route::view('/services/property-registry-noida',        'pages.services.property
 Route::view('/services/property-registry-greater-noida','pages.services.property-registry-greater-noida')->name('services.registry.greater-noida');
 
 Route::get('/services/property-advisory-lucknow', function () {
-    $googleReviews = \App\Models\GoogleReview::active()
-        ->where(function ($q) {
-            $q->whereNull('tags')
-              ->orWhereJsonContains('tags', 'LDA Scheme Guide')
-              ->orWhereJsonContains('tags', 'Buying Tips');
-        })
-        ->orderByRaw('CASE WHEN tags IS NOT NULL THEN 0 ELSE 1 END ASC')
-        ->orderBy('sort_order')
-        ->orderByDesc('review_date')
-        ->get();
+    $googleReviews = \App\Support\ReviewTopics::reviews(\App\Support\ReviewTopics::PAGE_TOPICS['advisory']);
     return view('pages.services.property-advisory', compact('googleReviews'));
 })->name('property.advisory');
 
