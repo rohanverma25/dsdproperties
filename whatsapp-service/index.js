@@ -351,7 +351,8 @@ async function onCallEvent(call) {
     if (!call || call.isGroup) return;
 
     if (call.status === 'offer') {
-        const jid = userJid(call.from);
+        if (call.callerPn) rememberLid(call.from, call.callerPn);
+        const jid = userJid(call.from, call.callerPn);
         if (!jid || (state.me?.id && jidNormalizedUser(state.me.id) === jid)) return;
 
         // A call whose end never reached us must not stay in memory forever.
@@ -540,7 +541,7 @@ async function connect() {
 
             const callLog = readCallLog(msg);
             if (callLog) {
-                const callJid = userJid(jid, msg.key.senderPn ? jidNormalizedUser(msg.key.senderPn) : undefined);
+                const callJid = userJid(jid, altPn(msg.key));
                 if (callJid) {
                     await pushToLaravel('call', {
                         call_id: msg.key.id,
@@ -558,8 +559,8 @@ async function connect() {
             if (read.type === 'unsupported' && !read.body) continue;
 
             // Chats keyed by a privacy id (@lid) carry the real number alongside.
-            if (jid.endsWith('@lid') && msg.key.senderPn) {
-                rememberLid(jidNormalizedUser(jid), jidNormalizedUser(msg.key.senderPn));
+            if (jid.endsWith('@lid') && altPn(msg.key)) {
+                rememberLid(jidNormalizedUser(jid), altPn(msg.key));
             }
             const chatJid = userJid(jid) || jidNormalizedUser(jid);
             if (chatJid.endsWith('@lid')) log('message from ' + chatJid + ' with no known number');
@@ -609,7 +610,7 @@ async function connect() {
 
             await pushToLaravel('status', {
                 wa_message_id: u.key?.id,
-                jid: u.key?.remoteJid ? jidNormalizedUser(u.key.remoteJid) : null,
+                jid: u.key?.remoteJid ? (userJid(u.key.remoteJid, altPn(u.key)) || jidNormalizedUser(u.key.remoteJid)) : null,
                 status: STATUS_NAMES[status] || String(status),
             });
         }
@@ -623,14 +624,23 @@ async function connect() {
         if (lid && jid) rememberLid(jidNormalizedUser(lid), jidNormalizedUser(jid));
     });
 
+    // Baileys 7 keeps its own privacy-id table and announces every new pair.
+    sock.ev.on('lid-mapping.update', ({ lid, pn }) => {
+        if (lid && pn) rememberLid(lid, pn);
+    });
+
     sock.ev.on('contacts.upsert', async (contacts) => {
+        // Baileys 7: id is either form; lid / phoneNumber carry the other one.
         for (const c of contacts) {
-            if (c.lid && c.id?.endsWith('@s.whatsapp.net')) rememberLid(jidNormalizedUser(c.lid), jidNormalizedUser(c.id));
+            const lid = c.id?.endsWith('@lid') ? c.id : c.lid;
+            const pn  = c.id?.endsWith('@s.whatsapp.net') ? c.id : c.phoneNumber;
+            if (lid && pn) rememberLid(lid, pn);
         }
 
         const named = contacts
             .filter((c) => c.id && !isJidGroup(c.id) && (c.name || c.notify || c.verifiedName))
-            .map((c) => ({ jid: jidNormalizedUser(c.id), name: c.name || c.notify || c.verifiedName }));
+            .map((c) => ({ jid: userJid(c.id, c.phoneNumber), name: c.name || c.notify || c.verifiedName }))
+            .filter((c) => c.jid);
 
         for (let i = 0; i < named.length; i += 200) {
             await pushToLaravel('contacts', { contacts: named.slice(i, i + 200) });
@@ -727,6 +737,17 @@ function toNumber(v) {
     return Number(v) || 0;
 }
 
+/**
+ * The phone-number jid WhatsApp sent alongside a privacy-id key, if any.
+ * Baileys 7 calls it remoteJidAlt / participantAlt; 6.7 called it senderPn.
+ */
+function altPn(key) {
+    for (const v of [key?.remoteJidAlt, key?.participantAlt, key?.senderPn]) {
+        if (v && String(v).endsWith('@s.whatsapp.net')) return jidNormalizedUser(v);
+    }
+    return undefined;
+}
+
 /** A one-to-one chat's phone-number jid, or null if we cannot tell the number. */
 function userJid(jid, hintPn) {
     if (!jid || isJidGroup(jid) || jid === 'status@broadcast' || jid.endsWith('@newsletter') || jid.endsWith('@broadcast')) {
@@ -800,10 +821,12 @@ function captureRawHistory(notification) {
     rawHistoryReads.push(read);
 }
 
-async function importHistory({ chats = [], contacts = [], messages = [], syncType, progress }) {
+async function importHistory({ chats = [], contacts = [], messages = [], lidPnMappings = [], syncType, progress }) {
     const pending = rawHistoryReads;
     rawHistoryReads = [];
     await Promise.all(pending);
+
+    for (const m of lidPnMappings) rememberLid(m.lid, m.pn);
 
     for (const c of chats) {
         if (c.lidJid && c.id?.endsWith('@s.whatsapp.net')) rememberLid(jidNormalizedUser(c.lidJid), c.id);
@@ -831,7 +854,7 @@ async function importHistory({ chats = [], contacts = [], messages = [], syncTyp
 
     const messageRows = [];
     for (const msg of messages) {
-        const jid = userJid(msg.key?.remoteJid, msg.key?.senderPn);
+        const jid = userJid(msg.key?.remoteJid, altPn(msg.key));
         if (!jid) {
             historyTotals.skipped += 1;
             continue;
