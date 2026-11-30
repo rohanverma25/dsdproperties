@@ -98,6 +98,84 @@ const state = {
 let sock = null;
 let stopping = false;
 
+/*
+ * What we sent, kept so Baileys can send it again when the other phone asks.
+ *
+ * A phone that cannot decrypt a message (new phone, reinstalled app, a chat
+ * quiet for weeks) sends a retry receipt. Baileys answers it by calling
+ * getMessage(); without a store that returns nothing, the message is never
+ * re-sent and the customer sees "Waiting for this message" for good. Seen on
+ * the first broadcast, 30 Nov 2026: 24 sent, none delivered.
+ *
+ * Kept as encoded protobuf on disk so a gateway restart does not lose it.
+ */
+const SENT_FILE    = path.join(__dirname, 'sent-store.json');
+const SENT_MAX     = 2000;
+const SENT_TTL_MS  = 7 * 24 * 3600 * 1000;
+const sentStore    = new Map();   // id -> { m: base64 proto.Message, at: ms }
+let sentSaveTimer  = null;
+
+function loadSentStore() {
+    try {
+        if (!fs.existsSync(SENT_FILE)) return;
+        const cutoff = Date.now() - SENT_TTL_MS;
+        for (const [id, v] of Object.entries(JSON.parse(fs.readFileSync(SENT_FILE, 'utf8')))) {
+            if (v && v.m && v.at > cutoff) sentStore.set(id, v);
+        }
+        log('sent-store: ' + sentStore.size + ' messages available for retries');
+    } catch (e) {
+        log('could not read sent-store.json:', e.message);
+    }
+}
+
+function saveSentStoreSoon() {
+    if (sentSaveTimer) return;
+    sentSaveTimer = setTimeout(() => {
+        sentSaveTimer = null;
+        try {
+            fs.writeFileSync(SENT_FILE, JSON.stringify(Object.fromEntries(sentStore)));
+        } catch (e) {
+            log('could not save sent-store.json:', e.message);
+        }
+    }, 2000);
+}
+
+function rememberSent(sent) {
+    const id = sent?.key?.id;
+    if (!id || !sent.message) return;
+    try {
+        const m = Buffer.from(proto.Message.encode(sent.message).finish()).toString('base64');
+        sentStore.delete(id);
+        sentStore.set(id, { m, at: Date.now() });
+        while (sentStore.size > SENT_MAX) sentStore.delete(sentStore.keys().next().value);
+        saveSentStoreSoon();
+    } catch (e) {
+        log('could not remember sent message ' + id + ': ' + e.message);
+    }
+}
+
+async function getSentMessage(key) {
+    const v = key?.id ? sentStore.get(key.id) : null;
+    if (!v) {
+        log('retry asked for ' + (key?.id || '?') + ' but it is not in the sent store');
+        return undefined;
+    }
+    log('re-sending ' + key.id + ' to ' + (key.remoteJid || '?') + ' on retry request');
+    return proto.Message.decode(Buffer.from(v.m, 'base64'));
+}
+
+/* How many times each message was re-sent to each device (Baileys CacheStore). */
+const retryCounts = new Map();
+const msgRetryCounterCache = {
+    get: (k) => retryCounts.get(k),
+    set: (k, v) => {
+        retryCounts.set(k, v);
+        if (retryCounts.size > 5000) retryCounts.delete(retryCounts.keys().next().value);
+    },
+    del: (k) => retryCounts.delete(k),
+    flushAll: () => retryCounts.clear(),
+};
+
 /* ---------------------------------------------------------------- helpers */
 
 function log(...args) {
@@ -382,6 +460,10 @@ async function connect() {
             return true;
         },
         generateHighQualityLinkPreview: true,
+        // Answer retry receipts, so a phone that could not decrypt a message
+        // gets it again instead of "Waiting for this message".
+        getMessage: getSentMessage,
+        msgRetryCounterCache,
     });
 
     sock.ev.on('creds.update', saveCreds);
@@ -839,6 +921,7 @@ app.post('/send', async (req, res) => {
         }
 
         const sent = await sock.sendMessage(jid, { text: String(text) });
+        rememberSent(sent);
 
         res.json({
             ok: true,
@@ -885,6 +968,7 @@ app.post('/send-media', upload.single('file'), async (req, res) => {
         }
 
         const sent = await sock.sendMessage(jid, payload);
+        rememberSent(sent);
 
         res.json({
             ok: true,
@@ -1006,6 +1090,7 @@ app.listen(PORT, HOST, () => {
     log('WhatsApp gateway listening on http://' + HOST + ':' + PORT);
     if (!WEBHOOK_URL) log('WARNING: WA_WEBHOOK_URL is empty — inbound messages will be dropped');
     loadLids();
+    loadSentStore();
     connect().catch((e) => log('initial connect failed:', e.message));
 });
 
