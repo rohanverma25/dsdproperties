@@ -5,6 +5,8 @@
 @section('meta_keywords', 'DSD Properties founder, Dheer Singh real estate, Lucknow property consultant, transparent real estate Lucknow, property fraud prevention, AI property valuation')
 
 @push('head')
+{{-- noindex while the page is being reworked (user, 2 Dec 2026). Remove this line + re-add /about to the static sitemap in routes/web.php when done. --}}
+<meta name="robots" content="noindex, nofollow">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

@@ -175,7 +175,7 @@ Route::get('/sitemap-pages.xml', function () {
         ['url' => 'https://dsdproperties.in/lda-demolition-tracker',                     'priority' => '0.8', 'changefreq' => 'weekly'],
         ['url' => 'https://dsdproperties.in/how-property-prices-are-calculated-in-lucknow', 'priority' => '0.6', 'changefreq' => 'monthly'],
         ['url' => 'https://dsdproperties.in/reviews',                                    'priority' => '0.6', 'changefreq' => 'weekly'],
-        ['url' => 'https://dsdproperties.in/about',                                      'priority' => '0.6', 'changefreq' => 'monthly'],
+        // /about is noindex while it is reworked (2 Dec 2026) — put it back here when the noindex comes off.
         ['url' => 'https://dsdproperties.in/author/dheer-singh',                         'priority' => '0.6', 'changefreq' => 'weekly'],
         ['url' => 'https://dsdproperties.in/contact-us',                                 'priority' => '0.6', 'changefreq' => 'monthly'],
     ];
