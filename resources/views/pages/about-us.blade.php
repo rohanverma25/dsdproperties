@@ -434,9 +434,14 @@
                 <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:16px;">
                     When I bought property myself — in my hometown Jaunpur, and then in Lucknow's IT City and Wellness City — I hit the wall every NRI knows: no reliable information, and no one on the ground you can actually trust. I got through it the only way I know how: checking everything like a QA engineer. Every document, every date, every claim.
                 </p>
-                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:0;">
+                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:28px;">
                     Now I bring that same edge-case mindset to your purchase. From verification to registry, checked the way I'd check it with my own money — because I have.
                 </p>
+
+                <a href="https://www.linkedin.com/in/jaiswalkpraveen/" target="_blank" rel="noopener"
+                   style="display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;border:1.5px solid var(--ab-border);font-size:.82rem;font-weight:600;color:var(--ab-t2);text-decoration:none;transition:all .2s;font-family:'Poppins',sans-serif;">
+                    <i class="fab fa-linkedin" style="color:#0077b5;"></i> LinkedIn
+                </a>
             </div>
         </div>
 
