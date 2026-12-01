@@ -2,7 +2,7 @@
 
 @section('title', 'About DSD Properties — Transparent Real Estate Platform in Lucknow')
 @section('meta_description', 'Founded in January 2025 by Dheer Singh, DSD Properties helps Lucknow buyers check a property before they buy. Meet our team and read how we started.')
-@section('meta_keywords', 'DSD Properties founder, Dheer Singh real estate, Lucknow property consultant, transparent real estate Lucknow, property fraud prevention, AI property valuation')
+@section('meta_keywords', 'DSD Properties founder, Dheer Singh real estate, Lucknow property consultant, transparent real estate Lucknow, property fraud prevention, LDA approval check, property verification Lucknow')
 
 @push('head')
 {{-- noindex while the page is being reworked (user, 2 Dec 2026). Remove this line + re-add /about to the static sitemap in routes/web.php when done. --}}
@@ -41,7 +41,7 @@
     "url": "https://www.linkedin.com/in/dheer-singh-416370137/"
   },
   "areaServed": { "@type": "City", "name": "Lucknow", "sameAs": "https://en.wikipedia.org/wiki/Lucknow" },
-  "priceRange": "Free - ₹5000",
+  "priceRange": "₹5000",
   "paymentAccepted": ["Cash", "UPI", "Bank Transfer"],
   "currenciesAccepted": "INR"
 }
@@ -160,7 +160,7 @@
 .ab-founder__img-wrap { position:relative; }
 .ab-founder__img {
     width:100%;border-radius:20px;box-shadow:0 24px 64px rgba(0,0,0,.13);
-    display:block;object-fit:cover;
+    display:block;object-fit:cover;aspect-ratio:1/1;height:auto;
 }
 .ab-founder__badge {
     position:absolute;bottom:-16px;right:-16px;
@@ -307,6 +307,12 @@
 .ab-cta p  { font-size:.92rem;color:rgba(255,255,255,.68);max-width:520px;margin:0 auto 32px;line-height:1.8; }
 </style>
 
+@php
+    $abReviews = config('google_reviews.total');
+    try { $abGuides = \App\Models\BlogPost::where('status', 'published')->count(); } catch (\Throwable $e) { $abGuides = 0; }
+    $abWaPlot = 'https://wa.me/' . config('contact.wa') . '?text=' . rawurlencode('Hi, I want to buy a plot in Lucknow (IT City / Wellness City / Saumitra Vihar).');
+@endphp
+
 {{-- ════════════════════════════════════════
      HERO
 ════════════════════════════════════════ --}}
@@ -317,41 +323,35 @@
 
     <div class="ab-c ab-hero__inner">
         <div class="ab-hero__badge">
-            <span></span> Est. 2025 — Lucknow's Transparent Property Platform
+            <span></span> Est. 2025 · Lucknow
         </div>
 
         <h1 class="ab-hero__h1">
-            Bringing <em>Transparency</em><br>to Lucknow Real Estate
+            We check the property<br><em>before you pay</em>
         </h1>
         <p class="ab-hero__sub">
-            Buying property in Lucknow shouldn't feel like a gamble. At DSD Properties, we give you clear, honest, and data-driven information so you can make the right decision — without stress or confusion.
+            DSD Properties is a small Lucknow team that verifies property papers, helps buyers find legal plots, and explains LDA in plain language.
         </p>
-
-        <div class="ab-hero__cta">
-            <a href="/" class="ab-btn ab-btn--primary">
-                Get Free Property Estimate
-                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-            </a>
-            <a href="/contact-us" class="ab-btn ab-btn--ghost">Schedule Consultation</a>
-        </div>
 
         <div class="ab-hero__stats">
             <div>
-                <div class="ab-hero__stat-val">1<em>yr</em></div>
-                <div class="ab-hero__stat-lbl">In the Market</div>
+                <div class="ab-hero__stat-val">2025</div>
+                <div class="ab-hero__stat-lbl">Started</div>
             </div>
             <div>
-                <div class="ab-hero__stat-val">5<em>k+</em></div>
-                <div class="ab-hero__stat-lbl">Buyers Helped</div>
+                <div class="ab-hero__stat-val">₹5,000</div>
+                <div class="ab-hero__stat-lbl">Fixed verification fee</div>
             </div>
             <div>
-                <div class="ab-hero__stat-val">26<em>+</em></div>
-                <div class="ab-hero__stat-lbl">Areas Covered</div>
+                <div class="ab-hero__stat-val">{{ $abReviews }}<em>+</em></div>
+                <div class="ab-hero__stat-lbl">Google reviews</div>
             </div>
+            @if($abGuides > 0)
             <div>
-                <div class="ab-hero__stat-val">100<em>%</em></div>
-                <div class="ab-hero__stat-lbl">Unbiased Advice</div>
+                <div class="ab-hero__stat-val">{{ $abGuides }}</div>
+                <div class="ab-hero__stat-lbl">Guides published</div>
             </div>
+            @endif
         </div>
     </div>
 
@@ -363,10 +363,110 @@
 </section>
 
 {{-- ════════════════════════════════════════
-     FOUNDER
+     A LITTLE BIT ABOUT US
+════════════════════════════════════════ --}}
+<section class="ab" style="padding:72px 0 40px;background:var(--bg-primary);">
+    <div class="ab-c" style="max-width:760px;">
+        <div class="ab-rv" style="--rd:.05s">
+            <p class="ab-slabel">About Us</p>
+            <h2 class="ab-stitle">A little bit about us</h2>
+            <p style="font-size:.95rem;color:var(--ab-t2);line-height:1.85;margin-bottom:14px;">
+                In Lucknow, a plot can look perfect and still be illegal. The papers may not match the land records, the colony may have no LDA approval, or the project may not be registered with RERA. Most buyers only find out after they have paid.
+            </p>
+            <p style="font-size:.95rem;color:var(--ab-t2);line-height:1.85;margin:0;">
+                We exist to stop that. Before you buy, we check the property's papers and approvals. If you want a plot, we help you find one in a planned, approved scheme. And we write about LDA in simple English so you understand what you are buying.
+            </p>
+        </div>
+    </div>
+</section>
+
+{{-- ════════════════════════════════════════
+     OUR STORY
+════════════════════════════════════════ --}}
+<section class="ab" style="padding:72px 0 80px;background:var(--color-light-teal,#e0f2f1);">
+    <div class="ab-c">
+        <div class="text-center mb-12 ab-rv" style="--rd:.05s;text-align:center;margin-bottom:40px;">
+            <p class="ab-slabel">Our Story</p>
+            <h2 class="ab-stitle">How we started</h2>
+        </div>
+
+        <div class="ab-timeline">
+            <div class="ab-tl-card ab-rv" style="--rd:.1s">
+                <div class="ab-tl-num">1</div>
+                <div>
+                    <h3>Winter 2025</h3>
+                    <p>In January 2025, LDA was demolishing homes across Lucknow. They were houses families had built on plots sold without LDA approval or RERA registration, and many people lost the home they had saved for years to build.</p>
+                    <p style="margin-top:10px;">We kept asking one question: why did nobody check the papers before these families paid? There was no simple way for an ordinary buyer to do it. We saw a chance to help people who had lost their homes find a safe, legal one, and to make sure every new buyer could check a property before buying it. So we started researching how approvals, land records and documents can actually be checked.</p>
+                </div>
+            </div>
+
+            <div class="ab-tl-card ab-rv" style="--rd:.18s">
+                <div class="ab-tl-num">2</div>
+                <div>
+                    <h3>October 2025</h3>
+                    <p>From that research, we launched our <a href="/services/property-verification-lucknow" style="color:var(--ab-teal);font-weight:600;">property verification service</a>. Before you pay, we check the property's papers and approvals and tell you plainly whether it is safe to buy.</p>
+                </div>
+            </div>
+
+            <div class="ab-tl-card ab-rv" style="--rd:.26s">
+                <div class="ab-tl-num">3</div>
+                <div>
+                    <h3>After that</h3>
+                    <p>Talking to buyers, we found that most people know very little about LDA: its schemes, its rules and what an approval actually means. So we started writing about it in plain language, beginning with our guide to <a href="/lda-schemes" style="color:var(--ab-teal);font-weight:600;">LDA schemes</a>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- ════════════════════════════════════════
+     VALUES
 ════════════════════════════════════════ --}}
 <section class="ab" style="padding:80px 0;background:var(--bg-primary);">
     <div class="ab-c">
+        <div class="text-center mb-12 ab-rv" style="--rd:.05s;text-align:center;margin-bottom:40px;">
+            <p class="ab-slabel">What We Believe</p>
+            <h2 class="ab-stitle">Our values</h2>
+        </div>
+
+        <div class="ab-feat-grid" style="max-width:880px;margin:0 auto;">
+            <div class="ab-feat ab-rv" style="--rd:.1s">
+                <div class="ab-feat__ico"><i class="fas fa-search"></i></div>
+                <h3>1. Check before you pay</h3>
+                <p>Every paper, every approval, every claim is checked before money changes hands. Not after.</p>
+            </div>
+
+            <div class="ab-feat ab-rv" style="--rd:.17s">
+                <div class="ab-feat__ico"><i class="fas fa-landmark"></i></div>
+                <h3>2. Official records only</h3>
+                <p>We rely on LDA, RERA and land records, not on what a dealer says or what people have heard.</p>
+            </div>
+
+            <div class="ab-feat ab-rv" style="--rd:.24s">
+                <div class="ab-feat__ico"><i class="fas fa-hand-paper"></i></div>
+                <h3>3. No pressure to buy</h3>
+                <p>If a property is not safe, we tell you to walk away, even when that means no sale for us.</p>
+            </div>
+
+            <div class="ab-feat ab-rv" style="--rd:.31s">
+                <div class="ab-feat__ico"><i class="fas fa-comment-dots"></i></div>
+                <h3>4. Plain language</h3>
+                <p>No jargon. We explain the papers and the rules so you understand them yourself.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- ════════════════════════════════════════
+     MEET THE TEAM
+════════════════════════════════════════ --}}
+<section class="ab" style="padding:80px 0;background:var(--color-light-teal,#e0f2f1);">
+    <div class="ab-c">
+        <div class="text-center mb-12 ab-rv" style="--rd:.05s;text-align:center;margin-bottom:40px;">
+            <p class="ab-slabel">The People</p>
+            <h2 class="ab-stitle">Meet the team</h2>
+        </div>
+
         <div class="ab-founder">
             <div class="ab-founder__img-wrap ab-rv" style="--rd:.05s">
                 {{-- Placeholder: replace with Dheer's photo (images/team/dheer-singh.webp) --}}
@@ -488,195 +588,23 @@
 </section>
 
 {{-- ════════════════════════════════════════
-     ORIGIN STORY
-════════════════════════════════════════ --}}
-<section class="ab" style="padding:80px 0;background:var(--color-light-teal,#e0f2f1);">
-    <div class="ab-c">
-        <div class="text-center mb-12 ab-rv" style="--rd:.05s">
-            <p class="ab-slabel">Our Journey</p>
-            <h2 class="ab-stitle">How We Started</h2>
-            <p class="ab-ssub">DSD Properties started in the winter of 2025, from a problem we saw on Lucknow's streets.</p>
-        </div>
-
-        <div class="ab-timeline">
-            <div class="ab-tl-card ab-rv" style="--rd:.1s">
-                <div class="ab-tl-num">1</div>
-                <div>
-                    <h3>January 2025 — Homes Being Demolished</h3>
-                    <p>That winter, LDA was carrying out demolitions across Lucknow. Homes built on plots that had no LDA approval and no RERA registration were being brought down, and many families lost the house they had saved for years to build.</p>
-                </div>
-            </div>
-
-            <div class="ab-tl-card ab-rv" style="--rd:.18s">
-                <div class="ab-tl-num">2</div>
-                <div>
-                    <h3>Seeing What Was Missing</h3>
-                    <p>We saw a clear need. The families losing their homes needed help finding a safe, legal home, and every new buyer needed a way to check that the property they were about to buy was genuine before paying for it. We started researching how approvals, records and documents can actually be checked.</p>
-                </div>
-            </div>
-
-            <div class="ab-tl-card ab-rv" style="--rd:.26s">
-                <div class="ab-tl-num">3</div>
-                <div>
-                    <h3>October 2025 — Property Verification Launched</h3>
-                    <p>From that research, we launched our <a href="/services/property-verification-lucknow" style="color:var(--ab-teal);font-weight:600;">property verification service</a>: before you buy, we check the property's papers and approvals so you know whether it is safe.</p>
-                </div>
-            </div>
-
-            <div class="ab-tl-card ab-rv" style="--rd:.34s">
-                <div class="ab-tl-num">4</div>
-                <div>
-                    <h3>Writing About LDA</h3>
-                    <p>Talking to buyers, we found that most people know very little about LDA, its schemes and its rules. So we started writing about it, in plain language, so buyers can understand <a href="/lda-schemes" style="color:var(--ab-teal);font-weight:600;">LDA schemes</a> and approvals before they decide.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- ════════════════════════════════════════
-     WHAT WE OFFER
-════════════════════════════════════════ --}}
-<section class="ab" style="padding:80px 0;background:var(--bg-primary);">
-    <div class="ab-c">
-        <div class="text-center mb-12 ab-rv" style="--rd:.05s">
-            <p class="ab-slabel">Our Services</p>
-            <h2 class="ab-stitle">What DSD Properties Offers</h2>
-            <p class="ab-ssub">Clear, practical, and honest information to help you make better property decisions — without confusion or pressure.</p>
-        </div>
-
-        <div class="ab-feat-grid" style="max-width:880px;margin:0 auto;">
-            <div class="ab-feat ab-rv" style="--rd:.1s">
-                <div class="ab-feat__ico"><i class="fas fa-calculator"></i></div>
-                <h3>AI-Powered Property Valuation</h3>
-                <p>Get a realistic idea of property prices based on current market trends in Lucknow — helping you understand whether a deal is fairly priced before you commit.</p>
-            </div>
-
-            <div class="ab-feat ab-rv" style="--rd:.17s">
-                <div class="ab-feat__ico"><i class="fas fa-shield-alt"></i></div>
-                <h3>Property Document Verification</h3>
-                <p>We help you check ownership, approvals, and legal status so you can move forward with confidence — missing one document can cause serious problems later.</p>
-            </div>
-
-            <div class="ab-feat ab-rv" style="--rd:.24s">
-                <div class="ab-feat__ico"><i class="fas fa-newspaper"></i></div>
-                <h3>Market Insights &amp; Blog</h3>
-                <p>Regular, simple insights about the Lucknow real estate market — covering areas, pricing trends, government schemes, and things every buyer should know.</p>
-            </div>
-
-            <div class="ab-feat ab-rv" style="--rd:.31s">
-                <div class="ab-feat__ico"><i class="fas fa-handshake"></i></div>
-                <h3>Free Expert Consultation</h3>
-                <p>Confused about where to invest or what to check? Talk to us directly — we'll guide you based on your needs without pushing you toward any specific property.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- ════════════════════════════════════════
-     MISSION & VISION
-════════════════════════════════════════ --}}
-<section class="ab" style="padding:80px 0;background:var(--color-light-teal,#e0f2f1);">
-    <div class="ab-c">
-        <div class="text-center mb-12 ab-rv" style="--rd:.05s">
-            <p class="ab-slabel">What Drives Us</p>
-            <h2 class="ab-stitle">Mission &amp; Vision</h2>
-        </div>
-
-        <div class="ab-mv-grid">
-            <div class="ab-mv-card ab-mv-card--mission ab-rv" style="--rd:.1s">
-                <div class="ab-mv-head">
-                    <div class="ab-mv-ico ab-mv-ico--mission"><i class="fas fa-bullseye"></i></div>
-                    <h3>Mission</h3>
-                </div>
-                <p>To reduce confusion in Lucknow's real estate market by sharing clear, honest, and practical information that actually helps buyers make better decisions — and avoid costly mistakes.</p>
-            </div>
-
-            <div class="ab-mv-card ab-mv-card--vision ab-rv" style="--rd:.18s">
-                <div class="ab-mv-head">
-                    <div class="ab-mv-ico ab-mv-ico--vision"><i class="fas fa-eye"></i></div>
-                    <h3>Vision</h3>
-                </div>
-                <p>To build a platform that people trust when they think about buying property in Lucknow — a place where guidance is honest, simple, and based on real understanding of the market.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- ════════════════════════════════════════
-     WHY TRUST US
-════════════════════════════════════════ --}}
-<section class="ab" style="padding:80px 0;background:var(--bg-primary);">
-    <div class="ab-c">
-        <div class="text-center mb-12 ab-rv" style="--rd:.05s">
-            <p class="ab-slabel">Why Choose Us</p>
-            <h2 class="ab-stitle">Why Buyers Trust DSD Properties</h2>
-            <p class="ab-ssub">We're different from traditional real estate agents and brokers.</p>
-        </div>
-
-        <div class="ab-why-grid">
-            <div class="ab-why-card ab-rv" style="--rd:.1s">
-                <div class="ab-why-ico"><i class="fas fa-chart-line"></i></div>
-                <h3>Data-Driven Approach</h3>
-                <p>Our insights are based on actual market trends and real observations — not guesswork — so you get a clearer picture before deciding.</p>
-            </div>
-
-            <div class="ab-why-card ab-rv" style="--rd:.17s">
-                <div class="ab-why-ico"><i class="fas fa-ban"></i></div>
-                <h3>Zero Agent Bias</h3>
-                <p>We don't push properties just to close deals. The focus is on helping you make the right decision, even if that means waiting or exploring more options.</p>
-            </div>
-
-            <div class="ab-why-card ab-rv" style="--rd:.24s">
-                <div class="ab-why-ico"><i class="fas fa-sync"></i></div>
-                <h3>Always Updated</h3>
-                <p>The market keeps changing, so we keep updating our content regularly to reflect what's actually happening on the ground in Lucknow.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- ════════════════════════════════════════
-     AREAS WE COVER
-════════════════════════════════════════ --}}
-<section class="ab" style="padding:80px 0;background:var(--color-light-teal,#e0f2f1);">
-    <div class="ab-c">
-        <div class="text-center mb-12 ab-rv" style="--rd:.05s">
-            <p class="ab-slabel">Coverage</p>
-            <h2 class="ab-stitle">Areas We Cover in Lucknow</h2>
-            <p class="ab-ssub">We cover major residential and investment areas across Lucknow — helping buyers understand pricing, growth potential, and ground reality.</p>
-        </div>
-
-        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:860px;margin:0 auto;" class="ab-rv" style="--rd:.1s">
-            @foreach([
-                'Gomti Nagar','Gomti Nagar Extension','Hazratganj','Aliganj','Indira Nagar',
-                'Jankipuram','Mahanagar','Ashiyana','Rajajipuram','Chinhat','Faizabad Road',
-                'Sultanpur Road','Raebareli Road','Kanpur Road','Sitapur Road',
-                'Amar Shaheed Path','Vrindavan Yojna','Sushant Golf City','Mohanlalganj',
-                'Bijnor Road','IIM Road','Kursi Road','Dubagga','Hardoi Road','Malhaur','Deva Road'
-            ] as $area)
-            <span class="ab-area-pill">{{ $area }}</span>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-{{-- ════════════════════════════════════════
      CTA
 ════════════════════════════════════════ --}}
 <section class="ab ab-cta">
     <div class="ab-cta__grid"></div>
     <div class="ab-c ab-cta__inner">
         <div class="ab-rv" style="--rd:.05s">
-            <p class="ab-slabel" style="color:rgba(255,255,255,.5);">Take the Next Step</p>
-            <h2>Ready to Buy Property <em>with Confidence?</em></h2>
-            <p>Get clear property insights and honest guidance for any location in Lucknow. No pressure, no confusing information — just practical help so you can make the right decision.</p>
+            <p class="ab-slabel" style="color:rgba(255,255,255,.5);">Buying in Lucknow?</p>
+            <h2>Check it <em>before you pay</em></h2>
+            <p>Get the property's papers and approvals verified for a fixed ₹5,000, or ask us about plots in IT City, Wellness City and Saumitra Vihar.</p>
             <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-                <a href="/" class="ab-btn ab-btn--primary">
-                    Get Free Property Estimate
+                <a href="/services/property-verification-lucknow" class="ab-btn ab-btn--primary">
+                    Verify a property · ₹5,000
                     <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                 </a>
-                <a href="/contact-us" class="ab-btn ab-btn--ghost">Schedule Free Consultation</a>
+                <a href="{{ $abWaPlot }}" target="_blank" rel="noopener" class="ab-btn ab-btn--ghost">
+                    <i class="fab fa-whatsapp"></i> Looking for a plot?
+                </a>
             </div>
         </div>
     </div>
