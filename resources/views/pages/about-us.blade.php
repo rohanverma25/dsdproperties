@@ -188,7 +188,8 @@
 .ab-founder__role { font-size:.82rem;color:var(--ab-teal);font-weight:600;letter-spacing:.5px;margin-bottom:20px; }
 
 /* ── TIMELINE CARDS ── */
-.ab-timeline { display:flex;flex-direction:column;gap:20px;max-width:800px;margin:0 auto; }
+.ab-timeline { display:flex;flex-direction:column;gap:20px;max-width:860px;margin:0 auto; }
+@media(max-width:640px){ .ab-tl-card{padding:22px 18px} }
 .ab-tl-card {
     display:flex;gap:20px;align-items:flex-start;
     background:var(--ab-card);border:1px solid var(--ab-border);
@@ -392,7 +393,6 @@
 
         <div class="ab-timeline">
             <div class="ab-tl-card ab-rv" style="--rd:.1s">
-                <div class="ab-tl-num">1</div>
                 <div>
                     <h3>Summer 2025</h3>
                     <p>In the summer of 2025, the newspapers carried the same story almost every day: LDA was demolishing homes across Lucknow. They were houses families had built on plots sold without LDA approval or RERA registration, and many people lost the home they had saved for years to build.</p>
@@ -401,7 +401,6 @@
             </div>
 
             <div class="ab-tl-card ab-rv" style="--rd:.18s">
-                <div class="ab-tl-num">2</div>
                 <div>
                     <h3>October 2025</h3>
                     <p>From that research, we launched our <a href="/services/property-verification-lucknow" style="color:var(--ab-teal);font-weight:600;">property verification service</a>, starting in Mohanlalganj tehsil. Before you pay, we check the property's papers and approvals and tell you plainly whether it is safe to buy.</p>
@@ -410,7 +409,6 @@
             </div>
 
             <div class="ab-tl-card ab-rv" style="--rd:.26s">
-                <div class="ab-tl-num">3</div>
                 <div>
                     <h3>February 2026</h3>
                     <p>We noticed that people knew very little about LDA too, and that fraud was being done in LDA's name. So we wrote about LDA's new <a href="/blog/it-city-lucknow-lda-plots-guide-2026" style="color:var(--ab-teal);font-weight:600;">IT City scheme</a>, at a time when there was almost no information about it on the internet. Within a few days, a lot of people were reaching out to us after reading it.</p>
@@ -419,7 +417,6 @@
             </div>
 
             <div class="ab-tl-card ab-rv" style="--rd:.34s">
-                <div class="ab-tl-num">4</div>
                 <div>
                     <h3>Summer 2026</h3>
                     <p>Buyers whose property failed our verification started asking us the obvious next question: "Then which property should I buy?" So we began working with authorised property sellers.</p>
