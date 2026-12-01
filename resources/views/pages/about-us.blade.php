@@ -1,7 +1,7 @@
 @extends('layouts.user-app')
 
 @section('title', 'About DSD Properties — Transparent Real Estate Platform in Lucknow')
-@section('meta_description', 'Founded in January 2025 by Dheer Singh, DSD Properties helps Lucknow buyers check a property before they buy. Meet our team and read how we started.')
+@section('meta_description', 'Founded in 2025 by Dheer Singh, DSD Properties helps Lucknow buyers check a property before they buy. Meet our team and read how we started.')
 @section('meta_keywords', 'DSD Properties founder, Dheer Singh real estate, Lucknow property consultant, transparent real estate Lucknow, property fraud prevention, LDA approval check, property verification Lucknow')
 
 @push('head')
@@ -394,9 +394,9 @@
             <div class="ab-tl-card ab-rv" style="--rd:.1s">
                 <div class="ab-tl-num">1</div>
                 <div>
-                    <h3>Winter 2025</h3>
-                    <p>In January 2025, LDA was demolishing homes across Lucknow. They were houses families had built on plots sold without LDA approval or RERA registration, and many people lost the home they had saved for years to build.</p>
-                    <p style="margin-top:10px;">We kept asking one question: why did nobody check the papers before these families paid? There was no simple way for an ordinary buyer to do it. We saw a chance to help people who had lost their homes find a safe, legal one, and to make sure every new buyer could check a property before buying it. So we started researching how approvals, land records and documents can actually be checked.</p>
+                    <h3>Summer 2025</h3>
+                    <p>In the summer of 2025, the newspapers carried the same story almost every day: LDA was demolishing homes across Lucknow. They were houses families had built on plots sold without LDA approval or RERA registration, and many people lost the home they had saved for years to build.</p>
+                    <p style="margin-top:10px;">Reading those reports every morning, we kept asking one question: why is this happening, and why did nobody check the papers before these families paid? There was no simple way for an ordinary buyer to do it. We saw a chance to help people who had lost their homes find a safe, legal one, and to make sure every new buyer could check a property before buying it. So we started researching how approvals, land records and documents can actually be checked.</p>
                 </div>
             </div>
 
@@ -489,7 +489,7 @@
                     Hi, I'm Dheer Singh, founder of DSD Properties. Before this, I worked as a Senior Software Developer, where I built a strong understanding of data, systems, and solving real-world problems.
                 </p>
                 <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:28px;">
-                    In January 2025, I watched LDA demolish home after home in Lucknow — houses that families had built on plots sold without LDA or RERA approval. DSD Properties started from that winter, with one aim: no buyer should lose their home because nobody checked the papers before they paid.
+                    I read the newspaper every day, and in the summer of 2025 it was full of LDA demolishing home after home in Lucknow — houses that families had built on plots sold without LDA or RERA approval. I kept wondering why this was happening. DSD Properties started from that summer, with one aim: no buyer should lose their home because nobody checked the papers before they paid.
                 </p>
 
                 <div style="display:flex;gap:12px;flex-wrap:wrap;">
@@ -574,7 +574,7 @@
                 <p class="ab-founder__role">Advocate, Revenue &amp; Real Estate Law · Legal Team</p>
 
                 <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:16px;">
-                    Arun Shankar Mishra is an LL.B.-qualified advocate enrolled with the Bar Council of Uttar Pradesh. He practises at the Allahabad High Court, Lucknow Bench, and has more than four years of experience in revenue (rajasv) and real estate law.
+                    Arun Shankar Mishra is an LL.B.-qualified advocate enrolled with the Bar Council of Uttar Pradesh. He practises at the High Court in Lucknow, and has more than four years of experience in revenue (rajasv) and real estate law.
                 </p>
                 <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:16px;">
                     Revenue law is where most land problems in and around Lucknow begin: who the khatauni shows as the owner, whether mutation (dakhil-kharij) has been done, what the land is recorded as, and whether the title passes cleanly from one seller to the next. This is the work Arun does every day.
