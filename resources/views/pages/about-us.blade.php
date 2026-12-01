@@ -1,7 +1,7 @@
 @extends('layouts.user-app')
 
 @section('title', 'About DSD Properties — Transparent Real Estate Platform in Lucknow')
-@section('meta_description', 'Founded by Dheer Singh, DSD Properties brings data-driven transparency to Lucknow real estate. Learn how we started from property fraud frustration to helping thousands make informed decisions.')
+@section('meta_description', 'Founded in January 2025 by Dheer Singh, DSD Properties helps Lucknow buyers check a property before they buy. Meet our team and read how we started.')
 @section('meta_keywords', 'DSD Properties founder, Dheer Singh real estate, Lucknow property consultant, transparent real estate Lucknow, property fraud prevention, AI property valuation')
 
 @push('head')
@@ -33,7 +33,7 @@
   "founder": {
     "@type": "Person",
     "name": "Dheer Singh",
-    "jobTitle": "Founder & Real Estate Consultant",
+    "jobTitle": "Founder & CEO",
     "alumniOf": "APJ Abdul Kalam Technological University",
     "knowsAbout": ["Real Estate", "Property Valuation", "Software Development", "Data Analysis"],
     "url": "https://www.linkedin.com/in/dheer-singh-416370137/"
@@ -49,7 +49,7 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Dheer Singh",
-  "jobTitle": "Founder & Real Estate Consultant at DSD Properties",
+  "jobTitle": "Founder & CEO at DSD Properties",
   "worksFor": { "@type": "Organization", "name": "DSD Properties" },
   "alumniOf": { "@type": "CollegeOrUniversity", "name": "APJ Abdul Kalam Technological University" },
   "knowsAbout": ["Real Estate in Lucknow", "Property Valuation", "RERA Compliance", "LDA Schemes", "Property Documentation"],
@@ -170,6 +170,15 @@
 .ab-founder__badge-ico { width:36px;height:36px;border-radius:10px;background:rgba(0,128,128,.1);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--ab-teal); }
 .ab-founder__badge strong { display:block;font-size:.82rem;font-weight:700;color:var(--ab-t1); }
 .ab-founder__badge span   { font-size:.72rem;color:var(--ab-t3); }
+
+/* photo placeholder until the real photo is uploaded */
+.ab-photo-ph {
+    width:100%;aspect-ratio:1/1;border-radius:20px;box-shadow:0 24px 64px rgba(0,0,0,.13);
+    background:linear-gradient(135deg,#011f4b 0%,#013870 50%,#005f6b 100%);
+    display:flex;align-items:center;justify-content:center;
+    font-size:4.5rem;font-weight:800;color:rgba(255,255,255,.9);letter-spacing:2px;
+}
+.ab-team-sep { max-width:960px;margin:72px auto;border:0;border-top:1px solid var(--ab-border); }
 
 .ab-founder__body p { font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:16px; }
 .ab-founder__body p:last-child { margin-bottom:0; }
@@ -306,7 +315,7 @@
 
     <div class="ab-c ab-hero__inner">
         <div class="ab-hero__badge">
-            <span></span> Est. 2024 — Lucknow's Transparent Property Platform
+            <span></span> Est. 2025 — Lucknow's Transparent Property Platform
         </div>
 
         <h1 class="ab-hero__h1">
@@ -358,9 +367,8 @@
     <div class="ab-c">
         <div class="ab-founder">
             <div class="ab-founder__img-wrap ab-rv" style="--rd:.05s">
-                <img src="{{ asset('images/DSDProperties3.webp') }}"
-                     alt="Dheer Singh — Founder of DSD Properties"
-                     class="ab-founder__img" width="400" height="400" loading="lazy">
+                {{-- Placeholder: replace with Dheer's photo (images/team/dheer-singh.webp) --}}
+                <div class="ab-photo-ph" role="img" aria-label="Dheer Singh — Founder &amp; CEO of DSD Properties">DS</div>
                 <div class="ab-founder__badge">
                     <div class="ab-founder__badge-ico"><i class="fas fa-code"></i></div>
                     <div>
@@ -373,16 +381,13 @@
             <div class="ab-rv" style="--rd:.15s">
                 <p class="ab-slabel">The Founder</p>
                 <h2 class="ab-stitle" style="text-align:left;margin-bottom:4px;">Meet Dheer Singh</h2>
-                <p class="ab-founder__role">Founder &amp; Real Estate Consultant</p>
+                <p class="ab-founder__role">Founder &amp; CEO</p>
 
                 <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:16px;">
                     Hi, I'm Dheer Singh, founder of DSD Properties. Before this, I worked as a Senior Software Developer, where I built a strong understanding of data, systems, and solving real-world problems.
                 </p>
-                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:16px;">
-                    In early 2024, I started looking for a property in Lucknow and experienced first-hand how unstructured the market is. For the same property, I received completely different price quotes from different dealers. Even basic registration costs had no clear explanation.
-                </p>
                 <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:28px;">
-                    That's when I realized — buyers don't lack options, they lack clarity. DSD Properties started from that realization, with a focus on making property buying more transparent and understandable.
+                    In January 2025, I watched LDA demolish home after home in Lucknow — houses that families had built on plots sold without LDA or RERA approval. DSD Properties started from that winter, with one aim: no buyer should lose their home because nobody checked the papers before they paid.
                 </p>
 
                 <div style="display:flex;gap:12px;flex-wrap:wrap;">
@@ -397,6 +402,77 @@
                 </div>
             </div>
         </div>
+
+        <hr class="ab-team-sep">
+
+        {{-- CO-FOUNDER --}}
+        <div class="ab-founder">
+            <div class="ab-founder__img-wrap ab-rv" style="--rd:.05s">
+                <img src="{{ asset('images/team/praveen.webp') }}"
+                     alt="Praveen — Co-Founder, NRI Desk at DSD Properties"
+                     class="ab-founder__img" width="600" height="600" loading="lazy">
+                <div class="ab-founder__badge">
+                    <div class="ab-founder__badge-ico"><i class="fas fa-bug"></i></div>
+                    <div>
+                        <strong>10+ yrs Software QA</strong>
+                        <span>Checks every edge case</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ab-rv" style="--rd:.15s">
+                <p class="ab-slabel">Co-Founder</p>
+                <h2 class="ab-stitle" style="text-align:left;margin-bottom:4px;">Meet Praveen</h2>
+                <p class="ab-founder__role">Co-Founder, NRI Desk</p>
+
+                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:16px;">
+                    I'm Praveen. I've spent over 10 years as a software quality engineer — my job is finding the edge cases that break things before they break you.
+                </p>
+                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:16px;">
+                    I studied in Lucknow, and since then life has taken me through Jaipur, Mumbai, Noida, Abu Dhabi and Dubai. But Lucknow never stopped being home.
+                </p>
+                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:16px;">
+                    When I bought property myself — in my hometown Jaunpur, and then in Lucknow's IT City and Wellness City — I hit the wall every NRI knows: no reliable information, and no one on the ground you can actually trust. I got through it the only way I know how: checking everything like a QA engineer. Every document, every date, every claim.
+                </p>
+                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:0;">
+                    Now I bring that same edge-case mindset to your purchase. From verification to registry, checked the way I'd check it with my own money — because I have.
+                </p>
+            </div>
+        </div>
+
+        <hr class="ab-team-sep">
+
+        {{-- LEGAL --}}
+        <div class="ab-founder">
+            <div class="ab-founder__img-wrap ab-rv" style="--rd:.05s">
+                <img src="{{ asset('images/team/arun-mishra.webp') }}"
+                     alt="Advocate Arun Shankar Mishra — Legal, DSD Properties"
+                     class="ab-founder__img" width="600" height="600" loading="lazy">
+                <div class="ab-founder__badge">
+                    <div class="ab-founder__badge-ico"><i class="fas fa-balance-scale"></i></div>
+                    <div>
+                        <strong>4+ yrs · Revenue Law</strong>
+                        <span>LL.B., Enrolled Advocate</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ab-rv" style="--rd:.15s">
+                <p class="ab-slabel">Legal</p>
+                <h2 class="ab-stitle" style="text-align:left;margin-bottom:4px;">Arun Shankar Mishra</h2>
+                <p class="ab-founder__role">Advocate, Revenue &amp; Real Estate Law · Legal Team</p>
+
+                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:16px;">
+                    Arun Shankar Mishra is an LL.B.-qualified advocate enrolled with the Bar Council of Uttar Pradesh. He practises at the Allahabad High Court, Lucknow Bench, and has more than four years of experience in revenue (rajasv) and real estate law.
+                </p>
+                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:16px;">
+                    Revenue law is where most land problems in and around Lucknow begin: who the khatauni shows as the owner, whether mutation (dakhil-kharij) has been done, what the land is recorded as, and whether the title passes cleanly from one seller to the next. This is the work Arun does every day.
+                </p>
+                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:0;">
+                    He leads the legal side of our <a href="/services/property-verification-lucknow" style="color:var(--ab-teal);font-weight:600;">property verification</a> work, so the papers behind a property are checked by a lawyer who knows land records before you pay.
+                </p>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -408,31 +484,39 @@
         <div class="text-center mb-12 ab-rv" style="--rd:.05s">
             <p class="ab-slabel">Our Journey</p>
             <h2 class="ab-stitle">How We Started</h2>
-            <p class="ab-ssub">Every great business solves a real problem. Here's the one that led to DSD Properties.</p>
+            <p class="ab-ssub">DSD Properties started in the winter of 2025, from a problem we saw on Lucknow's streets.</p>
         </div>
 
         <div class="ab-timeline">
             <div class="ab-tl-card ab-rv" style="--rd:.1s">
                 <div class="ab-tl-num">1</div>
                 <div>
-                    <h3>March 2024 — When the Confusion Started</h3>
-                    <p>While searching for a plot on Raebareli Road, I noticed something unusual. Similar plots had price differences of 8–12 lakh depending on who I asked. Even registration estimates varied wildly. It became impossible to know what the actual price should be.</p>
+                    <h3>January 2025 — Homes Being Demolished</h3>
+                    <p>That winter, LDA was carrying out demolitions across Lucknow. Homes built on plots that had no LDA approval and no RERA registration were being brought down, and many families lost the house they had saved for years to build.</p>
                 </div>
             </div>
 
             <div class="ab-tl-card ab-rv" style="--rd:.18s">
                 <div class="ab-tl-num">2</div>
                 <div>
-                    <h3>April–May 2024 — Understanding the Market</h3>
-                    <p>Instead of relying on random quotes, I started exploring myself. I visited different areas, spoke to buyers, and tried to understand how pricing actually works. One thing became clear — most people end up overpaying simply because they don't have the right information.</p>
+                    <h3>Seeing What Was Missing</h3>
+                    <p>We saw a clear need. The families losing their homes needed help finding a safe, legal home, and every new buyer needed a way to check that the property they were about to buy was genuine before paying for it. We started researching how approvals, records and documents can actually be checked.</p>
                 </div>
             </div>
 
             <div class="ab-tl-card ab-rv" style="--rd:.26s">
                 <div class="ab-tl-num">3</div>
                 <div>
-                    <h3>June 2024 — Starting DSD Properties</h3>
-                    <p>I realized this problem is common for almost every buyer. That's when I decided to build something that could help people get straightforward, unbiased information. DSD Properties started with one aim — making property buying simpler and more transparent for Lucknow buyers.</p>
+                    <h3>October 2025 — Property Verification Launched</h3>
+                    <p>From that research, we launched our <a href="/services/property-verification-lucknow" style="color:var(--ab-teal);font-weight:600;">property verification service</a>: before you buy, we check the property's papers and approvals so you know whether it is safe.</p>
+                </div>
+            </div>
+
+            <div class="ab-tl-card ab-rv" style="--rd:.34s">
+                <div class="ab-tl-num">4</div>
+                <div>
+                    <h3>Writing About LDA</h3>
+                    <p>Talking to buyers, we found that most people know very little about LDA, its schemes and its rules. So we started writing about it, in plain language, so buyers can understand <a href="/lda-schemes" style="color:var(--ab-teal);font-weight:600;">LDA schemes</a> and approvals before they decide.</p>
                 </div>
             </div>
         </div>
