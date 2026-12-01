@@ -58,7 +58,7 @@
       "image": "{{ asset('logo/og-image.webp') }}",
       "description": "Lucknow real estate advisory and property verification firm: LDA scheme guidance, legal verification of plots and flats, registry support for buyers, sellers and NRIs.",
       "telephone": "+91-{{ config('contact.phone') }}",
-      "email": "dheer@dsdproperties.in",
+      "email": "dheer.singh@dsdproperties.in",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "128/LGE Sanjar Gold Complex, Near Kalindi Park, Vrindavan Sector 2",

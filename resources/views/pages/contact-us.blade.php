@@ -522,7 +522,7 @@
           </div>
           <div>
             <div class="ct-c-label">Email</div>
-            <div class="ct-c-value"><a href="mailto:dheer@dsdproperties.in">dheer@dsdproperties.in</a></div>
+            <div class="ct-c-value"><a href="mailto:dheer.singh@dsdproperties.in">dheer.singh@dsdproperties.in</a></div>
           </div>
         </div>
 

@@ -221,7 +221,7 @@
           <div class="ft-ci">
             <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </div>
-          <p class="ft-ct"><a href="mailto:dheer@dsdproperties.in?subject=Property%20Inquiry&body=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20your%20properties.">dheer@dsdproperties.in</a></p>
+          <p class="ft-ct"><a href="mailto:dheer.singh@dsdproperties.in?subject=Property%20Inquiry&body=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20your%20properties.">dheer.singh@dsdproperties.in</a></p>
         </div>
 
         @if(config('contact.instagram'))

@@ -83,7 +83,7 @@
           <h2>7. Contact</h2>
           <p>
             If you have questions about this Cookie Policy, contact
-            <a href="mailto:dheer@dsdproperties.in">dheer@dsdproperties.in</a>.
+            <a href="mailto:dheer.singh@dsdproperties.in">dheer.singh@dsdproperties.in</a>.
           </p>
         </div>
 

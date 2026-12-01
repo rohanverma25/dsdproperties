@@ -100,7 +100,7 @@
           <h2>10. Contact</h2>
           <p>
             For questions about these terms, please contact
-            <a href="mailto:dheer@dsdproperties.in">dheer@dsdproperties.in</a>
+            <a href="mailto:dheer.singh@dsdproperties.in">dheer.singh@dsdproperties.in</a>
             or call <a href="tel:{{ config('contact.tel') }}">{{ config('contact.display') }}</a>.
           </p>
         </div>

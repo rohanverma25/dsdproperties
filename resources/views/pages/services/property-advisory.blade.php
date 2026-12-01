@@ -15,7 +15,7 @@
   "name": "DSD Properties — Property Advisory Lucknow",
   "url": "https://dsdproperties.in/services/property-advisory-lucknow",
   "telephone": "{{ config('contact.tel') }}",
-  "email": "dheer@dsdproperties.in",
+  "email": "dheer.singh@dsdproperties.in",
   "description": "Free property advisory and consulting services in Lucknow. Investment guidance, builder evaluation, negotiation support, legal consultation, and end-to-end advisory for buying property in Lucknow.",
   "areaServed": { "@type": "City", "name": "Lucknow", "addressRegion": "Uttar Pradesh", "addressCountry": "IN" },
   "address": {

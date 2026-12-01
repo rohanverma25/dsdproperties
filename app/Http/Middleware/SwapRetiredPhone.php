@@ -21,8 +21,9 @@ class SwapRetiredPhone
     {
         $response = $next($request);
 
-        $retired = config('contact.retired', []);
-        if (! $retired || $request->is('admin', 'admin/*', 'seller/*', 'api/*')) {
+        $retired       = config('contact.retired', []);
+        $retiredEmails = config('contact.retired_emails', []);
+        if ((! $retired && ! $retiredEmails) || $request->is('admin', 'admin/*', 'seller/*', 'api/*')) {
             return $response;
         }
 
@@ -42,6 +43,9 @@ class SwapRetiredPhone
             $map[$old] = $new;                                                                   // 9554102933
             $map[substr($old, 0, 5) . ' ' . substr($old, 5)] = substr($new, 0, 5) . ' ' . substr($new, 5); // 95541 02933
             $map[substr($old, 0, 5) . '-' . substr($old, 5)] = substr($new, 0, 5) . '-' . substr($new, 5); // 95541-02933
+        }
+        foreach ($retiredEmails as $oldEmail) {
+            $map[$oldEmail] = config('contact.email');                                           // dheer@ → dheer.singh@
         }
 
         $swapped = strtr($content, $map);

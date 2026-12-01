@@ -108,7 +108,7 @@
                     <div class="contact-title">Need Immediate Assistance?</div>
                     <table class="contact-grid" width="100%">
                         <tr class="contact-item"><td>📞 <a href="tel:{{ config('contact.tel') }}">+91 {{ config('contact.phone') }}</a></td></tr>
-                        <tr class="contact-item"><td>📧 <a href="mailto:dheer@dsdproperties.in">dheer@dsdproperties.in</a></td></tr>
+                        <tr class="contact-item"><td>📧 <a href="mailto:dheer.singh@dsdproperties.in">dheer.singh@dsdproperties.in</a></td></tr>
                         <tr class="contact-item"><td>💬 <a href="https://wa.me/{{ config('contact.wa') }}">WhatsApp Us</a></td></tr>
                     </table>
                 </div>

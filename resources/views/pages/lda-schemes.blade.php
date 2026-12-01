@@ -158,7 +158,7 @@
     "@type": "ContactPoint",
     "contactType": "Customer Support",
     "telephone": "{{ config('contact.tel') }}",
-    "email": "dheer@dsdproperties.in",
+    "email": "dheer.singh@dsdproperties.in",
     "areaServed": "IN",
     "availableLanguage": ["en", "hi"]
   },
@@ -182,7 +182,7 @@
   "url": "https://dsdproperties.in",
   "logo": "https://dsdproperties.in/public/images/logo.webp",
   "telephone": "{{ config('contact.tel') }}",
-  "email": "dheer@dsdproperties.in",
+  "email": "dheer.singh@dsdproperties.in",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "128/LGE Sanjar Gold Complex, Near Kalindi Park, Vrindavan Sector 2",

@@ -14,7 +14,7 @@
   "@id": "{{ url('/') }}",
   "url": "{{ url('/') }}",
   "telephone": "+91-{{ config('contact.dashed') }}",
-  "email": "dheer@dsdproperties.in",
+  "email": "dheer.singh@dsdproperties.in",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "128/LGE Sanjar Gold Complex, Near Kalindi Park, Vrindavan Sector 2",
@@ -441,6 +441,10 @@
                 <a href="https://www.linkedin.com/in/jaiswalkpraveen/" target="_blank" rel="noopener"
                    style="display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;border:1.5px solid var(--ab-border);font-size:.82rem;font-weight:600;color:var(--ab-t2);text-decoration:none;transition:all .2s;font-family:'Poppins',sans-serif;">
                     <i class="fab fa-linkedin" style="color:#0077b5;"></i> LinkedIn
+                </a>
+                <a href="mailto:praveen@dsdproperties.in"
+                   style="display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;border:1.5px solid var(--ab-border);font-size:.82rem;font-weight:600;color:var(--ab-t2);text-decoration:none;transition:all .2s;font-family:'Poppins',sans-serif;margin:8px 0 0 8px;">
+                    <i class="fas fa-envelope" style="color:#0f766e;"></i> praveen@dsdproperties.in
                 </a>
             </div>
         </div>

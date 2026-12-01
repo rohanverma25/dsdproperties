@@ -21,7 +21,7 @@
   },
   "telephone": "+91-{{ config('contact.phone') }}",
   "url": "https://dsdproperties.in",
-  "email": "dheer@dsdproperties.in",
+  "email": "dheer.singh@dsdproperties.in",
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "5.0",

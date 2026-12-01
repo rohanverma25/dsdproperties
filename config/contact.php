@@ -25,6 +25,11 @@ return [
     'dashed'  => substr($phone, 0, 5) . '-' . substr($phone, 5),          // 85950-02933
     'retired' => $retired,
 
+    // Public business email. Old addresses in $retired_emails are swapped for it
+    // in DB content on public pages by the same middleware (changed 2 Dec 2026).
+    'email'          => 'dheer.singh@dsdproperties.in',
+    'retired_emails' => ['dheer@dsdproperties.in'],
+
     // Instagram profile (footer link + Organization schema sameAs). Handle from the user's QR code, 29 Nov 2026.
     'instagram'        => 'https://www.instagram.com/dsd_properties/',
     'instagram_handle' => 'dsd_properties',

@@ -63,7 +63,7 @@ $faqs = [
   "name": "DSD Properties",
   "url": "https://dsdproperties.in",
   "telephone": "+91-{{ config('contact.phone') }}",
-  "email": "dheer@dsdproperties.in",
+  "email": "dheer.singh@dsdproperties.in",
   "image": "https://dsdproperties.in/images/logo.webp",
   "logo": "https://dsdproperties.in/images/logo.webp",
   "priceRange": "₹5000-₹10000",

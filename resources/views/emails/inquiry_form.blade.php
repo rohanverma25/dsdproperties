@@ -285,7 +285,7 @@
                     <strong class="d-h1" style="color:#0b1f3a;">The DSD Properties team</strong>
                 </div>
                 <div class="d-mut" style="font-size:13px;color:#5d6e85;margin-top:10px;">
-                    📧 <a href="mailto:dheer@dsdproperties.in" class="d-accent" style="color:#0f766e;font-weight:600;">dheer@dsdproperties.in</a>
+                    📧 <a href="mailto:dheer.singh@dsdproperties.in" class="d-accent" style="color:#0f766e;font-weight:600;">dheer.singh@dsdproperties.in</a>
                     &nbsp;·&nbsp;
                     📞 <a href="tel:{{ config('contact.tel') }}" class="d-accent" style="color:#0f766e;font-weight:600;">{{ config('contact.display') }}</a>
                 </div>
