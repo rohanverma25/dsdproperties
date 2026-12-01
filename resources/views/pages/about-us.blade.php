@@ -1,7 +1,7 @@
 @extends('layouts.user-app')
 
 @section('title', 'About DSD Properties — Transparent Real Estate Platform in Lucknow')
-@section('meta_description', 'Founded in 2025 by Dheer Singh, DSD Properties helps Lucknow buyers check a property before they buy. Meet our team and read how we started.')
+@section('meta_description', 'Founded in 2025 by Dheer Singh, DSD Properties sells plots and flats in Lucknow from authorised sellers and verifies property papers before you buy. Meet our team and read how we started.')
 @section('meta_keywords', 'DSD Properties founder, Dheer Singh real estate, Lucknow property consultant, transparent real estate Lucknow, property fraud prevention, LDA approval check, property verification Lucknow')
 
 @push('head')
@@ -310,7 +310,7 @@
 @php
     $abReviews = config('google_reviews.total');
     try { $abGuides = \App\Models\BlogPost::where('status', 'published')->count(); } catch (\Throwable $e) { $abGuides = 0; }
-    $abWaPlot = 'https://wa.me/' . config('contact.wa') . '?text=' . rawurlencode('Hi, I want to buy a plot in Lucknow (IT City / Wellness City / Saumitra Vihar).');
+    $abWaPlot = 'https://wa.me/' . config('contact.wa') . '?text=' . rawurlencode('Hi, I want to buy a plot / flat in Lucknow.');
 @endphp
 
 {{-- ════════════════════════════════════════
@@ -327,10 +327,10 @@
         </div>
 
         <h1 class="ab-hero__h1">
-            We check the property<br><em>before you pay</em>
+            Buy property in Lucknow,<br><em>checked before you pay</em>
         </h1>
         <p class="ab-hero__sub">
-            DSD Properties is a small Lucknow team that verifies property papers, helps buyers find legal plots, and explains LDA in plain language.
+            DSD Properties is a Lucknow team that sells plots and flats from authorised sellers, verifies property papers for any buyer, and explains LDA in plain language.
         </p>
 
         <div class="ab-hero__stats">
@@ -374,7 +374,7 @@
                 In Lucknow, a plot can look perfect and still be illegal. The papers may not match the land records, the colony may have no LDA approval, or the project may not be registered with RERA. Most buyers only find out after they have paid.
             </p>
             <p style="font-size:.95rem;color:var(--ab-t2);line-height:1.85;margin:0;">
-                We exist to stop that. Before you buy, we check the property's papers and approvals. If you want a plot, we help you find one in a planned, approved scheme. And we write about LDA in simple English so you understand what you are buying.
+                We exist to stop that. We do two things. We sell plots and flats in Lucknow from authorised sellers and dealers. And before you buy any property, from us or from anyone else, we check its papers and approvals. Alongside, we write about LDA in simple English so you understand what you are buying.
             </p>
         </div>
     </div>
@@ -404,15 +404,26 @@
                 <div class="ab-tl-num">2</div>
                 <div>
                     <h3>October 2025</h3>
-                    <p>From that research, we launched our <a href="/services/property-verification-lucknow" style="color:var(--ab-teal);font-weight:600;">property verification service</a>. Before you pay, we check the property's papers and approvals and tell you plainly whether it is safe to buy.</p>
+                    <p>From that research, we launched our <a href="/services/property-verification-lucknow" style="color:var(--ab-teal);font-weight:600;">property verification service</a>, starting in Mohanlalganj tehsil. Before you pay, we check the property's papers and approvals and tell you plainly whether it is safe to buy.</p>
+                    <p style="margin-top:10px;">In the very first month, we verified properties for more than 6 clients. Two of them were being sold the wrong property. That told us how much this check was needed, so we took the service from Mohanlalganj to every tehsil of Lucknow and across the whole city.</p>
                 </div>
             </div>
 
             <div class="ab-tl-card ab-rv" style="--rd:.26s">
                 <div class="ab-tl-num">3</div>
                 <div>
-                    <h3>After that</h3>
-                    <p>Talking to buyers, we found that most people know very little about LDA: its schemes, its rules and what an approval actually means. So we started writing about it in plain language, beginning with our guide to <a href="/lda-schemes" style="color:var(--ab-teal);font-weight:600;">LDA schemes</a>.</p>
+                    <h3>February 2026</h3>
+                    <p>We noticed that people knew very little about LDA too, and that fraud was being done in LDA's name. So we wrote about LDA's new <a href="/blog/it-city-lucknow-lda-plots-guide-2026" style="color:var(--ab-teal);font-weight:600;">IT City scheme</a>, at a time when there was almost no information about it on the internet. Within a few days, a lot of people were reaching out to us after reading it.</p>
+                    <p style="margin-top:10px;">So we kept going. We wrote about all of LDA's core <a href="/lda-schemes" style="color:var(--ab-teal);font-weight:600;">schemes</a>, then legal guides for buyers, and saw the same interest each time.</p>
+                </div>
+            </div>
+
+            <div class="ab-tl-card ab-rv" style="--rd:.34s">
+                <div class="ab-tl-num">4</div>
+                <div>
+                    <h3>Summer 2026</h3>
+                    <p>Buyers whose property failed our verification started asking us the obvious next question: "Then which property should I buy?" So we began working with authorised property sellers.</p>
+                    <p style="margin-top:10px;">Today we do both. We sell plots and flats in Lucknow from authorised sellers and dealers, and we verify property for anyone who is buying, from us or from anyone else.</p>
                 </div>
             </div>
         </div>
@@ -595,15 +606,15 @@
     <div class="ab-c ab-cta__inner">
         <div class="ab-rv" style="--rd:.05s">
             <p class="ab-slabel" style="color:rgba(255,255,255,.5);">Buying in Lucknow?</p>
-            <h2>Check it <em>before you pay</em></h2>
-            <p>Get the property's papers and approvals verified for a fixed ₹5,000, or ask us about plots in IT City, Wellness City and Saumitra Vihar.</p>
+            <h2>Buy right, <em>check before you pay</em></h2>
+            <p>Looking for a plot or flat in Lucknow? Ask us about properties from authorised sellers. Already found one? Get its papers and approvals verified for a fixed ₹5,000.</p>
             <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
                 <a href="/services/property-verification-lucknow" class="ab-btn ab-btn--primary">
                     Verify a property · ₹5,000
                     <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                 </a>
                 <a href="{{ $abWaPlot }}" target="_blank" rel="noopener" class="ab-btn ab-btn--ghost">
-                    <i class="fab fa-whatsapp"></i> Looking for a plot?
+                    <i class="fab fa-whatsapp"></i> Buy a plot or flat
                 </a>
             </div>
         </div>
