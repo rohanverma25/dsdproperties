@@ -5,8 +5,6 @@
 @section('meta_keywords', 'DSD Properties founder, Dheer Singh real estate, Lucknow property consultant, transparent real estate Lucknow, property fraud prevention, LDA approval check, property verification Lucknow')
 
 @push('head')
-{{-- noindex while the page is being reworked (user, 2 Dec 2026). Remove this line + re-add /about to the static sitemap in routes/web.php when done. --}}
-<meta name="robots" content="noindex, nofollow">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -424,44 +422,6 @@
                     <p style="margin-top:10px;">When we spoke, Praveen told us this was not just his problem. Almost every NRI buying in Lucknow runs into it. Our buyers needed a safe property to buy, and NRIs like him needed someone on the ground they could trust. So Praveen joined us, and together we started selling property, working only with authorised sellers.</p>
                     <p style="margin-top:10px;">Today we do both. We sell plots and flats in Lucknow from authorised sellers and dealers, and we verify property for anyone who is buying, from us or from anyone else.</p>
                 </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- ════════════════════════════════════════
-     VALUES
-════════════════════════════════════════ --}}
-<section class="ab" style="padding:80px 0;background:var(--bg-primary);">
-    <div class="ab-c">
-        <div class="text-center mb-12 ab-rv" style="--rd:.05s;text-align:center;margin-bottom:40px;">
-            <p class="ab-slabel">What We Believe</p>
-            <h2 class="ab-stitle">Our values</h2>
-        </div>
-
-        <div class="ab-feat-grid" style="max-width:880px;margin:0 auto;">
-            <div class="ab-feat ab-rv" style="--rd:.1s">
-                <div class="ab-feat__ico"><i class="fas fa-search"></i></div>
-                <h3>1. Check before you pay</h3>
-                <p>Every paper, every approval, every claim is checked before money changes hands. Not after.</p>
-            </div>
-
-            <div class="ab-feat ab-rv" style="--rd:.17s">
-                <div class="ab-feat__ico"><i class="fas fa-landmark"></i></div>
-                <h3>2. Official records only</h3>
-                <p>We rely on LDA, RERA and land records, not on what a dealer says or what people have heard.</p>
-            </div>
-
-            <div class="ab-feat ab-rv" style="--rd:.24s">
-                <div class="ab-feat__ico"><i class="fas fa-hand-paper"></i></div>
-                <h3>3. No pressure to buy</h3>
-                <p>If a property is not safe, we tell you to walk away, even when that means no sale for us.</p>
-            </div>
-
-            <div class="ab-feat ab-rv" style="--rd:.31s">
-                <div class="ab-feat__ico"><i class="fas fa-comment-dots"></i></div>
-                <h3>4. Plain language</h3>
-                <p>No jargon. We explain the papers and the rules so you understand them yourself.</p>
             </div>
         </div>
     </div>
