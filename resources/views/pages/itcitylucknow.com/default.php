@@ -2,7 +2,8 @@
 /*
  * itcitylucknow.com — standalone sales page (plain PHP, no Laravel). Built 24 Nov 2026.
  * Sells two things in LDA's IT City (Sultanpur Road): (A) developed plots already allotted to land-pooling farmers (resale),
- * (B) farm land inside the scheme villages that goes into land pooling (buyer files the land-pooling affidavit).
+ * (B) Phase 2 farm land (no Section 11 notice yet) that the buyer then puts into LDA land pooling. Phase 1 land is under
+ *     Section 11 and cannot be bought to join pooling. Farmer plots need NO DM permission (user, 3 Dec 2026).
  * Independent seller page: never present it as the official LDA site, never mention any other brand.
  * lucknowitcity.in was merged into this site on 28 Nov 2026 (301 redirect via its .htaccess): this is the only IT City sales domain.
  * Keep it on BUYING queries (plots for sale, resale, farmer plot, land pooling land). Launch-date / registration / rate guides
@@ -40,23 +41,23 @@ $lakh = function ($m) use ($rateSqft) { return number_format($m * 10.7639 * $rat
 
 $faq = [
     ['Can I buy a plot that LDA has allotted to a farmer in IT City?',
-     'Yes, a farmer who received a developed plot under land pooling can sell it, but the phase-1 land of IT City is notified, so the sale needs the District Collector\'s prior written permission. We tell you the permission status of each plot along with its price, and the registry is done only after the permission and the farmer\'s allotment letter have been checked.'],
+     'Yes. A farmer who received a developed plot in an LDA land-pooling lottery can sell it. We share the price of each plot, and the registry is done only after the farmer\'s allotment letter and the title have been checked.'],
     ['What does buying "land-pooling land" in IT City mean?',
-     'It means buying farm land inside one of the IT City villages that has not yet been handed to LDA. Since 28 October 2026 such land can be bought only if the buyer files an affidavit that it will go into the scheme through land pooling, and the sale deed has to say so. You are buying the right to a developed plot later, not a plot you can build on today.'],
+     'It means buying farm land in Phase 2 of IT City and then giving it to LDA through land pooling. Phase 1 land is notified under Section 11, so it cannot be bought now to join pooling, but Phase 2 land has no Section 11 notice yet and anyone can buy it. You are buying the right to a developed plot later, not a plot you can build on today.'],
     ['How much land comes back in land pooling?',
      'In the allotments made so far, farmers have received about 25% of the land they gave as developed plots. On 2 November 2026 the LDA board decided that owners who pool 10 acres or more will get 50% of it back as land in the scheme. The exact share and conditions are written in the consent papers you sign with LDA.'],
     ['Which is better: an allotted plot or land-pooling land?',
      'An allotted plot is ready sooner: it already has a plot number and size in a sector, and only the transfer paperwork is left. Land-pooling land usually costs less per square foot of farm land, but you wait for the scheme to be developed and you get back only a share of the area as a plot. If you want to build in the next few years, the allotted plot is the safer choice.'],
     ['What papers should the seller of an allotted plot show?',
-     'The LDA allotment letter in the farmer\'s name, the lottery result showing the plot, the khatauni of the land that was pooled, the farmer\'s ID, and — before registry — the District Collector\'s permission for the transfer. We check these with you before any payment.'],
+     'The LDA allotment letter in the farmer\'s name, the lottery result showing the plot, the khatauni of the land that was pooled, and the farmer\'s ID. We check these with you before any payment.'],
     ['Should I wait for LDA\'s public lottery instead?',
      'You can apply in LDA\'s public lottery as well; registration for the general public has not opened yet and the launch planned for 23 November 2026 did not take place. A lottery is a chance, not a sure plot, while a farmer\'s allotted plot is a known plot in a known sector that you can buy now. Many buyers do both.'],
     ['Is this the official IT City or LDA website?',
      'No. This is an independent resale service with no connection to the Lucknow Development Authority. LDA\'s schemes, lotteries and notices are published only on ldalucknow.in.'],
 ];
 $faqHi = [
-    ['क्या आईटी सिटी में किसान को मिला प्लॉट खरीदा जा सकता है?', 'हां, लेकिन फेज-1 की जमीन अधिसूचित है, इसलिए बिक्री से पहले जिलाधिकारी की लिखित अनुमति जरूरी है। हर प्लॉट की कीमत के साथ हम उसकी अनुमति की स्थिति भी बताते हैं।'],
-    ['लैंड पूलिंग वाली जमीन खरीदने का क्या मतलब है?', '28 अक्टूबर 2026 के नियम के मुताबिक खरीदार को शपथ पत्र देना होता है कि जमीन लैंड पूलिंग से योजना में जाएगी, और बैनामे में भी यह लिखा जाता है। इसमें आपको आज प्लॉट नहीं, बल्कि आगे चलकर विकसित प्लॉट का हिस्सा मिलता है।'],
+    ['क्या आईटी सिटी में किसान को मिला प्लॉट खरीदा जा सकता है?', 'हां। लैंड पूलिंग की लॉटरी में किसान को मिला डेवलप्ड प्लॉट खरीदा जा सकता है। हर प्लॉट की कीमत हम बताते हैं, और रजिस्ट्री किसान का अलॉटमेंट लेटर और कागजात जांचने के बाद ही होती है।'],
+    ['लैंड पूलिंग वाली जमीन खरीदने का क्या मतलब है?', 'फेज-1 की जमीन पर धारा 11 लगी है, इसलिए उसे अभी खरीदकर लैंड पूलिंग में नहीं दिया जा सकता। फेज-2 पर अभी धारा 11 नहीं लगी है, इसलिए वहां की खेती की जमीन कोई भी खरीद सकता है और लैंड पूलिंग में देकर एलडीए से विकसित प्लॉट ले सकता है। इसमें आपको आज प्लॉट नहीं, बल्कि आगे चलकर विकसित प्लॉट मिलता है।'],
 ];
 ?><!doctype html>
 <html lang="en-IN">
@@ -64,7 +65,7 @@ $faqHi = [
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IT City Lucknow Plots for Sale: Farmer Plots &amp; Land Pooling Land</title>
-<meta name="description" content="Buy in LDA IT City, Sultanpur Road: plots allotted to land-pooling farmers (35–288 m²) and land under land pooling. Cost by size, DM permission and affidavit explained.">
+<meta name="description" content="Buy in LDA IT City, Sultanpur Road: plots allotted to land-pooling farmers (35–288 m²) and land under land pooling. Cost by size, Phase 1 and Phase 2 rules explained.">
 <meta name="keywords" content="IT City Lucknow plot for sale, IT City Lucknow land pooling, IT City Lucknow farmer plot, LDA IT City resale plot, IT City Sultanpur Road plot, land pooling Lucknow, आईटी सिटी लखनऊ प्लॉट, आईटी सिटी लैंड पूलिंग">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0e3b2e">
@@ -106,7 +107,7 @@ echo json_encode(['@context' => 'https://schema.org', '@graph' => [
    'itemListElement' => array_map(function ($s, $i) use ($site, $sqft) {
        return ['@type' => 'ListItem', 'position' => $i + 1, 'item' => ['@type' => 'Place',
          'name' => $s[0] . ' m² farmer-allotted plot, IT City, Sultanpur Road, Lucknow',
-         'description' => $s[0] . ' m² (' . $sqft($s[0]) . ' sq ft) developed plot allotted to a land-pooling farmer; transfer needs the District Collector\'s written permission.',
+         'description' => $s[0] . ' m² (' . $sqft($s[0]) . ' sq ft) developed plot allotted to a land-pooling farmer, for resale.',
          'url' => $site . '#plot-' . $s[0],
          'additionalProperty' => [['@type' => 'PropertyValue', 'name' => 'Plot area', 'value' => $s[0], 'unitCode' => 'MTK']]]];
    }, $open, array_keys($open))],
@@ -274,8 +275,8 @@ footer p{margin:0 0 8px}
    <div>
     <span class="tag" style="color:#e8b13a">LDA IT City · Sultanpur Road, Lucknow</span>
     <h1>IT City Lucknow plots for sale: <em>farmer-allotted plots</em> and land-pooling land</h1>
-    <p class="lead">Two ways to own land in IT City before the public lottery: buy a developed plot that LDA has already allotted to a land-pooling farmer, or buy farm land in one of the 11 scheme villages that goes into land pooling. We show you the papers, the permission and the risks of each.</p>
-    <p class="hl hi-text" style="margin-bottom:0">आईटी सिटी लखनऊ में किसानों को मिले प्लॉट और लैंड पूलिंग वाली जमीन — कागजात और अनुमति की पूरी जांच के साथ।</p>
+    <p class="lead">Two ways to own land in IT City before the public lottery: buy a developed plot that LDA has already allotted to a land-pooling farmer, or buy Phase 2 farm land that you then put into land pooling. We show you the papers and the risks of each.</p>
+    <p class="hl hi-text" style="margin-bottom:0">आईटी सिटी लखनऊ में किसानों को मिले प्लॉट और लैंड पूलिंग वाली जमीन — कागजात की पूरी जांच के साथ।</p>
    </div>
    <figure class="plan"><img src="it-city-layout-crop.webp" width="765" height="1000" alt="Part of LDA's IT City layout plan showing sectors, plotting areas and roads along the Indira Canal, Sultanpur Road, Lucknow" fetchpriority="high"><figcaption>Part of LDA's IT City layout plan: plotting sectors, group housing and the Indira Canal on the east.</figcaption></figure>
   </div>
@@ -284,14 +285,14 @@ footer p{margin:0 0 8px}
     <span class="tag">Option A · Ready plot</span>
     <h2>Plot already allotted to a farmer</h2>
     <p>A numbered plot in a developed sector, allotted by LDA lottery to a farmer who gave land.</p>
-    <ul><li>Sizes: <?php echo $list; ?> m²</li><li>Needs the District Collector's permission to transfer</li><li>Plot number and sector known before you pay</li></ul>
-    <div class="acts"><a class="btn wa" href="<?php echo $e($wa('Hi, I want an allotted farmer plot in IT City Lucknow. Please share sizes, prices and permission status.')); ?>" target="_blank" rel="noopener">Ask for plots</a><a class="btn line" href="#plots">See sizes</a></div>
+    <ul><li>Sizes: <?php echo $list; ?> m²</li><li>Allotment letter checked before you pay</li><li>Plot number and sector known before you pay</li></ul>
+    <div class="acts"><a class="btn wa" href="<?php echo $e($wa('Hi, I want an allotted farmer plot in IT City Lucknow. Please share sizes and prices.')); ?>" target="_blank" rel="noopener">Ask for plots</a><a class="btn line" href="#plots">See sizes</a></div>
    </div>
    <div class="path b" id="option-b">
     <span class="tag">Option B · Land pooling land</span>
     <h2>Farm land that goes into land pooling</h2>
-    <p>Land inside the scheme villages, bought with an affidavit that it will join IT City through land pooling.</p>
-    <ul><li>Lower entry price per sq ft of farm land</li><li>You get back a share of it as a developed plot later</li><li>Affidavit and sale-deed condition apply</li></ul>
+    <p>Phase 2 farm land (no Section 11 notice yet) that you buy and then give to LDA through land pooling.</p>
+    <ul><li>Lower entry price per sq ft of farm land</li><li>You get back a share of it as a developed plot later</li><li>Only Phase 2 land: Phase 1 is under Section 11</li></ul>
     <div class="acts"><a class="btn wa" href="<?php echo $e($wa('Hi, I want land-pooling land in IT City Lucknow. Please share village, area and price.')); ?>" target="_blank" rel="noopener">Ask for land</a><a class="btn line" href="#land-pooling">How it works</a></div>
    </div>
   </div>
@@ -315,7 +316,7 @@ footer p{margin:0 0 8px}
 <section class="band alt" id="plots">
  <div class="wrap">
   <div class="head"><span class="tag">Option A</span><h2>Farmer-allotted plot sizes available now</h2>
-   <p>These plots sit in the sectors where the 2026 farmer lotteries were held (sectors 9, 15, 16, 17, 18 and 30). Price and plot number are shared on WhatsApp, with the transfer permission status of that exact plot.</p></div>
+   <p>These plots sit in the sectors where the 2026 farmer lotteries were held (sectors 9, 15, 16, 17, 18 and 30). Price and plot number are shared on WhatsApp for each plot.</p></div>
   <div class="plots">
 <?php $max = max(array_map(function ($s) { return $s[0]; }, $sizes)); foreach ($sizes as $s): [$m, $st, $use] = $s; ?>
    <article class="plot" id="plot-<?php echo $m; ?>">
@@ -324,9 +325,9 @@ footer p{margin:0 0 8px}
     <div class="conv"><?php echo $sqft($m); ?> sq ft · <?php echo $sqyd($m); ?> sq yd</div>
     <div class="bar" aria-hidden="true"><i style="width:<?php echo round($m / $max * 100); ?>%"></i></div>
     <p class="use"><?php echo $e($use); ?></p>
-    <div class="perm">Transfer needs DM permission — status given with the price</div>
+    <div class="perm">Allotment letter and title checked before you pay</div>
 <?php if ($st !== 'sold'): ?>
-    <a class="btn wa" href="<?php echo $e($wa('Hi, I am interested in a ' . $m . ' sq m farmer-allotted plot in IT City Lucknow. Please share price, sector and permission status.')); ?>" target="_blank" rel="noopener">Price for <?php echo $m; ?> m²</a>
+    <a class="btn wa" href="<?php echo $e($wa('Hi, I am interested in a ' . $m . ' sq m farmer-allotted plot in IT City Lucknow. Please share price and sector.')); ?>" target="_blank" rel="noopener">Price for <?php echo $m; ?> m²</a>
 <?php endif; ?>
    </article>
 <?php endforeach; ?>
@@ -344,7 +345,7 @@ footer p{margin:0 0 8px}
    <a href="it-city-layout-plan.webp" target="_blank" rel="noopener"><img src="it-city-layout-plan.webp" width="1100" height="1555" loading="lazy" alt="LDA IT City layout plan, Lucknow, with sectors, road widths and land-use legend"></a>
    <div class="prose"><h3 style="margin-top:0">Where the farmer plots are on the plan</h3><p>This is LDA's layout plan for IT City. The farmer lotteries of 2026 allotted plots in sectors 9, 15, 16, 17, 18 and 30, mostly in the plotting areas shown in yellow and orange. Ask us to mark the exact plot on this plan before you visit the site.</p><p><a class="btn line" href="it-city-layout-plan.webp" target="_blank" rel="noopener">Open the full plan</a></p></div>
   </div>
-  <p class="note">Sizes are the standard farmer-allotment sizes in IT City. A plot is booked only after you have seen the allotment letter and the District Collector's permission; we do not take money for a plot whose papers you have not checked.</p>
+  <p class="note">Sizes are the standard farmer-allotment sizes in IT City. A plot is booked only after you have seen the allotment letter and the title papers; we do not take money for a plot whose papers you have not checked.</p>
  </div>
 </section>
 
@@ -354,11 +355,11 @@ footer p{margin:0 0 8px}
    <span class="tag">Option B</span>
    <div class="head" style="margin-bottom:12px"><h2>Buying land-pooling land in IT City</h2></div>
    <p>In land pooling, owners hand their farm land to LDA and receive part of it back as developed plots once roads, drains and power are built. LDA prefers this to compulsory acquisition, and most of IT City has been put together this way: about 500 hectares came through pooling by October 2026.</p>
-   <p>Since 28 October 2026, land in the notified IT City villages can be sold to a new buyer on one condition: <strong>the buyer files an affidavit that the land will go into the scheme through land pooling, and the sale deed says so</strong>. So when you buy, you are buying the farmer's place in the pooling queue, not a plot you can fence and build on.</p>
+   <p><strong>Phase 1 land is notified under Section 11, so it cannot be bought now to join land pooling. Phase 2 land has no Section 11 notice yet: anyone can buy this farm land, give it to LDA through land pooling and get a developed plot back.</strong> So when you buy, you are buying a place in the pooling, not a plot you can fence and build on.</p>
    <h3>What you get back</h3>
    <p>In the allotments so far, farmers received about 25% of their pooled area as developed plots. On 2 November 2026 the LDA board approved that owners who pool 10 acres or more get 50% back as land in the scheme, and it approved the land-pooling SOP. The final share and conditions are in the consent documents you sign with LDA, so read them before paying.</p>
    <h3>What happens to land that is not pooled</h3>
-   <p>LDA has said it will acquire the land of owners who stay out, at four times the circle rate in rural areas (about 300 hectares in IT City as of October 2026). That is why owners inside the villages are selling into pooling now.</p>
+   <p>LDA has said it will acquire the land of owners who stay out, at four times the circle rate in rural areas (about 300 hectares in IT City as of October 2026). That is why Phase 2 owners are selling land for pooling now.</p>
    <div class="note green">Before buying, match the gata (khasra) number with the khatauni and with the village list in the notification, and make sure the land is not under a dispute or a bank charge. We arrange this check before any token money.</div>
   </div>
   <div>
@@ -368,8 +369,8 @@ footer p{margin:0 0 8px}
      <tr><td><b>What you buy</b></td><td>A numbered developed plot</td><td>Farm land that joins land pooling</td></tr>
      <tr><td><b>When you can build</b></td><td>Once the sector is developed and transfer is done</td><td>After the scheme is developed and your plot is allotted</td></tr>
      <tr><td><b>Area you end with</b></td><td>The full plot area</td><td>About 25% of the land (50% for 10+ acres)</td></tr>
-     <tr><td><b>Key paper</b></td><td>LDA allotment letter + DM permission</td><td>Khatauni + land-pooling affidavit in the sale deed</td></tr>
-     <tr><td><b>Main risk</b></td><td>Permission delays</td><td>Long wait; plot location decided later</td></tr>
+     <tr><td><b>Key paper</b></td><td>LDA allotment letter in the seller's name</td><td>Khatauni showing the gata is in Phase 2</td></tr>
+     <tr><td><b>Main risk</b></td><td>Papers not in the seller's own name</td><td>Long wait; plot location decided later</td></tr>
      <tr><td><b>Suits</b></td><td>Buyers who want to build</td><td>Long-term investors</td></tr>
     </tbody>
    </table></div>
@@ -384,7 +385,7 @@ footer p{margin:0 0 8px}
   <ol class="steps">
    <li><b>Shortlist</b><span>Tell us the size or land area and budget; we share matching plots or land with sector or village.</span></li>
    <li><b>Check papers</b><span>Allotment letter or khatauni, seller ID, and that the land or plot is free of disputes and loans.</span></li>
-   <li><b>Permission / affidavit</b><span>DM permission for an allotted plot; the land-pooling affidavit for pooling land.</span></li>
+   <li><b>Phase and records</b><span>For an allotted plot, the LDA allotment letter; for pooling land, that the gata is in Phase 2 and not under Section 11.</span></li>
    <li><b>Agreement &amp; payment</b><span>Written agreement, payments only by bank transfer or cheque, with receipts.</span></li>
    <li><b>Registry &amp; records</b><span>Sale deed at the sub-registrar office, then the name change in LDA and revenue records.</span></li>
   </ol>
@@ -417,7 +418,6 @@ footer p{margin:0 0 8px}
     <li><time datetime="2026-11-23">23 November 2026</time>Roads in IT City will be built with soil brought from outside, not the local black clay.</li>
     <li><time datetime="2026-11-04">4 November 2026</time>Proposed rate for LDA's own IT City plots reported at about ₹<?php echo number_format($rateSqft); ?> per sq ft (about ₹4,000 per LDA's secretary on 27 October); not notified.</li>
     <li><time datetime="2026-11-02">2 November 2026</time>LDA board: owners pooling 10+ acres get 50% back as land in the scheme; land-pooling SOP approved.</li>
-    <li><time datetime="2026-10-28">28 October 2026</time>Notified IT City land may be sold if the buyer files a land-pooling affidavit and the sale deed records it.</li>
     <li><time datetime="2026-10-06">6 October 2026</time>Land position: about 500 ha pooled, about 200 ha gram samaj land in legal process, about 300 ha to be acquired.</li>
    </ul>
   </div>
@@ -426,9 +426,9 @@ footer p{margin:0 0 8px}
    <h2 style="font-size:clamp(24px,3.2vw,34px);color:var(--forest);margin:8px 0 10px">आईटी सिटी लखनऊ: किसानों के प्लॉट और लैंड पूलिंग जमीन</h2>
    <p>एलडीए की आईटी सिटी सुल्तानपुर रोड पर करीब 1,054 हेक्टेयर में बन रही है और इसकी ज्यादातर जमीन लैंड पूलिंग से आई है। जिन किसानों ने जमीन दी, उन्हें लॉटरी से विकसित प्लॉट मिले हैं, और 2026 की तीन लॉटरी में 1,465 किसानों को 2,197 प्लॉट आवंटित हुए हैं।</p>
    <h3>किसान का प्लॉट खरीदना</h3>
-   <p>हमारे पास <?php echo $list; ?> वर्ग मीटर के प्लॉट हैं। फेज-1 की जमीन अधिसूचित है, इसलिए हर बिक्री में जिलाधिकारी की लिखित अनुमति लगती है, और हम हर प्लॉट की कीमत के साथ उसकी अनुमति की स्थिति भी बताते हैं।</p>
+   <p>हमारे पास <?php echo $list; ?> वर्ग मीटर के प्लॉट हैं। हर प्लॉट की कीमत हम बताते हैं, और रजिस्ट्री से पहले किसान का अलॉटमेंट लेटर और कागजात जांचे जाते हैं।</p>
    <h3>लैंड पूलिंग वाली जमीन</h3>
-   <p>गांवों की जो जमीन अभी योजना में जानी है, उसे खरीदा जा सकता है, बशर्ते खरीदार शपथ पत्र दे कि जमीन लैंड पूलिंग से योजना में जाएगी और बैनामे में भी यह लिखा हो। अब तक किसानों को करीब 25% जमीन विकसित प्लॉट के रूप में मिली है, और 10 एकड़ या उससे ज्यादा जमीन देने वालों को 50% वापस मिलेगी।</p>
+   <p>फेज-1 की जमीन पर धारा 11 लगी है, इसलिए उसे अभी खरीदकर लैंड पूलिंग में नहीं दिया जा सकता। फेज-2 पर अभी धारा 11 नहीं लगी है, इसलिए वहां की खेती की जमीन कोई भी खरीद सकता है और लैंड पूलिंग में देकर एलडीए से विकसित प्लॉट ले सकता है। अब तक किसानों को करीब 25% जमीन विकसित प्लॉट के रूप में मिली है, और 10 एकड़ या उससे ज्यादा जमीन देने वालों को 50% वापस मिलेगी।</p>
    <p><a class="btn wa" href="<?php echo $e($wa('नमस्ते, मुझे आईटी सिटी लखनऊ में प्लॉट / लैंड पूलिंग जमीन चाहिए। जानकारी भेजें।')); ?>" target="_blank" rel="noopener">WhatsApp पर पूछें</a></p>
   </div>
  </div>
@@ -459,7 +459,7 @@ footer p{margin:0 0 8px}
 <footer>
  <div class="wrap">
   <p><strong>IT City Lucknow</strong> is an independent property resale service for farmer-allotted plots and land-pooling land in IT City, Sultanpur Road, Lucknow. We are not the Lucknow Development Authority and are not connected to it; LDA's schemes, lotteries and notices are published only on ldalucknow.in.</p>
-  <p>Scheme facts on this page come from published newspaper reports of LDA statements (October–November 2026) and may change. Every transfer depends on the District Collector's permission or the land-pooling affidavit, as applicable. Last updated <?php echo $e($updated); ?>.</p>
+  <p>Scheme facts on this page come from published newspaper reports of LDA statements (October–November 2026) and may change. Phase 1 land is under Section 11 and cannot be bought to join land pooling; Phase 2 land can. Last updated <?php echo $e($updated); ?>.</p>
   <p>Contact: <a href="tel:+<?php echo $phone; ?>"><?php echo $e($phoneShow); ?></a> (call / WhatsApp)</p>
  </div>
 </footer>
