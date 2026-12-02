@@ -219,6 +219,13 @@
 
         <div class="ft-contact-row">
           <div class="ft-ci">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 3.07 9.81 19.79 19.79 0 0 1 .06 1.18 2 2 0 0 1 2 0h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L6.09 7.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 14.9v2.02z"/></svg>
+          </div>
+          <p class="ft-ct"><a href="tel:+971561604780">(+971) 56 160 4780</a> &middot; NRI Desk (Praveen)</p>
+        </div>
+
+        <div class="ft-contact-row">
+          <div class="ft-ci">
             <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </div>
           <p class="ft-ct"><a href="mailto:dheer.singh@dsdproperties.in?subject=Property%20Inquiry&body=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20your%20properties.">dheer.singh@dsdproperties.in</a></p>

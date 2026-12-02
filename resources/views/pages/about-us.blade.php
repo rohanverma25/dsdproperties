@@ -510,14 +510,20 @@
                     Now I bring that same edge-case mindset to your purchase. From verification to registry, checked the way I'd check it with my own money — because I have.
                 </p>
 
-                <a href="https://www.linkedin.com/in/jaiswalkpraveen/" target="_blank" rel="noopener"
-                   style="display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;border:1.5px solid var(--ab-border);font-size:.82rem;font-weight:600;color:var(--ab-t2);text-decoration:none;transition:all .2s;font-family:'Poppins',sans-serif;">
-                    <i class="fab fa-linkedin" style="color:#0077b5;"></i> LinkedIn
-                </a>
-                <a href="mailto:praveen@dsdproperties.in"
-                   style="display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;border:1.5px solid var(--ab-border);font-size:.82rem;font-weight:600;color:var(--ab-t2);text-decoration:none;transition:all .2s;font-family:'Poppins',sans-serif;margin:8px 0 0 8px;">
-                    <i class="fas fa-envelope" style="color:#0f766e;"></i> praveen@dsdproperties.in
-                </a>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <a href="https://www.linkedin.com/in/jaiswalkpraveen/" target="_blank" rel="noopener"
+                       style="display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;border:1.5px solid var(--ab-border);font-size:.82rem;font-weight:600;color:var(--ab-t2);text-decoration:none;transition:all .2s;font-family:'Poppins',sans-serif;">
+                        <i class="fab fa-linkedin" style="color:#0077b5;"></i> LinkedIn
+                    </a>
+                    <a href="mailto:praveen@dsdproperties.in"
+                       style="display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;border:1.5px solid var(--ab-border);font-size:.82rem;font-weight:600;color:var(--ab-t2);text-decoration:none;transition:all .2s;font-family:'Poppins',sans-serif;">
+                        <i class="fas fa-envelope" style="color:#0f766e;"></i> praveen@dsdproperties.in
+                    </a>
+                    <a href="tel:+971561604780"
+                       style="display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;border:1.5px solid var(--ab-border);font-size:.82rem;font-weight:600;color:var(--ab-t2);text-decoration:none;transition:all .2s;font-family:'Poppins',sans-serif;">
+                        <i class="fas fa-phone" style="color:#0f766e;"></i> +971 56 160 4780
+                    </a>
+                </div>
             </div>
         </div>
 
