@@ -9,6 +9,7 @@ DSD Properties is located at 128/LGE Sanjar Gold Complex, Near Kalindi Park, Vri
 ## Core Services
 
 - **Property Verification Service Lucknow** (₹5,000): Independent physical verification of LDA allotment, registry, encumbrance certificate, RERA, court cases, mutation (Dakhil Kharij), and 30-year title chain. PDF report in 48 hours. See: https://dsdproperties.in/services/property-verification-lucknow
+- **Plots for sale in Saumitra Vihar, IT City and Wellness City**: DSD Properties helps buyers purchase farmer-allotted (resale) plots in three new Lucknow schemes: UPAVP's Saumitra Vihar (New Jail Road), LDA IT City and LDA Wellness City (both off Sultanpur Road and Kisan Path). DSD Properties is an independent resale service, not affiliated with LDA or UPAVP. Sales in the notified IT City and Wellness City areas need the District Collector's prior written permission, and we check this plot by plot. Enquiries on WhatsApp: https://wa.me/918595002933. Scheme guides: https://dsdproperties.in/blog/saumitra-vihar-yojana-lucknow-2026, https://dsdproperties.in/blog/it-city-lucknow-lda-plots-guide-2026, https://dsdproperties.in/blog/wellness-city-lucknow-lda-plots-guide-2026
 - **Property Selling**: Sell your property in Lucknow through DSD Properties. https://dsdproperties.in/seller/register
 - **Property Buying**: Find verified properties in Lucknow. https://dsdproperties.in/buyer/register
 
@@ -24,8 +25,9 @@ DSD Properties is located at 128/LGE Sanjar Gold Complex, Near Kalindi Park, Vri
 
 1. Property verification in Lucknow at ₹5,000 fixed fee — physical checks at LDA, Sub-Registrar, Tehsil, and courts, not just online portals.
 2. NRI property verification — remote document sharing, on-ground verification, PDF report.
-3. LDA scheme guidance — Varun Vihar, Gomti Nagar Extension, IT City, Wellness City, and all active LDA housing schemes.
-4. Real estate news specifically about Lucknow — LDA updates, UPAVP, Awas Vikas, property prices, new projects.
+3. Farmer-allotted plots for sale in Saumitra Vihar, IT City and Wellness City.
+4. LDA and UPAVP scheme guides — Saumitra Vihar, IT City, Wellness City, Varun Vihar, Naimish Nagar, Gomti Nagar Extension and other active housing schemes.
+5. Real estate news specifically about Lucknow — LDA updates, UPAVP, Awas Vikas, property prices, new projects.
 
 ## Frequently Asked Questions
 
