@@ -276,7 +276,6 @@
             <a href="/about" class="hdr__link">Our Story</a>
             <a href="/blog" class="hdr__link">Articles</a>
             <a href="/properties" class="hdr__link">Properties</a>
-            <a href="/rera-approved-projects-lucknow" class="hdr__link">RERA</a>
             <a href="/lda-schemes" class="hdr__link">LDA Schemes</a>
             <a href="/news" class="hdr__link">News</a>
 
@@ -380,7 +379,6 @@
         <a href="/about" class="hdr__mlink"><i class="fas fa-info-circle"></i> Our Story</a>
         <a href="/blog" class="hdr__mlink"><i class="fas fa-newspaper"></i> Articles</a>
         <a href="/properties" class="hdr__mlink"><i class="fas fa-home"></i> Properties</a>
-        <a href="/rera-approved-projects-lucknow" class="hdr__mlink"><i class="fas fa-building"></i> RERA Projects</a>
         <a href="/lda-schemes" class="hdr__mlink"><i class="fas fa-building"></i> LDA Schemes</a>
         <a href="/news" class="hdr__mlink"><i class="fas fa-newspaper"></i> News</a>
 

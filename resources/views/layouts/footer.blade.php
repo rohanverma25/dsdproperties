@@ -163,7 +163,7 @@
         <div class="ft-divider" style="margin-top:18px;"></div>
         <p class="ft-sub-head">Company</p>
         <ul class="ft-list">
-          <li><a href="/about">About Us <span class="arr">&rarr;</span></a></li>
+          <li><a href="/about">Our Story <span class="arr">&rarr;</span></a></li>
           <li><a href="/contact-us">Contact <span class="arr">&rarr;</span></a></li>
           <li><a href="/how-property-prices-are-calculated-in-lucknow">Methodology <span class="arr">&rarr;</span></a></li>
           <li><a href="{{ route('privacy.policy') }}">Privacy Policy <span class="arr">&rarr;</span></a></li>
