@@ -788,7 +788,7 @@ h2.section-title {
             <!-- Desktop Navigation -->
             <nav class="hidden lg:flex space-x-6">
                 <a href="/" class="font-medium" style="color: var(--text-primary);">Home</a>
-                <a href="/about" class="font-medium" style="color: var(--text-primary);">About</a>
+                <a href="/about" class="font-medium" style="color: var(--text-primary);">Our Story</a>
                 <a href="/blog" class="font-medium" style="color: var(--text-primary);">Articles</a>
                 <a href="/news" class="block font-medium" style="color: var(--text-primary);">Market Updates</a>
                 <a href="/contact-us" class="font-medium" style="color: var(--text-primary);">Contact</a>
@@ -804,7 +804,7 @@ h2.section-title {
         <div id="mobile-menu" class="lg:hidden hidden" style="background-color: var(--bg-primary); border-top: 1px solid var(--border-color);">
             <div class="container mx-auto px-4 py-3">
                 <a href="/" class="block py-3 px-4 font-medium" style="color: var(--text-primary);">Home</a>
-                <a href="/about" class="block py-3 px-4 font-medium" style="color: var(--text-primary);">About</a>
+                <a href="/about" class="block py-3 px-4 font-medium" style="color: var(--text-primary);">Our Story</a>
                 <a href="/blog" class="block py-3 px-4 font-medium" style="color: var(--text-primary);">Articles</a>
                 <a href="/news" class="block py-3 px-4 font-medium" style="color: var(--text-primary);">Market Updates</a>
                 <a href="/contact-us" class="block py-3 px-4 font-medium" style="color: var(--text-primary);">Contact</a>

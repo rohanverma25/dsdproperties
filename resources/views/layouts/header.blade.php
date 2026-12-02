@@ -273,7 +273,7 @@
         {{-- Desktop nav --}}
         <nav class="hdr__nav">
             <a href="/" class="hdr__link">Home</a>
-            <a href="/about" class="hdr__link">About</a>
+            <a href="/about" class="hdr__link">Our Story</a>
             <a href="/blog" class="hdr__link">Articles</a>
             <a href="/properties" class="hdr__link">Properties</a>
             <a href="/rera-approved-projects-lucknow" class="hdr__link">RERA</a>
@@ -377,7 +377,7 @@
     {{-- Mobile nav --}}
     <div class="hdr__mobile" id="hdr-mobile">
         <a href="/" class="hdr__mlink"><i class="fas fa-home"></i> Home</a>
-        <a href="/about" class="hdr__mlink"><i class="fas fa-info-circle"></i> About</a>
+        <a href="/about" class="hdr__mlink"><i class="fas fa-info-circle"></i> Our Story</a>
         <a href="/blog" class="hdr__mlink"><i class="fas fa-newspaper"></i> Articles</a>
         <a href="/properties" class="hdr__mlink"><i class="fas fa-home"></i> Properties</a>
         <a href="/rera-approved-projects-lucknow" class="hdr__mlink"><i class="fas fa-building"></i> RERA Projects</a>
