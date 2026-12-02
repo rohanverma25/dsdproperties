@@ -419,7 +419,9 @@
             <div class="ab-tl-card ab-rv" style="--rd:.34s">
                 <div>
                     <h3>Summer 2026</h3>
-                    <p>Buyers whose property failed our verification started asking us the obvious next question: "Then which property should I buy?" So we began working with authorised property sellers.</p>
+                    <p>Buyers whose property failed our verification started asking us the obvious next question: "This one is disputed. Then which property should I buy?"</p>
+                    <p style="margin-top:10px;">Around the same time, we met Praveen. He was living in Dubai and wanted a plot in LDA's IT City, and he was stuck. He could not find a seller he could trust. Every seller quoted a different price for the same kind of plot, and the gaps were huge. From thousands of kilometres away, he had no way to tell which property was genuine, or how to get the right one at a fair price.</p>
+                    <p style="margin-top:10px;">When we spoke, Praveen told us this was not just his problem. Almost every NRI buying in Lucknow runs into it. Our buyers needed a safe property to buy, and NRIs like him needed someone on the ground they could trust. So Praveen joined us, and together we started selling property, working only with authorised sellers.</p>
                     <p style="margin-top:10px;">Today we do both. We sell plots and flats in Lucknow from authorised sellers and dealers, and we verify property for anyone who is buying, from us or from anyone else.</p>
                 </div>
             </div>
