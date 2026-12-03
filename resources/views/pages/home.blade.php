@@ -521,7 +521,7 @@
 </div>
 
 {{-- ═════════════ BUY PLOTS (4 Dec 2026: only the 3 schemes we sell) ═════════════
-     Card images are crops of each scheme's official layout plan (not AI pictures).
+     Card images: IT City + Wellness = ChatGPT illustrations (user, 4 Dec), captioned as such; Saumitra = official layout crop.
      Swap in the team's own site photos when they arrive; keep the map credit line honest. --}}
 @php
     $waNo = config('contact.wa');
@@ -532,8 +532,8 @@
             'badge' => 'LDA scheme',
             'line'  => 'Farmer-quota plots and land-pooling land',
             'loc'   => 'Sultanpur Road',
-            'img'   => 'images/home/plot-it-city-layout.webp',
-            'map'   => 'Map: LDA layout plan, revised Mar 2026',
+            'img'   => 'images/home/plot-it-city.webp',
+            'map'   => 'Illustration, not a site photo',
             'guide' => '/blog/it-city-lucknow-lda-plots-guide-2026#sector-map',
             'btn'   => 'Ask rates & sizes',
             'msg'   => 'Hi, I want to buy a plot in IT City Lucknow. Please share available plots and rates.',
@@ -544,8 +544,8 @@
             'badge' => 'LDA scheme',
             'line'  => 'Available plots and rates in the new scheme',
             'loc'   => 'Sultanpur Road',
-            'img'   => 'images/home/plot-wellness-city-layout.webp',
-            'map'   => 'Map: LDA tentative layout, Nov 2025',
+            'img'   => 'images/home/plot-wellness-city.webp',
+            'map'   => 'Illustration, not a site photo',
             'guide' => '/blog/wellness-city-lucknow-lda-plots-guide-2026#layout',
             'btn'   => 'Check availability',
             'msg'   => 'Hi, I want to buy a plot in Wellness City Lucknow. Please share which plots are available.',
@@ -570,7 +570,7 @@
             <div>
                 <div class="eyebrow rv">Buy a plot</div>
                 <h2 class="h2 rv" style="--d:.05s">Plots we are selling now</h2>
-                <p class="lead rv" style="--d:.1s">Three schemes in Lucknow. The pictures are each scheme's official layout plan, so you can see where the plots actually are.</p>
+                <p class="lead rv" style="--d:.1s">Three schemes in Lucknow. Tap “See the map” to view each scheme's official layout plan.</p>
             </div>
         </div>
 
