@@ -190,7 +190,10 @@
 .icon-btn:hover{border-color:var(--teal);color:var(--teal)!important}
 .empty{text-align:center;padding:56px 24px;border:1.5px dashed var(--line);border-radius:var(--r-lg);color:var(--ink-2)}
 .pcard__price a{color:inherit;text-decoration:none}
-.pcard__map{font-size:.72rem;color:var(--ink-3);margin-top:8px;margin-bottom:auto}
+.pcard__kicker{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+.pcard__offer{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin:10px 0 12px;padding:6px 12px;border-radius:12px;background:#e9f9ef;color:#137a3e;font-size:.8rem;font-weight:600}
+.pcard__offer svg{width:14px;height:14px;flex-shrink:0}
+.pcard__loc--push{margin-bottom:auto}
 .pcard__foot .link-arrow,.pcard__wa{white-space:nowrap}
 .pcard__foot:has(.pcard__wa){gap:10px;flex-wrap:wrap}
 .pcard__wa{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;background:#25D366;color:#fff!important;font-size:.82rem;font-weight:600;text-decoration:none;transition:background .2s}
@@ -521,8 +524,8 @@
 </div>
 
 {{-- ═════════════ BUY PLOTS (4 Dec 2026: only the 3 schemes we sell) ═════════════
-     Card images: IT City + Wellness = ChatGPT illustrations (user, 4 Dec), captioned as such; Saumitra = official layout crop.
-     Swap in the team's own site photos when they arrive; keep the map credit line honest. --}}
+     Card images: ChatGPT pictures the user supplied (4 Dec); Saumitra board text corrected from "Somytria".
+     Swap in the team's own site photos when they arrive. --}}
 @php
     $waNo = config('contact.wa');
     $plotSchemes = [
@@ -533,7 +536,6 @@
             'line'  => 'Farmer-quota plots and land-pooling land',
             'loc'   => 'Sultanpur Road',
             'img'   => 'images/home/plot-it-city.webp',
-            'map'   => 'Illustration, not a site photo',
             'guide' => '/blog/it-city-lucknow-lda-plots-guide-2026#sector-map',
             'btn'   => 'Ask rates & sizes',
             'msg'   => 'Hi, I want to buy a plot in IT City Lucknow. Please share available plots and rates.',
@@ -542,10 +544,9 @@
             'key'   => 'wellness',
             'name'  => 'Wellness City',
             'badge' => 'LDA scheme',
-            'line'  => 'Available plots and rates in the new scheme',
+            'line'  => 'Farmer-quota plots and land-pooling land',
             'loc'   => 'Sultanpur Road',
             'img'   => 'images/home/plot-wellness-city.webp',
-            'map'   => 'Illustration, not a site photo',
             'guide' => '/blog/wellness-city-lucknow-lda-plots-guide-2026#layout',
             'btn'   => 'Check availability',
             'msg'   => 'Hi, I want to buy a plot in Wellness City Lucknow. Please share which plots are available.',
@@ -554,10 +555,9 @@
             'key'   => 'saumitra',
             'name'  => 'Saumitra Vihar',
             'badge' => 'Awas Vikas · RERA approved',
-            'line'  => '2,000+ plots in phase 1',
+            'line'  => 'Farmer-quota plots',
             'loc'   => 'New Jail Road, Mohanlalganj',
-            'img'   => 'images/home/plot-saumitra-vihar-layout.webp',
-            'map'   => 'Map: Awas Vikas layout (UP RERA), Jul 2026',
+            'img'   => 'images/home/plot-saumitra-vihar.webp',
             'guide' => '/blog/saumitra-vihar-yojana-lucknow-2026#layout-naksha',
             'btn'   => 'Get plot details',
             'msg'   => 'Hi, I want to buy a plot in Saumitra Vihar. Please share available plot sizes and rates.',
@@ -578,16 +578,13 @@
             @foreach($plotSchemes as $s)
             <article class="pcard rv" style="--d:{{ $loop->index * 0.07 }}s">
                 <a href="{{ url($s['guide']) }}" class="pcard__img" tabindex="-1" aria-hidden="true">
-                    <img src="{{ asset($s['img']) }}" alt="" width="400" height="300" loading="lazy" decoding="async">
-                    <span class="pcard__tags">
-                        <span class="tag">{{ $s['badge'] }}</span>
-                    </span>
+                    <img src="{{ asset($s['img']) }}" alt="{{ $s['name'] }}, Lucknow" width="400" height="300" loading="lazy" decoding="async">
                 </a>
                 <div class="pcard__body">
+                    <div class="pcard__kicker">{{ $s['badge'] }}</div>
                     <h3 class="pcard__price" style="margin:0"><a href="{{ url($s['guide']) }}">{{ $s['name'] }}</a></h3>
-                    <p class="pcard__title" style="margin:4px 0 6px">{{ $s['line'] }}</p>
-                    <div class="pcard__loc">{!! $pin !!} {{ $s['loc'] }}, Lucknow</div>
-                    <div class="pcard__map">{{ $s['map'] }}</div>
+                    <div class="pcard__offer">{!! $tick !!} {{ $s['line'] }}</div>
+                    <div class="pcard__loc pcard__loc--push">{!! $pin !!} {{ $s['loc'] }}, Lucknow</div>
                     <div class="pcard__foot">
                         <a href="{{ url($s['guide']) }}" class="link-arrow">See the map {!! $arrow !!}</a>
                         <a class="pcard__wa" target="_blank" rel="noopener" data-cta-kind="buy-plot-{{ $s['key'] }}"
