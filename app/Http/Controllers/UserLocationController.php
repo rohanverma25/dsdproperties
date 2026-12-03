@@ -179,7 +179,15 @@ class UserLocationController extends Controller
             ->orderBy('page')
             ->get();
 
-        return response()->json($rows);
+        // Column dates come from the server (app timezone = IST), not the
+        // browser: the browser's toISOString() is UTC, which dropped "today"
+        // before 05:30 IST.
+        $dates = [];
+        for ($i = $days - 1; $i >= 0; $i--) {
+            $dates[] = Carbon::today()->subDays($i)->toDateString();
+        }
+
+        return response()->json(['dates' => $dates, 'rows' => $rows]);
     }
 
     /**

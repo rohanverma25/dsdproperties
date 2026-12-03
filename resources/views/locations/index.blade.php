@@ -476,15 +476,9 @@ $(document).ready(function() {
         return { bg: '#15803d', fg: '#fff' };
     }
 
-    function buildHeatmap(rows, days) {
-        // Build date list (oldest → newest)
-        var dates = [];
-        var now = new Date();
-        for (var i = days - 1; i >= 0; i--) {
-            var d = new Date(now);
-            d.setDate(d.getDate() - i);
-            dates.push(d.toISOString().split('T')[0]);
-        }
+    function buildHeatmap(rows, dates) {
+        // Date list (oldest → newest) comes from the server in IST
+        var days = dates.length;
 
         // Build url → date → count map
         var urlMap = {};
@@ -575,8 +569,8 @@ $(document).ready(function() {
         $('#heatmap_loading').show().text('Loading…');
         $('#heatmap_container').hide();
         $('#heatmap_url_count').text('');
-        $.getJSON('{{ route('locations.url-stats') }}', { days: days }, function(rows) {
-            buildHeatmap(rows, days);
+        $.getJSON('{{ route('locations.url-stats') }}', { days: days, _: Date.now() }, function(res) {
+            buildHeatmap(res.rows, res.dates);
         }).fail(function(xhr){ $('#heatmap_loading').text('Error loading data. Status: ' + xhr.status); });
     }
 
