@@ -189,6 +189,13 @@
 .icon-btn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--ink-2)!important;transition:border-color .2s,color .2s}
 .icon-btn:hover{border-color:var(--teal);color:var(--teal)!important}
 .empty{text-align:center;padding:56px 24px;border:1.5px dashed var(--line);border-radius:var(--r-lg);color:var(--ink-2)}
+.pcard__price a{color:inherit;text-decoration:none}
+.pcard__map{font-size:.72rem;color:var(--ink-3);margin-top:8px;margin-bottom:auto}
+.pcard__foot .link-arrow,.pcard__wa{white-space:nowrap}
+.pcard__foot:has(.pcard__wa){gap:10px;flex-wrap:wrap}
+.pcard__wa{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;background:#25D366;color:#fff!important;font-size:.82rem;font-weight:600;text-decoration:none;transition:background .2s}
+.pcard__wa:hover{background:#1ebe5a}
+@media(max-width:640px){.pcard__wa{padding:8px 12px;font-size:.78rem}.pcard__foot .link-arrow{font-size:.82rem}}
 
 /* ── Services bento ─────────────────────────────────── */
 .bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-auto-rows:minmax(220px,auto);gap:20px}
@@ -513,60 +520,87 @@
     </div>
 </div>
 
-{{-- ═════════════ PROPERTIES ═════════════ --}}
+{{-- ═════════════ BUY PLOTS (4 Dec 2026: only the 3 schemes we sell) ═════════════
+     Card images are crops of each scheme's official layout plan (not AI pictures).
+     Swap in the team's own site photos when they arrive; keep the map credit line honest. --}}
+@php
+    $waNo = config('contact.wa');
+    $plotSchemes = [
+        [
+            'key'   => 'it-city',
+            'name'  => 'IT City',
+            'badge' => 'LDA scheme',
+            'line'  => 'Farmer-quota plots and land-pooling land',
+            'loc'   => 'Sultanpur Road',
+            'img'   => 'images/home/plot-it-city-layout.webp',
+            'map'   => 'Map: LDA layout plan, revised Mar 2026',
+            'guide' => '/blog/it-city-lucknow-lda-plots-guide-2026#sector-map',
+            'btn'   => 'Ask rates & sizes',
+            'msg'   => 'Hi, I want to buy a plot in IT City Lucknow. Please share available plots and rates.',
+        ],
+        [
+            'key'   => 'wellness',
+            'name'  => 'Wellness City',
+            'badge' => 'LDA scheme',
+            'line'  => 'Available plots and rates in the new scheme',
+            'loc'   => 'Sultanpur Road',
+            'img'   => 'images/home/plot-wellness-city-layout.webp',
+            'map'   => 'Map: LDA tentative layout, Nov 2025',
+            'guide' => '/blog/wellness-city-lucknow-lda-plots-guide-2026#layout',
+            'btn'   => 'Check availability',
+            'msg'   => 'Hi, I want to buy a plot in Wellness City Lucknow. Please share which plots are available.',
+        ],
+        [
+            'key'   => 'saumitra',
+            'name'  => 'Saumitra Vihar',
+            'badge' => 'Awas Vikas · RERA approved',
+            'line'  => '2,000+ plots in phase 1',
+            'loc'   => 'New Jail Road, Mohanlalganj',
+            'img'   => 'images/home/plot-saumitra-vihar-layout.webp',
+            'map'   => 'Map: Awas Vikas layout (UP RERA), Jul 2026',
+            'guide' => '/blog/saumitra-vihar-yojana-lucknow-2026#layout-naksha',
+            'btn'   => 'Get plot details',
+            'msg'   => 'Hi, I want to buy a plot in Saumitra Vihar. Please share available plot sizes and rates.',
+        ],
+    ];
+@endphp
 <section class="section">
     <div class="wrap">
         <div class="sec-head">
             <div>
-                <div class="eyebrow rv">Latest listings</div>
-                <h2 class="h2 rv" style="--d:.05s">Properties in Lucknow</h2>
-                <p class="lead rv" style="--d:.1s">Flats, houses, plots and commercial spaces — every listing reviewed before it goes live.</p>
+                <div class="eyebrow rv">Buy a plot</div>
+                <h2 class="h2 rv" style="--d:.05s">Plots we are selling now</h2>
+                <p class="lead rv" style="--d:.1s">Three schemes in Lucknow. The pictures are each scheme's official layout plan, so you can see where the plots actually are.</p>
             </div>
-            <a href="{{ route('properties.index') }}" class="btn btn-line rv">View all properties {!! $arrow !!}</a>
         </div>
 
-        @if($properties->isEmpty())
-            <div class="empty rv">
-                <h3 style="margin:0 0 6px;font-size:1.05rem">New listings coming soon</h3>
-                <p style="margin:0;font-size:.9rem">Own a property in Lucknow? <a href="/seller/register" style="color:var(--teal);font-weight:600">List it free</a>.</p>
-            </div>
-        @else
-            <div class="props">
-                @foreach($properties as $p)
-                @php $img = $propImage($p); @endphp
-                <article class="pcard rv" style="--d:{{ ($loop->index % 3) * 0.07 }}s">
-                    <a href="{{ route('properties.show', $p->slug) }}" class="pcard__img" tabindex="-1" aria-hidden="true">
-                        @if($img)
-                            <img src="{{ $img }}" alt="" width="400" height="300" loading="lazy" decoding="async">
-                        @else
-                            <span class="pcard__ph"><svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
-                        @endif
-                        <span class="pcard__tags">
-                            <span class="tag">{{ $p->getTypeLabel() }}</span>
-                        </span>
-                    </a>
-                    <div class="pcard__body">
-                        <div class="pcard__price">{{ $p->getPriceDisplay() }}</div>
-                        <h3 class="pcard__title"><a href="{{ route('properties.show', $p->slug) }}">{{ $p->title }}</a></h3>
-                        <div class="pcard__loc">{!! $pin !!} {{ $p->locality }}, Lucknow</div>
-                        @if($p->bedrooms > 0 || $p->bathrooms || $p->area)
-                        <div class="pcard__specs">
-                            @if($p->bedrooms > 0)<span class="spec">{{ $p->bedrooms }} BHK</span>@endif
-                            @if($p->bathrooms)<span class="spec">{{ $p->bathrooms }} Bath</span>@endif
-                            @if($p->area)<span class="spec">{{ number_format($p->area, 0) }} {{ $p->getAreaUnitLabel() }}</span>@endif
-                        </div>
-                        @endif
-                        <div class="pcard__foot">
-                            <a href="{{ route('properties.show', $p->slug) }}" class="link-arrow">View details {!! $arrow !!}</a>
-                            @if($p->lat && $p->lng)
-                            <a href="https://www.google.com/maps?q={{ $p->lat }},{{ $p->lng }}" target="_blank" rel="noopener" class="icon-btn" title="Open location in Google Maps" aria-label="Open location in Google Maps">{!! $pin !!}</a>
-                            @endif
-                        </div>
+        <div class="props">
+            @foreach($plotSchemes as $s)
+            <article class="pcard rv" style="--d:{{ $loop->index * 0.07 }}s">
+                <a href="{{ url($s['guide']) }}" class="pcard__img" tabindex="-1" aria-hidden="true">
+                    <img src="{{ asset($s['img']) }}" alt="" width="400" height="300" loading="lazy" decoding="async">
+                    <span class="pcard__tags">
+                        <span class="tag">{{ $s['badge'] }}</span>
+                    </span>
+                </a>
+                <div class="pcard__body">
+                    <h3 class="pcard__price" style="margin:0"><a href="{{ url($s['guide']) }}">{{ $s['name'] }}</a></h3>
+                    <p class="pcard__title" style="margin:4px 0 6px">{{ $s['line'] }}</p>
+                    <div class="pcard__loc">{!! $pin !!} {{ $s['loc'] }}, Lucknow</div>
+                    <div class="pcard__map">{{ $s['map'] }}</div>
+                    <div class="pcard__foot">
+                        <a href="{{ url($s['guide']) }}" class="link-arrow">See the map {!! $arrow !!}</a>
+                        <a class="pcard__wa" target="_blank" rel="noopener" data-cta-kind="buy-plot-{{ $s['key'] }}"
+                           href="https://wa.me/{{ $waNo }}?text={{ rawurlencode($s['msg'].' (from dsdproperties.in home)') }}">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.22-3.74.99 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.89 6.99c0 5.45-4.44 9.88-9.88 9.88zm8.41-18.3A11.82 11.82 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.48-8.41z"/></svg>
+                            {{ $s['btn'] }}
+                        </a>
                     </div>
-                </article>
-                @endforeach
-            </div>
-        @endif
+                </div>
+            </article>
+            @endforeach
+        </div>
+        <p class="rv" style="font-size:.75rem;color:var(--ink-3);margin:14px 0 0">Independent resale service; not affiliated with LDA or Awas Vikas.</p>
     </div>
 </section>
 
