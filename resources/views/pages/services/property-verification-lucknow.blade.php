@@ -383,7 +383,7 @@
         <div class="pv-hero__left">
             <div class="pv-hero__badge">
                 <span class="pv-pulse-dot"></span>
-                Hire Lucknow's Independent Property Verifier
+                Hire a Lucknow Property Verifier
             </div>
 
             <h1 class="pv-hero__h1">
@@ -393,7 +393,7 @@
             </h1>
 
             <p class="pv-hero__sub">
-                Don't pay ₹50 lakhs without spending ₹5,000 on independent verification. We physically check LDA allotment, registry, encumbrance, RERA, mutation and court records — at source, not just online. <strong style="color:#fff;">PDF report in 48 hours.</strong>
+                Don't pay ₹50 lakhs without spending ₹5,000 on verification. We physically check LDA allotment, registry, encumbrance, RERA, mutation and court records — at source, not just online. <strong style="color:#fff;">PDF report in 48 hours.</strong>
             </p>
 
             <div class="pv-hero__cta">
@@ -406,9 +406,10 @@
 
             <div class="pv-hero__pills">
                 <div class="pv-pill"><i class="fas fa-clock"></i> 48-Hour PDF Report</div>
-                <div class="pv-pill"><i class="fas fa-shield-alt"></i> Fixed Fee · Not the Seller's Agent</div>
+                <div class="pv-pill"><i class="fas fa-shield-alt"></i> Fixed Fee · No Hidden Charges</div>
                 <div class="pv-pill"><i class="fas fa-globe"></i> NRI Verification</div>
             </div>
+            <p style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.7);max-width:560px;">We also sell properties from trusted builders in Lucknow. Every property we sell goes through these same checks.</p>
         </div>
 
         <a class="pv-hero__card pv-hero__sample" href="{{ asset('downloads/DSD-Property-Verification-Sample-Report-Lucknow.pdf') }}" target="_blank" rel="noopener">

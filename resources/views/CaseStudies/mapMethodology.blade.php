@@ -1,6 +1,6 @@
 @extends('layouts.user-app')
 @section('title', 'Property Valuation Methodology | How DSD Calculates Lucknow Prices')
-@section('meta_description', 'Jaanein DSD Properties kaise Lucknow mein property ka sahi market rate calculate karta hai — 9-step process, real listing data, koi agent bias nahi.')
+@section('meta_description', 'Jaanein DSD Properties kaise Lucknow mein property ka sahi market rate calculate karta hai — 9-step process, real listing data, bina kisi andaze ke.')
 @section('content')
 <div class="cs-page">
 
@@ -49,7 +49,7 @@
 
         <div class="cs-hero__trust cs-reveal cs-reveal--delay-4">
             <span>✅ 100% Free</span>
-            <span>✅ No Agent Bias</span>
+            <span>✅ Real Listing Data</span>
             <span>✅ Lucknow-Specific Data</span>
         </div>
 

@@ -113,11 +113,11 @@
             <span class="ft-logo-city">Lucknow &middot; Buy Safely</span>
           </div>
         </div>
-        <p class="ft-desc">Honest data-driven property intelligence for Lucknow buyers. No agent bias. No inflated quotes.</p>
+        <p class="ft-desc">We do two things in Lucknow: we sell property from trusted builders, and we verify property papers before you buy.</p>
         <div class="ft-chips">
-          <span class="ft-chip">50+ Localities</span>
-          <span class="ft-chip">Zero Agent Bias</span>
-          <span class="ft-chip">100% Free</span>
+          <span class="ft-chip">Property Sales</span>
+          <span class="ft-chip">Property Verification</span>
+          <span class="ft-chip">Lucknow</span>
         </div>
         @unless(\App\Support\NoWhatsAppPages::active())
         <a class="ft-wa" href="https://wa.me/{{ config('contact.wa') }}?text=Hello%2C+I+have+a+query+about+your+services.">

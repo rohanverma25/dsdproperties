@@ -601,7 +601,7 @@
             <a href="/services/property-advisory-lucknow" class="tile rv" style="--d:.06s">
                 <span class="tile__ico" style="background:var(--accent-soft);color:var(--accent)"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
                 <h3>Property Advisory</h3>
-                <p>Unbiased guidance on buying, selling or investing. First consultation is free.</p>
+                <p>Honest guidance on buying, selling or investing. First consultation is free.</p>
                 <span class="link-arrow">Learn more {!! $arrow !!}</span>
             </a>
 

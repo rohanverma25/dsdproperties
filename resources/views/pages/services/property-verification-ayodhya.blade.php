@@ -767,8 +767,8 @@ $faqs = [
                 Every red flag we uncover is cross-verified against active dispute lists at the Faizabad District Court.
             </div>
             <div style="background:var(--pv-card); padding:20px; border-radius:12px; border:1px solid var(--pv-border);">
-                <strong style="color:var(--pv-teal); display:block; margin-bottom:6px;">🤝 Zero Broker Alliances</strong>
-                We do not sell these verified properties. We charge a clean, fixed fee to remain 100% independent and loyal only to you.
+                <strong style="color:var(--pv-teal); display:block; margin-bottom:6px;">🤝 Fixed Fee, Clear Report</strong>
+                Verification is a fixed-fee service. You get the same full report whoever is selling the property.
             </div>
         </div>
     </div>

@@ -81,7 +81,7 @@
     {
       "@type": "Question",
       "name": "Why hire a property advisor instead of going directly to a broker in Lucknow?",
-      "acceptedAnswer": { "@type": "Answer", "text": "A broker earns commission from the seller and is incentivised to close the deal — not to give you unbiased advice. A property advisor works for you, giving independent market analysis, honest locality comparisons, and negotiation support. DSD Properties charges no commission from buyers." }
+      "acceptedAnswer": { "@type": "Answer", "text": "A broker earns commission from the seller and is incentivised to close the deal — not to give you unbiased advice. A property advisor works for you, giving independent market analysis, honest locality comparisons, and negotiation support. DSD Properties does two things: we sell properties from trusted builders in Lucknow, and we verify property papers for a fixed fee. We tell you this upfront, and every property we sell goes through the same checks as our ₹5,000 verification." }
     },
     {
       "@type": "Question",
@@ -130,7 +130,7 @@
   "step": [
     { "@type": "HowToStep", "position": 1, "name": "WhatsApp or Call to Book", "text": "WhatsApp +91-{{ config('contact.phone') }} or call during office hours (Mon–Sat, 9 AM–7 PM). Share your requirement — buying, selling, or investment — and we schedule a 30-minute consultation, free of charge.", "url": "https://dsdproperties.in/services/property-advisory-lucknow" },
     { "@type": "HowToStep", "position": 2, "name": "Tell Us Your Budget and Goals", "text": "Share your budget range, preferred localities, timeline, and what you want to achieve — first home, investment, NRI purchase, or resale. The more specific, the better our advice.", "url": "https://dsdproperties.in/services/property-advisory-lucknow" },
-    { "@type": "HowToStep", "position": 3, "name": "Receive Unbiased Expert Analysis", "text": "We give you honest locality comparisons, builder evaluations, realistic price expectations, and legal red flags based on current Lucknow market data — with no commission motive from the seller's side.", "url": "https://dsdproperties.in/services/property-advisory-lucknow" },
+    { "@type": "HowToStep", "position": 3, "name": "Receive Honest Expert Analysis", "text": "We give you honest locality comparisons, builder evaluations, realistic price expectations, and legal red flags based on current Lucknow market data.", "url": "https://dsdproperties.in/services/property-advisory-lucknow" },
     { "@type": "HowToStep", "position": 4, "name": "Choose Paid Advisory if Needed", "text": "If deeper support is required — site visits, negotiation, legal consultation, or end-to-end advisory — we offer paid packages starting at ₹3,000. No obligation to proceed beyond the free consultation.", "url": "https://dsdproperties.in/services/property-advisory-lucknow" }
   ]
 }
@@ -827,7 +827,7 @@
     <div class="pa-container">
         <span class="pa-slabel pa-rv">Why DSD Properties Exists</span>
         <h2 class="pa-stitle pa-rv">Founded by a Buyer Who Got Burned</h2>
-        <p class="pa-ssub pa-rv">DSD Properties was not started as a brokerage. It was started because the founder personally lost money on a Lucknow property purchase — and decided no one else should.</p>
+        <p class="pa-ssub pa-rv">DSD Properties was started because the founder personally lost money on a Lucknow property purchase — and decided no one else should.</p>
 
         <div class="pa-founder pa-rv">
             <div class="pa-founder__head">
@@ -844,10 +844,10 @@
                 When I dug deeper into the registry data on igrsup.gov.in and cross-checked with actual sale deeds in those areas, I realised the truth: <strong>brokers were quoting whatever they thought I would pay</strong>, not what the plot was worth. The broker working closest with me would have made a 2% commission on the inflated price — about ₹1.4 lakh extra in his pocket, paid by me.
             </p>
             <p>
-                That experience is why DSD Properties exists. We are <strong>not a brokerage</strong>. We charge zero commission from buyers. Our advisory is funded by transparent flat fees — so our only incentive is to give you the truth: real circle rates, real recent transaction prices, real builder track records, real risks. If a property is overpriced by ₹5 lakh, we will tell you. If a builder has 18 months of delay history, we will show you the RERA records.
+                That experience is why DSD Properties works the way it does. We do two things: we <strong>sell properties from trusted builders</strong>, and we <strong>verify property papers for a fixed fee</strong>. Either way, we give you the truth: real circle rates, real recent transaction prices, real builder track records, real risks. If a property is overpriced by ₹5 lakh, we will tell you. If a builder has 18 months of delay history, we will show you the RERA records.
             </p>
             <p>
-                I run DSD Properties as a Lucknow-based platform with a verification-first focus. Every advisory engagement is grounded in primary data — IGRSUP registry records, UP RERA filings, LDA scheme documents, and our own physical site visits. No paid rankings, no builder kickbacks, no broker commissions. Just data, and honesty about what it means for you.
+                I run DSD Properties as a Lucknow-based platform with a verification-first focus. Every advisory engagement is grounded in primary data — IGRSUP registry records, UP RERA filings, LDA scheme documents, and our own physical site visits. No paid rankings. Just data, and honesty about what it means for you.
             </p>
         </div>
     </div>
@@ -921,7 +921,7 @@
                     <tr>
                         <td>Who pays them</td>
                         <td class="pa-cell-bad">Seller / builder (1–2% commission)</td>
-                        <td class="pa-cell-good">You — flat fee, no commission</td>
+                        <td class="pa-cell-good">Fixed fee for verification; when we sell you a property, we say so upfront</td>
                     </tr>
                     <tr>
                         <td>Incentive</td>
@@ -936,7 +936,7 @@
                     <tr>
                         <td>Builder evaluation</td>
                         <td class="pa-cell-bad">Promotes builders who pay highest commission</td>
-                        <td class="pa-cell-good">Independent assessment from RERA records, no kickbacks</td>
+                        <td class="pa-cell-good">Assessment from RERA records; we only sell for builders we trust</td>
                     </tr>
                     <tr>
                         <td>Legal due diligence</td>
@@ -1385,7 +1385,7 @@
                     <i class="fas fa-chevron-down"></i>
                 </button>
                 <div class="pa-faq-a">
-                    A broker earns commission from the seller — typically 1–2% of the deal value — and is incentivised to close the sale, not give you honest advice. A property advisor works exclusively for you. At DSD Properties, we charge no commission from buyers and have no financial relationship with any builder or seller. Our only revenue is the flat advisory fee you pay, which means our incentive aligns with telling you the truth — including telling you to walk away from a deal when the data says walk away.
+                    A broker earns commission from the seller — typically 1–2% of the deal value — and is incentivised to close the sale, not give you honest advice. A property advisor gives you independent market analysis, honest locality comparisons, and negotiation support. DSD Properties does two things: we sell properties from trusted builders in Lucknow, and we verify property papers for a fixed fee. We tell you this upfront, and every property we sell goes through the same checks as our ₹5,000 verification.
                 </div>
             </div>
 
@@ -1431,11 +1431,11 @@
 
             <div class="pa-faq-item pa-rv" style="--rd:.28s">
                 <button class="pa-faq-q" onclick="paToggleFaq(this)">
-                    <span>Do you take any commission from builders or sellers?</span>
+                    <span>Do you also sell property?</span>
                     <i class="fas fa-chevron-down"></i>
                 </button>
                 <div class="pa-faq-a">
-                    No. Zero commission, no kickbacks, no referral fees, no sponsored placements. Our entire revenue comes from transparent flat fees paid by the buyer for advisory and verification services. This is structurally different from a brokerage — and it is the reason we can give you genuinely unbiased advice. If a builder offered us a commission to recommend their project, we would lose every future client who later checked our credibility. Our business depends on staying honest.
+                    Yes. DSD Properties does two things: we sell properties from trusted builders in Lucknow, and we verify property papers for a fixed fee. We tell you upfront when a property is one we are selling, and every property we sell goes through the same checks as our ₹5,000 verification. No sponsored placements on this site — a builder cannot pay to be ranked higher.
                 </div>
             </div>
 

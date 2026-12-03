@@ -413,7 +413,7 @@
         <span class="ct-eyebrow-dot"></span>We're Here to Help
       </div>
       <h1>Let's Start a<br><em>Conversation</em></h1>
-      <p>Have a question about Lucknow's property market? Need an honest estimate? Our team responds within 24 hours — no agent bias, no fluff.</p>
+      <p>Have a question about Lucknow's property market? Need an honest estimate? Our team responds within 24 hours with straight answers.</p>
     </div>
     <div class="ct-hero-wave">
       <svg viewBox="0 0 1440 56" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
@@ -570,7 +570,7 @@
       <!-- Beta CTA -->
       <div class="ct-beta-card" id="ct-beta">
         <h3>Free AI Valuation</h3>
-        <p>Get an instant, data-driven price estimate for any property in Lucknow — no agent, no cost.</p>
+        <p>Get an instant, data-driven price estimate for any property in Lucknow — free, no obligation.</p>
         <a href="/" class="ct-beta-link">
           Get My Estimate
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
