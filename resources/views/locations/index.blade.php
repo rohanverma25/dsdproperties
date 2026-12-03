@@ -120,6 +120,8 @@
                             <th>Region</th>
                             <th>Country</th>
                             <th>Date</th>
+                            <th>Visits</th>
+                            <th>Last Visit</th>
                         </tr>
                     </thead>
                 </table>
@@ -149,6 +151,10 @@
         <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
             <span class="fw-bold">📊 Page URL Daily Traffic</span>
             <div class="d-flex align-items-center gap-2">
+                <select id="heatmap_mode" class="form-select form-select-sm" style="width:auto;" title="New visitors = first visit of an IP. All visits = also counts returning visitors (4 h+ gap), recorded from 4 Dec 2026.">
+                    <option value="new" selected>New visitors</option>
+                    <option value="all">All visits (incl. returning)</option>
+                </select>
                 <select id="heatmap_days" class="form-select form-select-sm" style="width:auto;">
                     <option value="7">Last 7 days</option>
                     <option value="14">Last 14 days</option>
@@ -166,7 +172,54 @@
                 <table id="heatmap_table" class="table table-bordered table-sm mb-0" style="font-size:12px;border-collapse:separate;border-spacing:0;"></table>
             </div>
             <div class="px-3 py-2 border-top" style="font-size:11px;color:#94a3b8;">
-                ↑ going up (last 7d vs prev 7d) &nbsp;·&nbsp; ↓ going down &nbsp;·&nbsp; – no change &nbsp;·&nbsp; cells coloured by visit intensity
+                ↑ going up (last 7d vs prev 7d) &nbsp;·&nbsp; ↓ going down &nbsp;·&nbsp; – no change &nbsp;·&nbsp; cells coloured by visit intensity &nbsp;·&nbsp; India only
+            </div>
+        </div>
+    </div>
+
+    {{-- ── Returning visitors ── --}}
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span class="fw-bold">🔁 Returning Visitors (India)</span>
+            <div class="d-flex align-items-center gap-2">
+                <select id="ret_days" class="form-select form-select-sm" style="width:auto;">
+                    <option value="7">Last 7 days</option>
+                    <option value="30" selected>Last 30 days</option>
+                    <option value="90">Last 90 days</option>
+                </select>
+                <button id="reload_ret" class="btn btn-sm btn-outline-primary">↻ Refresh</button>
+            </div>
+        </div>
+        <div class="card-body">
+            <p class="text-muted mb-3" style="font-size:12px;">
+                A visit = an IP's first page after a gap of 4 hours or more. Returning visits reuse the stored location (no ipinfo call).
+                Recording started 4 Dec 2026, so older visitors all show 1 visit until they come back.
+                Mobile networks change and share IPs, so this undercounts some people and can merge others.
+            </p>
+            <div id="ret_buckets" class="d-flex flex-wrap gap-2 mb-3"></div>
+            <div class="row g-3">
+                <div class="col-lg-5">
+                    <h6 class="fw-bold">Per day</h6>
+                    <div style="max-height:420px;overflow-y:auto;">
+                        <table class="table table-sm table-bordered mb-0" style="font-size:12.5px;">
+                            <thead class="table-light" style="position:sticky;top:0;">
+                                <tr><th>Date</th><th>Visits</th><th>New</th><th>Returning</th><th>Returning people</th></tr>
+                            </thead>
+                            <tbody id="ret_daily"><tr><td colspan="5" class="text-muted">Loading…</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <h6 class="fw-bold">Who came back most <span class="text-muted fw-normal" id="ret_top_count"></span></h6>
+                    <div style="max-height:420px;overflow-y:auto;">
+                        <table class="table table-sm table-bordered mb-0" style="font-size:12px;">
+                            <thead class="table-light" style="position:sticky;top:0;">
+                                <tr><th>IP</th><th>City</th><th>Visits</th><th>Last visit</th><th>Landing page of each visit</th></tr>
+                            </thead>
+                            <tbody id="ret_top"><tr><td colspan="5" class="text-muted">Loading…</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -348,6 +401,8 @@ $(document).ready(function() {
             {data: 'region', name: 'region'},
             {data: 'country', name: 'country'},
             {data: 'created_at', name: 'created_at'},
+            {data: 'visit_count', name: 'visit_count', defaultContent: '1'},
+            {data: 'last_visit_at', name: 'last_visit_at', defaultContent: ''},
         ],
         dom: "<'row mb-2'<'col-md-6'l><'col-md-6 text-end'B>>" +
              "<'row'<'col-sm-12'tr>>" +
@@ -569,10 +624,12 @@ $(document).ready(function() {
         $('#heatmap_loading').show().text('Loading…');
         $('#heatmap_container').hide();
         $('#heatmap_url_count').text('');
-        $.getJSON('{{ route('locations.url-stats') }}', { days: days, _: Date.now() }, function(res) {
+        $.getJSON('{{ route('locations.url-stats') }}', { days: days, mode: $('#heatmap_mode').val(), _: Date.now() }, function(res) {
             buildHeatmap(res.rows, res.dates);
         }).fail(function(xhr){ $('#heatmap_loading').text('Error loading data. Status: ' + xhr.status); });
     }
+
+    $('#heatmap_mode').on('change', loadHeatmap);
 
     $('#reload_heatmap, #heatmap_days').on('click change', function(e){
         if (e.type === 'click' && this.id !== 'reload_heatmap') return;
@@ -580,6 +637,59 @@ $(document).ready(function() {
     });
 
     loadHeatmap();
+
+    // ── Returning visitors ──
+    function esc(s) { return $('<div>').text(s == null ? '' : String(s)).html(); }
+    function shortUrl(u) {
+        var p = String(u || '').replace(/^https?:\/\/[^\/]+/, '') || '/';
+        return p.length > 60 ? p.substring(0, 57) + '…' : p;
+    }
+
+    function loadReturning() {
+        $('#ret_daily, #ret_top').html('<tr><td colspan="5" class="text-muted">Loading…</td></tr>');
+        $.getJSON('{{ route('locations.returning') }}', {
+            days: $('#ret_days').val(),
+            pass: new URLSearchParams(location.search).get('pass') || '',
+            _: Date.now()
+        }, function(res) {
+            var b = res.buckets || {};
+            var chip = function(label, n, cls) {
+                return '<span class="badge ' + cls + ' px-3 py-2" style="font-size:12.5px;">' + label + ': ' + (parseInt(n) || 0).toLocaleString('en-IN') + '</span>';
+            };
+            $('#ret_buckets').html(
+                '<span class="text-muted me-1" style="font-size:12px;align-self:center;">All Indian IPs ever, by visits →</span>' +
+                chip('1 visit', b.once, 'bg-light text-dark border') +
+                chip('2 visits', b.twice, 'bg-info text-dark') +
+                chip('3–4 visits', b.three_four, 'bg-primary') +
+                chip('5+ visits', b.five_plus, 'bg-success')
+            );
+
+            var d = '';
+            (res.daily || []).forEach(function(r) {
+                d += '<tr><td>' + esc(r.date) + '</td><td>' + r.visits + '</td><td>' + r.new_visits + '</td><td class="fw-bold text-success">' + r.returning_visits + '</td><td>' + r.returning_people + '</td></tr>';
+            });
+            $('#ret_daily').html(d || '<tr><td colspan="5" class="text-muted">No visits recorded yet.</td></tr>');
+
+            var t = '';
+            (res.top || []).forEach(function(r) {
+                var log = (r.visits_log || []).map(function(v) {
+                    return '<div style="white-space:nowrap;"><span class="text-muted">#' + v.no + ' ' + esc(String(v.at).substring(5, 16)) + '</span> ' +
+                        '<a href="' + esc(v.page) + '" target="_blank" title="' + esc(v.page) + '">' + esc(shortUrl(v.page)) + '</a></div>';
+                }).join('');
+                if (!log) log = '<span class="text-muted">first visit before 4 Dec</span>';
+                t += '<tr><td style="white-space:nowrap;">' + esc(r.ip) + '</td><td>' + esc(r.city || '') + '</td><td class="fw-bold text-center">' + r.visit_count + '</td>' +
+                     '<td style="white-space:nowrap;">' + esc(r.last_visit_at || '') + '</td><td>' + log + '</td></tr>';
+            });
+            $('#ret_top').html(t || '<tr><td colspan="5" class="text-muted">No returning visitors yet in this period.</td></tr>');
+            $('#ret_top_count').text((res.top || []).length ? '(' + res.top.length + ')' : '');
+        }).fail(function(xhr) {
+            $('#ret_daily, #ret_top').html('<tr><td colspan="5" class="text-danger">Error loading data. Status: ' + xhr.status + '</td></tr>');
+        });
+    }
+
+    $('#ret_days').on('change', loadReturning);
+    $('#reload_ret').on('click', loadReturning);
+    loadReturning();
 });
 </script>
 </body>

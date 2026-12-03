@@ -11,7 +11,7 @@ class UserLocation extends Model
 
     // Add 'ip' to allow mass assignment
     protected $fillable = [
-            'ip', 'page', 'city', 'region', 'country', 'created_at', 'updated_at'
+            'ip', 'page', 'city', 'region', 'country', 'visit_count', 'last_visit_at', 'created_at', 'updated_at'
         ];
 
     protected function serializeDate(\DateTimeInterface $date)

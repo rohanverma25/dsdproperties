@@ -716,6 +716,7 @@ Route::get('/locations/data', [UserLocationController::class, 'getData'])->name(
 Route::get('/locations/charts', [UserLocationController::class, 'getChartData'])->name('locations.charts');
 Route::get('/locations/summary', [UserLocationController::class, 'getDailySummary'])->name('locations.summary');
 Route::get('/locations/url-stats', [UserLocationController::class, 'getUrlDailyStats'])->name('locations.url-stats');
+Route::get('/locations/returning', [UserLocationController::class, 'getReturning'])->name('locations.returning');
 require __DIR__.'/auth.php';
 
 //unscribe route

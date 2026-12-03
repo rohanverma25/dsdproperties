@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\UserLocation;
+use App\Models\UserVisit;
 use App\Models\ValuationLog;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -72,7 +73,7 @@ class UserLocationController extends Controller
 
         // Sorting Logic
         // Columns indexed by DataTables
-        $columns = ['id', 'ip', 'page', 'city', 'region', 'country', 'created_at'];
+        $columns = ['id', 'ip', 'page', 'city', 'region', 'country', 'created_at', 'visit_count', 'last_visit_at'];
         
         if ($request->has('order')) {
             $columnIndex = $request->input('order.0.column');
@@ -172,9 +173,13 @@ class UserLocationController extends Controller
 
         $from = Carbon::now()->subDays($days - 1)->startOfDay();
 
-        $rows = UserLocation::select('page', DB::raw('DATE(created_at) as date'), DB::raw('COUNT(*) as visits'))
-            ->where('created_at', '>=', $from)
+        // mode=new  → first-ever landing page per IP (user_locations, full history)
+        // mode=all  → every visit incl. returning ones (user_visits, from 4 Dec 2026)
+        $source = $request->input('mode') === 'all' ? UserVisit::query() : UserLocation::query();
+
+        $rows = $source->select('page', DB::raw('DATE(created_at) as date'), DB::raw('COUNT(*) as visits'))
             ->where('country', '=', 'IN')
+            ->where('created_at', '>=', $from)
             ->groupBy('page', 'date')
             ->orderBy('page')
             ->get();
@@ -188,6 +193,72 @@ class UserLocationController extends Controller
         }
 
         return response()->json(['dates' => $dates, 'rows' => $rows]);
+    }
+
+    /**
+     * 6. Returning visitors (India): new vs returning visits per day, and the
+     *    IPs that came back most, with the pages they landed on each visit.
+     *    Shows IPs, so it needs the same pass as /users.
+     */
+    public function getReturning(Request $request)
+    {
+        if ($request->input('pass') !== 'dsd26') {
+            abort(403, 'Unauthorized');
+        }
+
+        $days = min(max((int) $request->input('days', 30), 1), 90);
+        $from = Carbon::today()->subDays($days - 1);
+
+        $daily = UserVisit::selectRaw("
+                DATE(created_at) as date,
+                COUNT(*) as visits,
+                SUM(visit_no = 1) as new_visits,
+                SUM(visit_no > 1) as returning_visits,
+                COUNT(DISTINCT CASE WHEN visit_no > 1 THEN ip END) as returning_people
+            ")
+            ->where('country', 'IN')
+            ->where('created_at', '>=', $from)
+            ->groupBy('date')
+            ->orderBy('date', 'desc')
+            ->get();
+
+        // Visit buckets across all known Indian IPs (full history of the counter).
+        $buckets = UserLocation::selectRaw("
+                SUM(visit_count = 1) as once,
+                SUM(visit_count = 2) as twice,
+                SUM(visit_count BETWEEN 3 AND 4) as three_four,
+                SUM(visit_count >= 5) as five_plus
+            ")
+            ->where('country', 'IN')
+            ->first();
+
+        $top = UserLocation::select('id', 'ip', 'city', 'region', 'visit_count', 'created_at', 'last_visit_at')
+            ->where('country', 'IN')
+            ->where('visit_count', '>', 1)
+            ->where('last_visit_at', '>=', $from)
+            ->orderByDesc('visit_count')
+            ->orderByDesc('last_visit_at')
+            ->limit(200)
+            ->get();
+
+        $pages = UserVisit::whereIn('user_location_id', $top->pluck('id'))
+            ->orderBy('created_at')
+            ->get(['user_location_id', 'page', 'visit_no', 'created_at'])
+            ->groupBy('user_location_id');
+
+        $top->each(function ($row) use ($pages) {
+            $row->visits_log = ($pages[$row->id] ?? collect())->map(fn ($v) => [
+                'no'   => $v->visit_no,
+                'at'   => $v->created_at,
+                'page' => $v->page,
+            ])->values();
+        });
+
+        return response()->json([
+            'daily'   => $daily,
+            'buckets' => $buckets,
+            'top'     => $top,
+        ]);
     }
 
     /**
