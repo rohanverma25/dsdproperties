@@ -296,7 +296,7 @@
                             <div class="hdr__dropdown-item-ico">🛡️</div>
                             <div>
                                 <span class="hdr__dropdown-item-title">Property Verification</span>
-                                <span class="hdr__dropdown-item-sub">Legal doc check · From ₹5,000</span>
+                                <span class="hdr__dropdown-item-sub">Lucknow · ₹5,000 fixed fee</span>
                             </div>
                         </a>
                         <a href="/services/property-advisory-lucknow" class="hdr__dropdown-item" role="menuitem">
@@ -308,40 +308,19 @@
                         </a>
                     </div>
 
-                    {{-- Right: verify by city --}}
+                    {{-- Right: plot schemes we sell (verification is Lucknow-only since 4 Dec 2026; other-city pages stay live but unlinked here) --}}
                     <div class="hdr__mega-right">
-                        <p class="hdr__mega-head">Verify by City</p>
-                        <div class="hdr__mega-cities">
-                            <a href="/services/property-verification-lucknow" class="hdr__city-link">
-                                <span class="hdr__city-dot"></span> Lucknow
+                        <p class="hdr__mega-head">Plots We Sell</p>
+                        <div class="hdr__mega-cities" style="grid-template-columns:1fr;">
+                            <a href="/blog/saumitra-vihar-yojana-lucknow-2026" class="hdr__city-link">
+                                <span class="hdr__city-dot"></span> Saumitra Vihar
                             </a>
-                            <a href="/services/property-verification-varanasi" class="hdr__city-link">
-                                <span class="hdr__city-dot"></span> Varanasi
+                            <a href="/blog/it-city-lucknow-lda-plots-guide-2026" class="hdr__city-link">
+                                <span class="hdr__city-dot"></span> IT City
                             </a>
-                            <a href="/services/property-verification-ayodhya" class="hdr__city-link">
-                                <span class="hdr__city-dot"></span> Ayodhya
+                            <a href="/blog/wellness-city-lucknow-lda-plots-guide-2026" class="hdr__city-link">
+                                <span class="hdr__city-dot"></span> Wellness City
                             </a>
-                            <a href="/services/property-verification-gorakhpur" class="hdr__city-link">
-                                <span class="hdr__city-dot"></span> Gorakhpur
-                            </a>
-                            <a href="/services/property-verification-agra" class="hdr__city-link">
-                                <span class="hdr__city-dot"></span> Agra
-                            </a>
-                            <a href="/services/property-verification-prayagraj" class="hdr__city-link">
-                                <span class="hdr__city-dot"></span> Prayagraj
-                            </a>
-                            <a href="/services/property-verification-noida" class="hdr__city-link">
-                                <span class="hdr__city-dot"></span> Noida
-                            </a>
-                            <a href="/services/property-verification-greater-noida" class="hdr__city-link">
-                                <span class="hdr__city-dot"></span> Greater Noida
-                            </a>
-                            <span class="hdr__city-link hdr__city-link--soon">
-                                <span class="hdr__city-dot hdr__city-dot--soon"></span> Kanpur <span class="hdr__city-soon-tag">Soon</span>
-                            </span>
-                            <span class="hdr__city-link hdr__city-link--soon">
-                                <span class="hdr__city-dot hdr__city-dot--soon"></span> Mathura <span class="hdr__city-soon-tag">Soon</span>
-                            </span>
                         </div>
                     </div>
 
@@ -392,28 +371,16 @@
                 <i class="fas fa-lightbulb"></i> Property Advisory
             </a>
             <a href="/services/property-verification-lucknow" class="hdr__mlink-sub">
-                <i class="fas fa-shield-alt"></i> Verify — Lucknow
+                <i class="fas fa-shield-alt"></i> Property Verification
             </a>
-            <a href="/services/property-verification-varanasi" class="hdr__mlink-sub">
-                <i class="fas fa-shield-alt"></i> Verify — Varanasi
+            <a href="/blog/saumitra-vihar-yojana-lucknow-2026" class="hdr__mlink-sub">
+                <i class="fas fa-map-marker-alt"></i> Saumitra Vihar Plots
             </a>
-            <a href="/services/property-verification-ayodhya" class="hdr__mlink-sub">
-                <i class="fas fa-shield-alt"></i> Verify — Ayodhya
+            <a href="/blog/it-city-lucknow-lda-plots-guide-2026" class="hdr__mlink-sub">
+                <i class="fas fa-map-marker-alt"></i> IT City Plots
             </a>
-            <a href="/services/property-verification-gorakhpur" class="hdr__mlink-sub">
-                <i class="fas fa-shield-alt"></i> Verify — Gorakhpur
-            </a>
-            <a href="/services/property-verification-prayagraj" class="hdr__mlink-sub">
-                <i class="fas fa-shield-alt"></i> Verify — Prayagraj
-            </a>
-            <a href="/services/property-verification-noida" class="hdr__mlink-sub">
-                <i class="fas fa-shield-alt"></i> Verify — Noida
-            </a>
-            <a href="/services/property-verification-greater-noida" class="hdr__mlink-sub">
-                <i class="fas fa-shield-alt"></i> Verify — Greater Noida
-            </a>
-            <a href="/services/property-verification-agra" class="hdr__mlink-sub">
-                <i class="fas fa-shield-alt"></i> Verify — Agra
+            <a href="/blog/wellness-city-lucknow-lda-plots-guide-2026" class="hdr__mlink-sub">
+                <i class="fas fa-map-marker-alt"></i> Wellness City Plots
             </a>
         </div>
 

@@ -132,64 +132,61 @@
         <ul class="ft-list">
           <li><a href="/">Home <span class="arr">&rarr;</span></a></li>
           <li><a href="/blog">Articles <span class="arr">&rarr;</span></a></li>
-          <li><a href="{{ route('tools.stamp-duty-calculator') }}">Stamp Duty Calculator <span class="arr">&rarr;</span></a></li>
-          <li><a href="/rera-approved-projects-lucknow">RERA Projects <span class="arr">&rarr;</span></a></li>
-          <li><a href="/lda-schemes">LDA Schemes <span class="arr">&rarr;</span></a></li>
-          <li><a href="/lda-demolition-tracker">LDA Demolition Tracker <span class="arr">&rarr;</span></a></li>
           <li><a href="/news">Lucknow Real Estate News <span class="arr">&rarr;</span></a></li>
+          <li><a href="/research">DSD Research <span class="arr">&rarr;</span></a></li>
+          <li><a href="/properties">Properties <span class="arr">&rarr;</span></a></li>
         </ul>
 
         <div class="ft-divider" style="margin-top:18px;"></div>
-        <p class="ft-sub-head">Services</p>
+        <p class="ft-sub-head">Free Tools</p>
         <ul class="ft-list">
-          <li><a href="/services/property-verification-lucknow">Property Verification <span class="arr">&rarr;</span></a></li>
-          <li><a href="/services/property-advisory-lucknow">Property Advisory <span class="arr">&rarr;</span></a></li>
+          <li><a href="/lda-plot-calculator">LDA Plot Calculator <span class="arr">&rarr;</span></a></li>
+          <li><a href="{{ route('tools.stamp-duty-calculator') }}">Stamp Duty Calculator <span class="arr">&rarr;</span></a></li>
+          <li><a href="/lucknow-circle-rate">Lucknow Circle Rates <span class="arr">&rarr;</span></a></li>
+          <li><a href="/awas-vikas-lottery-result">Awas Vikas Lottery Results <span class="arr">&rarr;</span></a></li>
+          <li><a href="/lda-demolition-tracker">LDA Demolition Tracker <span class="arr">&rarr;</span></a></li>
+          <li><a href="/rera-approved-projects-lucknow">RERA Projects <span class="arr">&rarr;</span></a></li>
         </ul>
       </div>
 
       <div>
-        <p class="ft-col-head">Verify by City</p>
+        <p class="ft-col-head">Our Services</p>
         <ul class="ft-list">
-          <li><a href="/services/property-verification-lucknow">Lucknow <span class="arr">&rarr;</span></a></li>
-          <li><a href="/services/property-verification-varanasi">Varanasi <span class="arr">&rarr;</span></a></li>
-          <li><a href="/services/property-verification-ayodhya">Ayodhya <span class="arr">&rarr;</span></a></li>
-          <li><a href="/services/property-verification-gorakhpur">Gorakhpur <span class="arr">&rarr;</span></a></li>
-          <li><a href="/services/property-verification-prayagraj">Prayagraj <span class="arr">&rarr;</span></a></li>
-          <li><a href="/services/property-verification-noida">Noida <span class="arr">&rarr;</span></a></li>
-          <li><a href="/services/property-verification-greater-noida">Greater Noida <span class="arr">&rarr;</span></a></li>
-          <li><a href="/services/property-verification-agra">Agra <span class="arr">&rarr;</span></a></li>
+          <li><a href="/services/property-verification-lucknow">Property Verification <span class="arr">&rarr;</span></a></li>
+          <li><a href="/blog/saumitra-vihar-yojana-lucknow-2026">Saumitra Vihar Plots <span class="arr">&rarr;</span></a></li>
+          <li><a href="/blog/it-city-lucknow-lda-plots-guide-2026">IT City Plots <span class="arr">&rarr;</span></a></li>
+          <li><a href="/blog/wellness-city-lucknow-lda-plots-guide-2026">Wellness City Plots <span class="arr">&rarr;</span></a></li>
+          <li><a href="/services/property-advisory-lucknow">Property Advisory <span class="arr">&rarr;</span></a></li>
         </ul>
 
         <div class="ft-divider" style="margin-top:18px;"></div>
         <p class="ft-sub-head">Company</p>
         <ul class="ft-list">
           <li><a href="/about">Our Story <span class="arr">&rarr;</span></a></li>
+          <li><a href="/reviews">Client Reviews <span class="arr">&rarr;</span></a></li>
+          <li><a href="/author/dheer-singh">Author &amp; Editorial Policy <span class="arr">&rarr;</span></a></li>
           <li><a href="/contact-us">Contact <span class="arr">&rarr;</span></a></li>
-          <li><a href="/how-property-prices-are-calculated-in-lucknow">Methodology <span class="arr">&rarr;</span></a></li>
-          <li><a href="{{ route('privacy.policy') }}">Privacy Policy <span class="arr">&rarr;</span></a></li>
-          <li><a href="{{ route('terms.conditions') }}">Terms &amp; Conditions <span class="arr">&rarr;</span></a></li>
-          <li><a href="{{ route('cookie.policy') }}">Cookie Policy <span class="arr">&rarr;</span></a></li>
         </ul>
       </div>
 
       <div>
-        <p class="ft-col-head">Popular Areas</p>
+        <p class="ft-col-head">LDA Schemes</p>
         <ul class="ft-list">
-          <li><a href="/blog/gomti-nagar-extension-lucknow-guide-2026">Gomti Nagar <span class="arr">&rarr;</span></a></li>
-          <li><a href="/blog/vrindavan-yojna-lucknow-investment-guide-2026">Vrindavan Yojna <span class="arr">&rarr;</span></a></li>
-          <li><a href="/blog/rise-of-sultanpur-road-lucknow-real-estate-hotspot">Sultanpur Road <span class="arr">&rarr;</span></a></li>
-          <li><a href="/blog/mohanlalganj-lucknow-real-estate-guide-2026">Mohanlalganj <span class="arr">&rarr;</span></a></li>
-          <li><a href="/blog/fastest-growing-residential-areas-lucknow-2026">Fast-Growing Areas <span class="arr">&rarr;</span></a></li>
-          <li><a href="/blog/lda-vs-zila-panchayat-lucknow-comparison">LDA vs Zila Panchayat <span class="arr">&rarr;</span></a></li>
+          <li><a href="/blog/varun-vihar-yojana-lucknow-lda-plots-guide-2026">Varun Vihar <span class="arr">&rarr;</span></a></li>
+          <li><a href="/blog/naimish-nagar-yojana-lucknow-lda-plots-guide-2026">Naimish Nagar <span class="arr">&rarr;</span></a></li>
+          <li><a href="/blog/anant-nagar-yojana-lucknow-lda-2026">Anant Nagar <span class="arr">&rarr;</span></a></li>
+          <li><a href="/lda-schemes">All LDA Schemes <span class="arr">&rarr;</span></a></li>
         </ul>
 
         <div class="ft-divider" style="margin-top:18px;"></div>
-        <p class="ft-sub-head">LDA Schemes</p>
+        <p class="ft-sub-head">Popular Areas</p>
         <ul class="ft-list">
-          <li><a href="/blog/it-city-lucknow-lda-plots-guide-2026">IT City <span class="arr">&rarr;</span></a></li>
-          <li><a href="/blog/wellness-city-lucknow-lda-plots-guide-2026">Wellness City <span class="arr">&rarr;</span></a></li>
-          <li><a href="/blog/varun-vihar-yojana-lucknow-hindi-2026">Varun Vihar <span class="arr">&rarr;</span></a></li>
-          <li><a href="/lda-schemes">All LDA Schemes <span class="arr">&rarr;</span></a></li>
+          <li><a href="/blog/gomti-nagar-extension-lucknow-guide-2026">Gomti Nagar <span class="arr">&rarr;</span></a></li>
+          <li><a href="/blog/vrindavan-yojna-lucknow-investment-guide-2026">Vrindavan Yojna <span class="arr">&rarr;</span></a></li>
+          <li><a href="/blog/plots-sultanpur-road-lucknow-2026">Sultanpur Road <span class="arr">&rarr;</span></a></li>
+          <li><a href="/blog/mohanlalganj-lucknow-real-estate-guide-2026">Mohanlalganj <span class="arr">&rarr;</span></a></li>
+          <li><a href="/blog/fastest-growing-residential-areas-lucknow-2026">Fast-Growing Areas <span class="arr">&rarr;</span></a></li>
+          <li><a href="/blog/lda-vs-zila-panchayat-lucknow-comparison">LDA vs Zila Panchayat <span class="arr">&rarr;</span></a></li>
         </ul>
       </div>
 
@@ -241,9 +238,9 @@
         @endif
 
         <div style="margin-top:22px;padding:16px;border-radius:10px;background:rgba(0,128,128,.08);border:1px solid rgba(0,128,128,.2);">
-          <p style="font-size:10px;color:rgba(255,255,255,.3);margin:0 0 6px;text-transform:uppercase;letter-spacing:1.4px;font-weight:600;">Free Estimate</p>
-          <p style="font-size:13px;color:rgba(255,255,255,.5);margin:0 0 12px;line-height:1.55;">Get an instant data-driven valuation for any Lucknow property.</p>
-          <a href="/" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#FF5C00;text-decoration:none;font-family:'Poppins',sans-serif;">Get Free Valuation <span style="font-size:10px;">&rarr;</span></a>
+          <p style="font-size:10px;color:rgba(255,255,255,.3);margin:0 0 6px;text-transform:uppercase;letter-spacing:1.4px;font-weight:600;">Property Verification &middot; Lucknow</p>
+          <p style="font-size:13px;color:rgba(255,255,255,.5);margin:0 0 12px;line-height:1.55;">Get a property's papers and approvals checked before you pay. Fixed fee &#8377;5,000.</p>
+          <a href="/services/property-verification-lucknow" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#FF5C00;text-decoration:none;font-family:'Poppins',sans-serif;">See sample report <span style="font-size:10px;">&rarr;</span></a>
         </div>
       </div>
     </div>
