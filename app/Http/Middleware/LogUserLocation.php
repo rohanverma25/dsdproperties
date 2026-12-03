@@ -6,35 +6,52 @@ use Closure;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use App\Models\UserLocation;
 use App\Models\UserVisit;
+use App\Models\Visitor;
+use App\Models\VisitorPageview;
 use App\Services\IpInfoLookup;
 
 /**
- * Visitor log for /users.
+ * Visitor log behind /users.
  *
- * - First visit from an IP: ipinfo lookup (paid, so only here), one row in
- *   user_locations, plus visit #1 in user_visits.
- * - Same IP again 4 hours or more after its last visit began: a new visit.
- *   Location comes from the user_locations row (no ipinfo call); visit_count
- *   goes up and the landing page is stored in user_visits.
- * - Inside the 4-hour window nothing is written. A 4-hour cookie spares the DB
- *   lookup on every page view of the same visit.
+ * Location (per IP, user_locations): ipinfo is called only for an IP we have
+ * never seen; every later lookup reads the stored row. ipinfo is paid, so this
+ * is the only place it is called.
  *
- * Tracking must never break a page, so every failure here is reported and swallowed.
+ * Identity (per browser, visitors): a random id in the dsd_vid cookie (400 days).
+ * A visit starts on the first page view and lasts 4 hours (dsd_visit cookie holds
+ * "visitorId:visitId"). Coming back after that = visit 2, 3, … whatever the IP —
+ * so travelling users and changing mobile IPs no longer look like new people.
+ * Every page view inside a visit goes to visitor_pageviews; forms copy the
+ * visitor id (FormSubmission / PropertyInquiry) so a lead shows its journey.
+ *
+ * Browsers that refuse cookies (and cookieless bots that pass the UA filter) are
+ * matched to a visitor with the same IP + user agent seen in the last 4 hours.
+ *
+ * Tracking must never break a page: every failure is reported and swallowed.
  */
 class LogUserLocation
 {
     /** IPs we never log (localhost + office). */
     private const SKIP_IPS = ['127.0.0.1', '::1', '103.226.203.31'];
 
+    /** Back-office and data endpoints are not visits. */
+    private const SKIP_PATHS = [
+        'admin', 'admin/*', 'users', 'locations/*', 'run-route-cache', 'api/*',
+        'push/*', 'seller/*', 'blog-editor/*', 'livewire/*', '_debugbar/*',
+    ];
+
     /** A new visit starts this long after the previous one began. */
     public const VISIT_GAP_MINUTES = 240;
 
-    private const COOKIE = 'dsd_visit';
+    private const VISIT_COOKIE = 'dsd_visit';
 
-    /** Crawlers come back on their own schedule; don't count those as returning visitors. */
-    private const BOT_UA = '/bot|crawl|spider|slurp|preview|headless|python|curl|wget|httpclient|java\/|go-http|facebookexternalhit|lighthouse|pingdom|uptime/i';
+    /** 400 days — the most Chrome keeps a cookie. */
+    private const VID_MINUTES = 400 * 24 * 60;
+
+    private const BOT_UA = '/bot|crawl|spider|slurp|preview|headless|python|curl|wget|httpclient|java\/|go-http|okhttp|axios|node-fetch|facebookexternalhit|lighthouse|pingdom|uptime|monitor|scan/i';
 
     public function __construct(private IpInfoLookup $ipInfo)
     {
@@ -42,100 +59,204 @@ class LogUserLocation
 
     public function handle(Request $request, Closure $next)
     {
-        if (!$request->hasCookie(self::COOKIE)) {
-            $ip = $request->ip();
-
-            if ($ip && !in_array($ip, self::SKIP_IPS, true)) {
-                try {
-                    $this->track($request, $ip);
-                } catch (\Throwable $e) {
-                    report($e);
-                }
+        if ($this->shouldTrack($request)) {
+            try {
+                $this->track($request);
+            } catch (\Throwable $e) {
+                report($e);
             }
-
-            cookie()->queue(cookie(self::COOKIE, '1', self::VISIT_GAP_MINUTES));
         }
 
         return $next($request);
     }
 
-    private function track(Request $request, string $ip): void
+    private function shouldTrack(Request $request): bool
     {
+        if (!$request->isMethod('GET') || $request->ajax() || $request->expectsJson()) {
+            return false;
+        }
+        if ($request->is(...self::SKIP_PATHS)) {
+            return false;
+        }
+        $ip = $request->ip();
+
+        return $ip && !in_array($ip, self::SKIP_IPS, true);
+    }
+
+    private function track(Request $request): void
+    {
+        $ip   = $request->ip();
+        $ua   = (string) $request->userAgent();
         $page = mb_substr($request->fullUrl(), 0, 2000);
+        $path = mb_substr($request->getRequestUri(), 0, 1000);
         $now  = now();
 
-        $location = UserLocation::where('ip', $ip)->first();
+        $isBot = $ua === '' || preg_match(self::BOT_UA, $ua);
 
-        if (!$location) {
-            $this->firstVisit($ip, $page, $now);
-            return;
-        }
-
-        if (preg_match(self::BOT_UA, (string) $request->userAgent())) {
-            return;
-        }
-
-        // Atomic: only one of several parallel requests can start the new visit.
-        $cutoff = $now->copy()->subMinutes(self::VISIT_GAP_MINUTES);
-        $won = DB::table('user_locations')
-            ->where('id', $location->id)
-            ->whereRaw('COALESCE(last_visit_at, created_at) <= ?', [$cutoff])
-            ->update([
-                'visit_count'   => DB::raw('visit_count + 1'),
-                'last_visit_at' => $now,
-                'updated_at'    => $now,
+        // Fast path: inside a visit we already know → just the page view.
+        if (!$isBot && ($session = $this->session($request))) {
+            [$visitorId, $visitId] = $session;
+            VisitorPageview::create([
+                'visitor_id' => $visitorId, 'user_visit_id' => $visitId, 'path' => $path, 'created_at' => $now,
             ]);
-
-        if ($won !== 1) {
-            return; // still inside the current visit
+            return;
         }
 
-        UserVisit::create([
-            'user_location_id' => $location->id,
+        // Location for this IP (also logs bots, as before, so the "new IP" numbers stay comparable).
+        $location = $this->location($ip, $page);
+
+        if ($isBot) {
+            return;
+        }
+
+        $uaHash = substr(md5($ua), 0, 8);
+        $cutoff = $now->copy()->subMinutes(self::VISIT_GAP_MINUTES);
+        $vid    = $this->cookieVid($request);
+
+        $visitor = $vid ? Visitor::where('vid', $vid)->first() : null;
+
+        if (!$visitor && !$vid) {
+            $visitor = Visitor::where('last_ip', $ip)->where('ua_hash', $uaHash)
+                ->where('last_visit_at', '>', $cutoff)
+                ->orderByDesc('last_visit_at')
+                ->first();
+        }
+
+        $referrer = $this->externalReferrer($request);
+
+        if (!$visitor) {
+            $visitor = $this->newVisitor($vid ?: bin2hex(random_bytes(16)), $ip, $uaHash, $ua, $page, $location, $now);
+            $visit = $this->startVisit($visitor, 1, $ip, $page, $referrer, $location, $now);
+        } else {
+            $won = DB::table('visitors')
+                ->where('id', $visitor->id)
+                ->where('last_visit_at', '<=', $cutoff)
+                ->update([
+                    'visit_count'   => DB::raw('visit_count + 1'),
+                    'last_visit_at' => $now,
+                    'last_ip'       => $ip,
+                    'ua_hash'       => $uaHash,
+                    'country'       => $location?->country ?? $visitor->country,
+                    'city'          => $location?->city ?? $visitor->city,
+                    'updated_at'    => $now,
+                ]);
+
+            if ($won === 1) {
+                $visit = $this->startVisit($visitor, (int) $visitor->visit_count + 1, $ip, $page, $referrer, $location, $now);
+            } else {
+                // Still inside its current visit (cookie lost, or a parallel request started it).
+                $visit = UserVisit::where('visitor_id', $visitor->id)->orderByDesc('id')->first()
+                    ?? $this->startVisit($visitor, (int) $visitor->visit_count, $ip, $page, $referrer, $location, $now);
+            }
+            $visitor->refresh();
+        }
+
+        VisitorPageview::create([
+            'visitor_id' => $visitor->id, 'user_visit_id' => $visit->id, 'path' => $path, 'created_at' => $now,
+        ]);
+
+        // dsd_visit expires 4 h after the visit began, so the next request after that starts a new visit.
+        $left = max(1, self::VISIT_GAP_MINUTES - (int) floor($visit->created_at->diffInSeconds($now) / 60));
+        cookie()->queue(cookie(Visitor::COOKIE, $visitor->vid, self::VID_MINUTES));
+        cookie()->queue(cookie(self::VISIT_COOKIE, $visitor->id . ':' . $visit->id, $left));
+    }
+
+    /** @return array{0:int,1:int}|null */
+    private function session(Request $request): ?array
+    {
+        $v = $request->cookie(self::VISIT_COOKIE);
+        if (is_string($v) && preg_match('/^(\d+):(\d+)$/', $v, $m) && $this->cookieVid($request)) {
+            return [(int) $m[1], (int) $m[2]];
+        }
+
+        return null;
+    }
+
+    private function cookieVid(Request $request): ?string
+    {
+        $vid = $request->cookie(Visitor::COOKIE);
+
+        return is_string($vid) && preg_match('/^[a-f0-9]{32}$/', $vid) ? $vid : null;
+    }
+
+    private function externalReferrer(Request $request): ?string
+    {
+        $ref = (string) $request->headers->get('referer');
+        if ($ref === '') {
+            return null;
+        }
+        $host = parse_url($ref, PHP_URL_HOST);
+        if ($host && Str::endsWith($host, $request->getHost())) {
+            return null; // internal navigation, not a source
+        }
+
+        return mb_substr($ref, 0, 500);
+    }
+
+    private function newVisitor(string $vid, string $ip, string $uaHash, string $ua, string $page, ?UserLocation $location, $now): Visitor
+    {
+        try {
+            return Visitor::create([
+                'vid'           => $vid,
+                'visit_count'   => 1,
+                'first_seen_at' => $now,
+                'last_visit_at' => $now,
+                'first_page'    => $page,
+                'last_ip'       => $ip,
+                'ua_hash'       => $uaHash,
+                'country'       => $location?->country,
+                'city'          => $location?->city,
+                'device'        => preg_match('/mobile|android|iphone|ipad/i', $ua) ? 'mobile' : 'desktop',
+            ]);
+        } catch (QueryException $e) {
+            if (($e->errorInfo[1] ?? null) === 1062) {
+                return Visitor::where('vid', $vid)->firstOrFail(); // parallel first request won
+            }
+            throw $e;
+        }
+    }
+
+    private function startVisit(Visitor $visitor, int $no, string $ip, string $page, ?string $referrer, ?UserLocation $location, $now): UserVisit
+    {
+        return UserVisit::create([
+            'visitor_id'       => $visitor->id,
+            'user_location_id' => $location?->id,
             'ip'               => $ip,
-            'country'          => $location->country,
-            'city'             => $location->city,
+            'country'          => $location?->country,
+            'city'             => $location?->city,
             'page'             => $page,
-            'visit_no'         => (int) $location->visit_count + 1,
+            'referrer'         => $referrer,
+            'visit_no'         => $no,
             'created_at'       => $now,
         ]);
     }
 
-    private function firstVisit(string $ip, string $page, $now): void
+    /** Stored location for this IP; ipinfo only when the IP is new. */
+    private function location(string $ip, string $page): ?UserLocation
     {
-        $data = $this->ipInfo->lookup($ip);
-
-        if (!$data) {
-            return;
+        if ($row = UserLocation::where('ip', $ip)->first()) {
+            return $row;
         }
 
-        // Two parallel first requests from one visitor can both get here; the second
-        // insert then hits the unique `ip` key (MySQL 1062), which means "already logged".
+        $data = $this->ipInfo->lookup($ip);
+        if (!$data) {
+            return null;
+        }
+
+        // Two parallel first requests can both get here; the loser hits the unique `ip` key.
         try {
-            $location = UserLocation::create([
-                'ip'            => $ip,
-                'city'          => $data['city'],
-                'region'        => $data['region'],
-                'country'       => $data['country'],
-                'page'          => $page,
-                'visit_count'   => 1,
-                'last_visit_at' => $now,
+            return UserLocation::create([
+                'ip'      => $ip,
+                'city'    => $data['city'],
+                'region'  => $data['region'],
+                'country' => $data['country'],
+                'page'    => $page,
             ]);
         } catch (QueryException $e) {
             if (($e->errorInfo[1] ?? null) === 1062) {
-                return;
+                return UserLocation::where('ip', $ip)->first();
             }
             throw $e;
         }
-
-        UserVisit::create([
-            'user_location_id' => $location->id,
-            'ip'               => $ip,
-            'country'          => $location->country,
-            'city'             => $location->city,
-            'page'             => $page,
-            'visit_no'         => 1,
-            'created_at'       => $now,
-        ]);
     }
 }

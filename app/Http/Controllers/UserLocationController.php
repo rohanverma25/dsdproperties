@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\UserLocation;
 use App\Models\UserVisit;
+use App\Models\Visitor;
+use App\Models\FormSubmission;
 use App\Models\ValuationLog;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -73,7 +75,7 @@ class UserLocationController extends Controller
 
         // Sorting Logic
         // Columns indexed by DataTables
-        $columns = ['id', 'ip', 'page', 'city', 'region', 'country', 'created_at', 'visit_count', 'last_visit_at'];
+        $columns = ['id', 'ip', 'page', 'city', 'region', 'country', 'created_at'];
         
         if ($request->has('order')) {
             $columnIndex = $request->input('order.0.column');
@@ -174,8 +176,10 @@ class UserLocationController extends Controller
         $from = Carbon::now()->subDays($days - 1)->startOfDay();
 
         // mode=new  → first-ever landing page per IP (user_locations, full history)
-        // mode=all  → every visit incl. returning ones (user_visits, from 4 Dec 2026)
-        $source = $request->input('mode') === 'all' ? UserVisit::query() : UserLocation::query();
+        // mode=all  → every visit incl. returning ones (cookie visitors, from 4 Dec 2026)
+        $source = $request->input('mode') === 'all'
+            ? UserVisit::query()->whereNotNull('visitor_id')
+            : UserLocation::query();
 
         $rows = $source->select('page', DB::raw('DATE(created_at) as date'), DB::raw('COUNT(*) as visits'))
             ->where('country', '=', 'IN')
@@ -196,9 +200,10 @@ class UserLocationController extends Controller
     }
 
     /**
-     * 6. Returning visitors (India): new vs returning visits per day, and the
-     *    IPs that came back most, with the pages they landed on each visit.
-     *    Shows IPs, so it needs the same pass as /users.
+     * 6. Returning visitors (India), by browser cookie: new vs returning visits
+     *    per day, visit buckets, and the visitors who came back most with each
+     *    visit's landing page, source and page count, plus any form they sent.
+     *    Shows IPs and lead names, so it needs the same pass as /users.
      */
     public function getReturning(Request $request)
     {
@@ -214,16 +219,16 @@ class UserLocationController extends Controller
                 COUNT(*) as visits,
                 SUM(visit_no = 1) as new_visits,
                 SUM(visit_no > 1) as returning_visits,
-                COUNT(DISTINCT CASE WHEN visit_no > 1 THEN ip END) as returning_people
+                COUNT(DISTINCT CASE WHEN visit_no > 1 THEN visitor_id END) as returning_people
             ")
+            ->whereNotNull('visitor_id')
             ->where('country', 'IN')
             ->where('created_at', '>=', $from)
             ->groupBy('date')
             ->orderBy('date', 'desc')
             ->get();
 
-        // Visit buckets across all known Indian IPs (full history of the counter).
-        $buckets = UserLocation::selectRaw("
+        $buckets = Visitor::selectRaw("
                 SUM(visit_count = 1) as once,
                 SUM(visit_count = 2) as twice,
                 SUM(visit_count BETWEEN 3 AND 4) as three_four,
@@ -232,7 +237,7 @@ class UserLocationController extends Controller
             ->where('country', 'IN')
             ->first();
 
-        $top = UserLocation::select('id', 'ip', 'city', 'region', 'visit_count', 'created_at', 'last_visit_at')
+        $top = Visitor::select('id', 'last_ip', 'city', 'device', 'visit_count', 'first_seen_at', 'last_visit_at')
             ->where('country', 'IN')
             ->where('visit_count', '>', 1)
             ->where('last_visit_at', '>=', $from)
@@ -241,16 +246,31 @@ class UserLocationController extends Controller
             ->limit(200)
             ->get();
 
-        $pages = UserVisit::whereIn('user_location_id', $top->pluck('id'))
-            ->orderBy('created_at')
-            ->get(['user_location_id', 'page', 'visit_no', 'created_at'])
-            ->groupBy('user_location_id');
+        $ids = $top->pluck('id');
 
-        $top->each(function ($row) use ($pages) {
-            $row->visits_log = ($pages[$row->id] ?? collect())->map(fn ($v) => [
-                'no'   => $v->visit_no,
-                'at'   => $v->created_at,
-                'page' => $v->page,
+        $visits = UserVisit::whereIn('visitor_id', $ids)
+            ->withCount('pageviews')
+            ->orderBy('created_at')
+            ->get(['id', 'visitor_id', 'page', 'referrer', 'visit_no', 'city', 'created_at'])
+            ->groupBy('visitor_id');
+
+        $leads = FormSubmission::whereIn('visitor_id', $ids)
+            ->get(['id', 'visitor_id', 'name', 'source_form', 'created_at'])
+            ->groupBy('visitor_id');
+
+        $top->each(function ($row) use ($visits, $leads) {
+            $row->visits_log = ($visits[$row->id] ?? collect())->map(fn ($v) => [
+                'no'    => $v->visit_no,
+                'at'    => $v->created_at->format('Y-m-d H:i:s'),
+                'page'  => $v->page,
+                'from'  => $v->referrer ? (parse_url($v->referrer, PHP_URL_HOST) ?: $v->referrer) : null,
+                'pages' => $v->pageviews_count,
+                'city'  => $v->city,
+            ])->values();
+            $row->leads = ($leads[$row->id] ?? collect())->map(fn ($l) => [
+                'name' => $l->name,
+                'form' => $l->form_label,
+                'at'   => $l->created_at->format('Y-m-d H:i'),
             ])->values();
         });
 

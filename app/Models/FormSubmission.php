@@ -64,11 +64,32 @@ class FormSubmission extends Model
     protected $casts = [
         'converted_at' => 'datetime',
         'crm_lead_id'  => 'integer',
+        'visitor_id'   => 'integer',
     ];
 
     public function crmLead()
     {
         return $this->belongsTo(CrmLead::class);
+    }
+
+    /** Browser that sent it (dsd_vid cookie) — its visits and pages are the lead's journey. */
+    public function visitor()
+    {
+        return $this->belongsTo(Visitor::class);
+    }
+
+    /** Every public form posts from a browser that may carry the visitor cookie. */
+    protected static function booted(): void
+    {
+        static::creating(function (self $row) {
+            if ($row->visitor_id === null) {
+                try {
+                    $row->visitor_id = Visitor::currentId();
+                } catch (\Throwable $e) {
+                    report($e); // never lose a lead over tracking
+                }
+            }
+        });
     }
 
     public function getFormLabelAttribute(): string

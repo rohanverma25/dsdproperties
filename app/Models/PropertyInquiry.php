@@ -14,4 +14,22 @@ class PropertyInquiry extends Model
     {
         return $this->belongsTo(PropertyListing::class, 'listing_id');
     }
+
+    public function visitor()
+    {
+        return $this->belongsTo(Visitor::class);
+    }
+
+    protected static function booted(): void
+    {
+        static::creating(function (self $row) {
+            if ($row->visitor_id === null) {
+                try {
+                    $row->visitor_id = Visitor::currentId();
+                } catch (\Throwable $e) {
+                    report($e); // never lose an inquiry over tracking
+                }
+            }
+        });
+    }
 }

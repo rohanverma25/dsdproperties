@@ -27,6 +27,19 @@
         <i class="fa-solid fa-pen-to-square"></i> Edit details
     </a>
 
+    @if(isset($journeys) && $journeys->isNotEmpty())
+        <section class="card mb-5 overflow-hidden">
+            <h2 class="border-b border-slate-100 px-5 py-3.5 text-sm font-bold uppercase tracking-wide text-slate-400">
+                Website journey
+            </h2>
+            <div style="padding:6px 16px 14px;">
+                @foreach($journeys as $sub)
+                    @include('admin.partials.visitor-journey', ['visitor' => $sub->visitor, 'at' => $sub->created_at])
+                @endforeach
+            </div>
+        </section>
+    @endif
+
     <section class="card mb-5 overflow-hidden">
         <h2 class="border-b border-slate-100 px-5 py-3.5 text-sm font-bold uppercase tracking-wide text-slate-400">
             Details

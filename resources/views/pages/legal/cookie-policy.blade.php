@@ -34,7 +34,7 @@
           <ul>
             <li><strong>Essential cookies:</strong> Used to keep core website functionality working properly.</li>
             <li><strong>Preference cookies:</strong> Used to remember settings such as banner acknowledgement or user interface choices.</li>
-            <li><strong>Analytics cookies:</strong> Used to understand traffic, page usage, and visitor behavior so we can improve the website.</li>
+            <li><strong>Analytics cookies:</strong> Used to understand traffic, page usage, and visitor behavior so we can improve the website. This includes our own first-party cookie <code>dsd_vid</code>, which holds a random ID (no name or contact details) for up to 400 days so we can count return visits and see which pages led to an enquiry.</li>
             <li><strong>Marketing or measurement cookies:</strong> Used to measure campaign effectiveness or key conversion events.</li>
           </ul>
         </div>

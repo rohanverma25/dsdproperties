@@ -228,6 +228,12 @@ class CrmLeadController extends Controller
         return view('admin.crm.leads.show', [
             'lead'     => $lead,
             'timeline' => $lead->timeline(),
+            // Website journey of the form(s) this lead came from (cookie visitor tracking).
+            'journeys' => \App\Models\FormSubmission::where('crm_lead_id', $lead->id)
+                ->whereNotNull('visitor_id')
+                ->with('visitor.visits.pageviews')
+                ->get()
+                ->filter(fn ($s) => $s->visitor),
         ]);
     }
 

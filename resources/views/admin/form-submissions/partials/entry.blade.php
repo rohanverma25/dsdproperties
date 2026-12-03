@@ -66,6 +66,10 @@
             <p class="mt-2 break-all text-xs text-slate-400">{{ $submission->source_page }}</p>
         @endif
 
+        @if($submission->visitor)
+            @include('admin.partials.visitor-journey', ['visitor' => $submission->visitor, 'at' => $submission->created_at])
+        @endif
+
         @if($submission->phone)
             <div class="mt-3 flex gap-2">
                 <a href="tel:+{{ $dial }}" class="btn-success flex-1">
@@ -103,6 +107,9 @@
         <td class="max-w-[14rem] px-4 py-3 text-xs">
             <span class="font-semibold text-slate-600">{{ $submission->form_label }}</span>
             <span class="mt-0.5 block break-all text-slate-400">{{ $submission->source_page ?: '—' }}</span>
+            @if($submission->visitor)
+                @include('admin.partials.visitor-journey', ['visitor' => $submission->visitor, 'at' => $submission->created_at])
+            @endif
         </td>
         <td class="whitespace-nowrap px-4 py-3 text-xs text-slate-500">
             {{ $submission->created_at->format('d M Y') }}<br>

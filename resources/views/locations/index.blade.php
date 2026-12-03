@@ -120,8 +120,6 @@
                             <th>Region</th>
                             <th>Country</th>
                             <th>Date</th>
-                            <th>Visits</th>
-                            <th>Last Visit</th>
                         </tr>
                     </thead>
                 </table>
@@ -151,7 +149,7 @@
         <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
             <span class="fw-bold">📊 Page URL Daily Traffic</span>
             <div class="d-flex align-items-center gap-2">
-                <select id="heatmap_mode" class="form-select form-select-sm" style="width:auto;" title="New visitors = first visit of an IP. All visits = also counts returning visitors (4 h+ gap), recorded from 4 Dec 2026.">
+                <select id="heatmap_mode" class="form-select form-select-sm" style="width:auto;" title="New visitors = first visit of an IP. All visits = every visit of a browser (4 h+ gap), incl. returning ones, recorded from 4 Dec 2026.">
                     <option value="new" selected>New visitors</option>
                     <option value="all">All visits (incl. returning)</option>
                 </select>
@@ -192,9 +190,9 @@
         </div>
         <div class="card-body">
             <p class="text-muted mb-3" style="font-size:12px;">
-                A visit = an IP's first page after a gap of 4 hours or more. Returning visits reuse the stored location (no ipinfo call).
-                Recording started 4 Dec 2026, so older visitors all show 1 visit until they come back.
-                Mobile networks change and share IPs, so this undercounts some people and can merge others.
+                Visitors are counted by a browser cookie (not IP), so a person who travels or whose mobile IP changes is still the same visitor.
+                A new visit starts 4 hours or more after the previous one began. Location comes from the stored IP table (ipinfo only for unseen IPs).
+                Recording started 4 Dec 2026. Phone + laptop, incognito, cleared cookies and in-app browsers (WhatsApp/Instagram) count as separate visitors.
             </p>
             <div id="ret_buckets" class="d-flex flex-wrap gap-2 mb-3"></div>
             <div class="row g-3">
@@ -214,7 +212,7 @@
                     <div style="max-height:420px;overflow-y:auto;">
                         <table class="table table-sm table-bordered mb-0" style="font-size:12px;">
                             <thead class="table-light" style="position:sticky;top:0;">
-                                <tr><th>IP</th><th>City</th><th>Visits</th><th>Last visit</th><th>Landing page of each visit</th></tr>
+                                <tr><th>Visitor</th><th>Visits</th><th>Last visit</th><th>Each visit: landing page · source · pages seen</th></tr>
                             </thead>
                             <tbody id="ret_top"><tr><td colspan="5" class="text-muted">Loading…</td></tr></tbody>
                         </table>
@@ -401,8 +399,6 @@ $(document).ready(function() {
             {data: 'region', name: 'region'},
             {data: 'country', name: 'country'},
             {data: 'created_at', name: 'created_at'},
-            {data: 'visit_count', name: 'visit_count', defaultContent: '1'},
-            {data: 'last_visit_at', name: 'last_visit_at', defaultContent: ''},
         ],
         dom: "<'row mb-2'<'col-md-6'l><'col-md-6 text-end'B>>" +
              "<'row'<'col-sm-12'tr>>" +
@@ -657,7 +653,7 @@ $(document).ready(function() {
                 return '<span class="badge ' + cls + ' px-3 py-2" style="font-size:12.5px;">' + label + ': ' + (parseInt(n) || 0).toLocaleString('en-IN') + '</span>';
             };
             $('#ret_buckets').html(
-                '<span class="text-muted me-1" style="font-size:12px;align-self:center;">All Indian IPs ever, by visits →</span>' +
+                '<span class="text-muted me-1" style="font-size:12px;align-self:center;">Indian visitors since 4 Dec, by visits →</span>' +
                 chip('1 visit', b.once, 'bg-light text-dark border') +
                 chip('2 visits', b.twice, 'bg-info text-dark') +
                 chip('3–4 visits', b.three_four, 'bg-primary') +
@@ -674,13 +670,17 @@ $(document).ready(function() {
             (res.top || []).forEach(function(r) {
                 var log = (r.visits_log || []).map(function(v) {
                     return '<div style="white-space:nowrap;"><span class="text-muted">#' + v.no + ' ' + esc(String(v.at).substring(5, 16)) + '</span> ' +
-                        '<a href="' + esc(v.page) + '" target="_blank" title="' + esc(v.page) + '">' + esc(shortUrl(v.page)) + '</a></div>';
+                        '<a href="' + esc(v.page) + '" target="_blank" title="' + esc(v.page) + '">' + esc(shortUrl(v.page)) + '</a>' +
+                        ' <span class="text-muted">· ' + esc(v.from || 'direct') + ' · ' + v.pages + ' pg' + (v.city ? ' · ' + esc(v.city) : '') + '</span></div>';
                 }).join('');
-                if (!log) log = '<span class="text-muted">first visit before 4 Dec</span>';
-                t += '<tr><td style="white-space:nowrap;">' + esc(r.ip) + '</td><td>' + esc(r.city || '') + '</td><td class="fw-bold text-center">' + r.visit_count + '</td>' +
-                     '<td style="white-space:nowrap;">' + esc(r.last_visit_at || '') + '</td><td>' + log + '</td></tr>';
+                var leads = (r.leads || []).map(function(l) {
+                    return '<div><span class="badge bg-success">Lead</span> ' + esc(l.name || '') + ' <span class="text-muted">' + esc(l.form) + ' · ' + esc(l.at) + '</span></div>';
+                }).join('');
+                t += '<tr><td style="white-space:nowrap;">' + esc(r.city || '—') + ' <span class="text-muted">' + esc(r.device || '') + '</span><br><span class="text-muted" style="font-size:11px;">' + esc(r.last_ip || '') + '</span></td>' +
+                     '<td class="fw-bold text-center">' + r.visit_count + '</td>' +
+                     '<td style="white-space:nowrap;">' + esc(r.last_visit_at || '') + '</td><td>' + leads + log + '</td></tr>';
             });
-            $('#ret_top').html(t || '<tr><td colspan="5" class="text-muted">No returning visitors yet in this period.</td></tr>');
+            $('#ret_top').html(t || '<tr><td colspan="4" class="text-muted">No returning visitors yet in this period.</td></tr>');
             $('#ret_top_count').text((res.top || []).length ? '(' + res.top.length + ')' : '');
         }).fail(function(xhr) {
             $('#ret_daily, #ret_top').html('<tr><td colspan="5" class="text-danger">Error loading data. Status: ' + xhr.status + '</td></tr>');

@@ -36,7 +36,7 @@ class FormSubmissionController extends Controller
                 fn ($q) => $q->where('status', $status)
             )
             ->when($request->boolean('unhandled'), fn ($q) => $q->unhandled())
-            ->with('crmLead')
+            ->with(['crmLead', 'visitor.visits.pageviews'])
             ->latest()
             ->paginate(25)
             ->withQueryString();
