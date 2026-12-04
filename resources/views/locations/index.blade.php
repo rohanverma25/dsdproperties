@@ -205,6 +205,67 @@
         </div>
     </div>
 
+    {{-- ── Marketing sources (UTM) ── --}}
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span class="fw-bold">🎯 Marketing Sources &amp; Leads (India)</span>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <select id="src_group" class="form-select form-select-sm" style="width:auto;">
+                    <option value="source">By source</option>
+                    <option value="source_medium" selected>By source / medium</option>
+                    <option value="campaign">By campaign</option>
+                    <option value="content">By campaign + content</option>
+                </select>
+                <select id="src_days" class="form-select form-select-sm" style="width:auto;">
+                    <option value="1">Today</option>
+                    <option value="7">Last 7 days</option>
+                    <option value="30" selected>Last 30 days</option>
+                    <option value="90">Last 90 days</option>
+                </select>
+                <label class="form-check-label small d-flex align-items-center gap-1" style="white-space:nowrap;">
+                    <input type="checkbox" id="src_tagged" class="form-check-input m-0"> UTM links only
+                </label>
+                <button id="reload_src" class="btn btn-sm btn-outline-primary">↻ Refresh</button>
+            </div>
+        </div>
+        <div class="card-body">
+            <p class="text-muted mb-2" style="font-size:12px;">
+                Source = the UTM tags on the link people came in by; without UTMs it is guessed from the referrer (google / organic, chatgpt / ai, instagram / social…).
+                WhatsApp and Instagram app browsers often send no referrer, so untagged links shared there show as <b>(direct)</b> — tag every link you share.
+                <b>Leads</b> = forms + WhatsApp, phone and email clicks, credited to the visit they happened in (a direct visit passes the lead to the person's last non-direct visit in the 30 days before).
+                <b>Lead %</b> = people with a lead ÷ people. Recording started 4 Dec 2026 (forms), 5 Dec 2026 (WhatsApp / phone clicks).
+            </p>
+            <div style="max-height:520px;overflow:auto;">
+                <table class="table table-sm table-bordered table-hover mb-0" style="font-size:12.5px;">
+                    <thead class="table-light" style="position:sticky;top:0;" id="src_head"></thead>
+                    <tbody id="src_body"><tr><td class="text-muted">Loading…</td></tr></tbody>
+                    <tfoot id="src_foot" style="font-weight:700;background:#f1f5f9;"></tfoot>
+                </table>
+            </div>
+
+            <details class="mt-3">
+                <summary class="fw-bold" style="cursor:pointer;">🔗 UTM link builder — make every marketing link here</summary>
+                <div class="row g-2 mt-1" style="font-size:13px;">
+                    <div class="col-md-4"><label class="filter-label">Page URL *</label><input id="utm_url" class="form-control form-control-sm" placeholder="https://dsdproperties.in/..." value="https://dsdproperties.in/"></div>
+                    <div class="col-md-2"><label class="filter-label">Source * (where)</label><input id="utm_source" class="form-control form-control-sm" list="utm_sources" placeholder="instagram"></div>
+                    <div class="col-md-2"><label class="filter-label">Medium * (type)</label><input id="utm_medium" class="form-control form-control-sm" list="utm_mediums" placeholder="social"></div>
+                    <div class="col-md-2"><label class="filter-label">Campaign * (what)</label><input id="utm_campaign" class="form-control form-control-sm" placeholder="saumitra-launch-dec"></div>
+                    <div class="col-md-2"><label class="filter-label">Content (which post / button)</label><input id="utm_content" class="form-control form-control-sm" placeholder="reel-1"></div>
+                    <datalist id="utm_sources"><option>instagram</option><option>facebook</option><option>youtube</option><option>whatsapp</option><option>newsletter</option><option>google</option><option>linkedin</option><option>quora</option><option>sms</option><option>qr</option></datalist>
+                    <datalist id="utm_mediums"><option>social</option><option>paid_social</option><option>cpc</option><option>email</option><option>broadcast</option><option>bio</option><option>story</option><option>print</option><option>referral</option></datalist>
+                    <div class="col-12 d-flex gap-2 align-items-center">
+                        <input id="utm_out" class="form-control form-control-sm" readonly placeholder="Fill the * fields">
+                        <button id="utm_copy" class="btn btn-sm btn-primary" type="button">Copy</button>
+                    </div>
+                    <div class="col-12 text-muted" style="font-size:11.5px;">
+                        Use small letters and hyphens, and keep the same words every time (instagram, not Insta / IG), or the report splits one source into many rows.
+                        Examples — Instagram bio: instagram / bio / profile · Reel: instagram / social / it-city-reel-dec · WhatsApp broadcast: whatsapp / broadcast / wellness-dec-2 · Google Ads: google / cpc / saumitra-search.
+                    </div>
+                </div>
+            </details>
+        </div>
+    </div>
+
     <div>
         <h3>Valuation Leads</h3>
         <p>Total Valuation Leads: <b>{{ $valuation_leads->count() }}</b></p>
@@ -653,6 +714,70 @@ $(document).ready(function() {
     $('#ret_days').on('change', loadReturning);
     $('#reload_ret').on('click', loadReturning);
     loadReturning();
+
+    // ── Marketing sources ──
+    function loadSources() {
+        $('#src_body').html('<tr><td class="text-muted">Loading…</td></tr>');
+        $('#src_foot').html('');
+        $.getJSON('{{ route('locations.sources') }}', {
+            days: $('#src_days').val(),
+            group: $('#src_group').val(),
+            tagged: $('#src_tagged').is(':checked') ? 1 : 0,
+            pass: new URLSearchParams(location.search).get('pass') || '',
+            _: Date.now()
+        }, function(res) {
+            var cols = res.columns || [];
+            var names = { source: 'Source', medium: 'Medium', campaign: 'Campaign', content: 'Content' };
+            var h = '<tr>' + cols.map(function(c){ return '<th>' + names[c] + '</th>'; }).join('') +
+                '<th>Visits</th><th>People</th><th>Pages / visit</th><th>Forms</th><th>WhatsApp</th><th>Phone</th><th>Email</th><th class="table-success">Leads</th><th>Lead %</th></tr>';
+            $('#src_head').html(h);
+
+            var tot = { visits: 0, people: 0, pageviews: 0, forms: 0, whatsapp: 0, phone: 0, email: 0, leads: 0, lead_people: 0 };
+            var b = '';
+            (res.rows || []).forEach(function(r) {
+                var wa = r.whatsapp + r.email_wa;
+                Object.keys(tot).forEach(function(k){ tot[k] += (k === 'whatsapp' ? wa : (parseInt(r[k]) || 0)); });
+                b += '<tr>' + cols.map(function(c){ return '<td>' + esc(r[c]) + '</td>'; }).join('') +
+                    '<td>' + r.visits + '</td><td>' + r.people + '</td><td>' + (r.pages_per_visit == null ? '–' : r.pages_per_visit) + '</td>' +
+                    '<td>' + (r.forms || '') + '</td>' +
+                    '<td' + (r.email_wa ? ' title="' + r.email_wa + ' tapped inside the email"' : '') + '>' + (wa || '') + (r.email_wa ? '<sup>✉</sup>' : '') + '</td>' +
+                    '<td>' + (r.phone || '') + '</td><td>' + (r.email || '') + '</td>' +
+                    '<td class="fw-bold text-success">' + (r.leads || '') + '</td>' +
+                    '<td>' + (r.lead_rate == null ? '–' : (r.lead_rate ? r.lead_rate + '%' : '')) + '</td></tr>';
+            });
+            $('#src_body').html(b || '<tr><td colspan="' + (cols.length + 9) + '" class="text-muted">No visits in this period.</td></tr>');
+            if (b) {
+                $('#src_foot').html('<tr><td colspan="' + cols.length + '">Total</td><td>' + tot.visits + '</td><td>' + tot.people + '*</td><td>' +
+                    (tot.visits ? (tot.pageviews / tot.visits).toFixed(1) : '–') + '</td><td>' + tot.forms + '</td><td>' + tot.whatsapp + '</td><td>' +
+                    tot.phone + '</td><td>' + tot.email + '</td><td class="text-success">' + tot.leads + '</td><td title="* a person who came from two sources is counted in both rows"></td></tr>');
+            }
+        }).fail(function(xhr) {
+            $('#src_body').html('<tr><td class="text-danger">Error loading data. Status: ' + xhr.status + '</td></tr>');
+        });
+    }
+    $('#src_days, #src_group, #src_tagged').on('change', loadSources);
+    $('#reload_src').on('click', loadSources);
+    loadSources();
+
+    // UTM link builder
+    function slug(s) { return String(s || '').trim().toLowerCase().replace(/\s+/g, '-'); }
+    function buildUtm() {
+        var url = $('#utm_url').val().trim(), s = slug($('#utm_source').val()), m = slug($('#utm_medium').val()), c = slug($('#utm_campaign').val()), ct = slug($('#utm_content').val());
+        if (!url || !s || !m || !c) { $('#utm_out').val(''); return; }
+        try {
+            var u = new URL(url);
+            u.searchParams.set('utm_source', s); u.searchParams.set('utm_medium', m); u.searchParams.set('utm_campaign', c);
+            if (ct) u.searchParams.set('utm_content', ct); else u.searchParams.delete('utm_content');
+            $('#utm_out').val(u.toString());
+        } catch (e) { $('#utm_out').val('Page URL must start with https://'); }
+    }
+    $('#utm_url, #utm_source, #utm_medium, #utm_campaign, #utm_content').on('input change', buildUtm);
+    $('#utm_copy').on('click', function() {
+        var v = $('#utm_out').val();
+        if (!v || v.indexOf('http') !== 0) return;
+        (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function(){ $('#utm_copy').text('Copied ✓'); setTimeout(function(){ $('#utm_copy').text('Copy'); }, 1500); },
+            function(){ $('#utm_out').select(); document.execCommand('copy'); });
+    });
 });
 </script>
 </body>

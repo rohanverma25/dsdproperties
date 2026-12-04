@@ -15,5 +15,7 @@ class VerifyCsrfToken extends Middleware
         // One-click unsubscribe POSTs come from mail apps (Gmail etc.), not our forms; the URL is signed instead.
         'newsletter/unsubscribe',
         'newsletter/language',
+        // Lead-click beacon (sendBeacon cannot send the CSRF header); it only records a click, keyed to the visitor cookie.
+        't/lc',
     ];
 }

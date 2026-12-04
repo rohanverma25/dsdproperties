@@ -12,6 +12,7 @@ use App\Models\UserVisit;
 use App\Models\Visitor;
 use App\Models\VisitorPageview;
 use App\Services\IpInfoLookup;
+use App\Support\TrafficSource;
 
 /**
  * Visitor log behind /users.
@@ -31,6 +32,11 @@ use App\Services\IpInfoLookup;
  *
  * Browsers that refuse cookies (and cookieless bots that pass the UA filter) are
  * matched to a visitor with the same IP + user agent seen in the last 4 hours.
+ *
+ * Each visit stores where it came from (source / medium / campaign / content /
+ * term, see App\Support\TrafficSource): UTMs on the landing URL, else ad click
+ * ids, else the referrer. A tagged link opened inside a visit that started
+ * untagged (e.g. a newsletter click during a visit) re-tags that visit.
  *
  * Tracking must never break a page: every failure is reported and swallowed.
  */
@@ -104,6 +110,10 @@ class LogUserLocation
             VisitorPageview::create([
                 'visitor_id' => $visitorId, 'user_visit_id' => $visitId, 'path' => $path, 'created_at' => $now,
             ]);
+            if ($this->hasTags($request)) {
+                $attr = TrafficSource::detect($request->query(), $this->externalReferrer($request));
+                UserVisit::where('id', $visitId)->where('visitor_id', $visitorId)->where('tagged', false)->update($attr);
+            }
             return;
         }
 
@@ -128,10 +138,11 @@ class LogUserLocation
         }
 
         $referrer = $this->externalReferrer($request);
+        $attr     = TrafficSource::detect($request->query(), $referrer);
 
         if (!$visitor) {
             $visitor = $this->newVisitor($vid ?: bin2hex(random_bytes(16)), $ip, $uaHash, $ua, $page, $location, $now);
-            $visit = $this->startVisit($visitor, 1, $ip, $page, $referrer, $location, $now);
+            $visit = $this->startVisit($visitor, 1, $ip, $page, $referrer, $attr, $location, $now);
         } else {
             $won = DB::table('visitors')
                 ->where('id', $visitor->id)
@@ -147,11 +158,11 @@ class LogUserLocation
                 ]);
 
             if ($won === 1) {
-                $visit = $this->startVisit($visitor, (int) $visitor->visit_count + 1, $ip, $page, $referrer, $location, $now);
+                $visit = $this->startVisit($visitor, (int) $visitor->visit_count + 1, $ip, $page, $referrer, $attr, $location, $now);
             } else {
                 // Still inside its current visit (cookie lost, or a parallel request started it).
                 $visit = UserVisit::where('visitor_id', $visitor->id)->orderByDesc('id')->first()
-                    ?? $this->startVisit($visitor, (int) $visitor->visit_count, $ip, $page, $referrer, $location, $now);
+                    ?? $this->startVisit($visitor, (int) $visitor->visit_count, $ip, $page, $referrer, $attr, $location, $now);
             }
             $visitor->refresh();
         }
@@ -223,9 +234,21 @@ class LogUserLocation
         }
     }
 
-    private function startVisit(Visitor $visitor, int $no, string $ip, string $page, ?string $referrer, ?UserLocation $location, $now): UserVisit
+    /** Landing URL carries UTMs or an ad click id. */
+    private function hasTags(Request $request): bool
     {
-        return UserVisit::create([
+        foreach (['utm_source', 'gclid', 'gbraid', 'wbraid', 'msclkid'] as $k) {
+            if ($request->query($k)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private function startVisit(Visitor $visitor, int $no, string $ip, string $page, ?string $referrer, array $attr, ?UserLocation $location, $now): UserVisit
+    {
+        return UserVisit::create($attr + [
             'visitor_id'       => $visitor->id,
             'user_location_id' => $location?->id,
             'ip'               => $ip,

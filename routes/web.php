@@ -717,6 +717,7 @@ Route::get('/locations/charts', [UserLocationController::class, 'getChartData'])
 Route::get('/locations/summary', [UserLocationController::class, 'getDailySummary'])->name('locations.summary');
 Route::get('/locations/url-stats', [UserLocationController::class, 'getUrlDailyStats'])->name('locations.url-stats');
 Route::get('/locations/returning', [UserLocationController::class, 'getReturning'])->name('locations.returning');
+Route::get('/locations/sources', [UserLocationController::class, 'getSources'])->name('locations.sources');
 require __DIR__.'/auth.php';
 
 //unscribe route
@@ -797,6 +798,9 @@ Route::get('/n/o/{token}.gif', [\App\Http\Controllers\NewsletterTrackController:
     ->where('token', '[A-Za-z0-9]{24,32}')->middleware('throttle:60,1')->name('newsletter.open');
 Route::get('/n/c/{token}', [\App\Http\Controllers\NewsletterTrackController::class, 'click'])
     ->where('token', '[A-Za-z0-9]{24,32}')->middleware('throttle:60,1')->name('newsletter.click');
+
+// WhatsApp / phone / email link clicks on the site (partials/lead-click-beacon) for lead attribution
+Route::post('/t/lc', [\App\Http\Controllers\LeadClickController::class, 'store'])->middleware('throttle:30,1')->name('track.lead-click');
 
 // Newsletter batch for an external cron service (cron-job.org, every 10 min), since the server has no cron.
 // Secret token from NEWSLETTER_CRON_TOKEN; sends only 9:00–20:00 IST.

@@ -282,6 +282,137 @@ class UserLocationController extends Controller
     }
 
     /**
+     * 7. Marketing sources (India): visits and leads per source / medium / campaign.
+     *
+     * Visits come from user_visits (source fields set by LogUserLocation from UTMs,
+     * ad click ids or the referrer). Leads = form submissions + property inquiries
+     * (visitor_id) + WhatsApp / phone / email clicks (visitor_events), each credited
+     * to the visit it happened in; if that visit was direct, to the visitor's latest
+     * non-direct visit in the 30 days before (GA's "last non-direct click").
+     * WhatsApp taps inside the newsletter email itself (newsletter_clicks) are added
+     * to the newsletter rows. Needs the /users pass.
+     */
+    public function getSources(Request $request)
+    {
+        if ($request->input('pass') !== 'dsd26') {
+            abort(403, 'Unauthorized');
+        }
+
+        $days   = min(max((int) $request->input('days', 30), 1), 90);
+        $from   = Carbon::today()->subDays($days - 1);
+        $levels = [
+            'source'        => ['source'],
+            'source_medium' => ['source', 'medium'],
+            'campaign'      => ['source', 'medium', 'campaign'],
+            'content'       => ['source', 'medium', 'campaign', 'content'],
+        ];
+        $groupKey = array_key_exists($request->input('group'), $levels) ? $request->input('group') : 'source_medium';
+        $cols     = $levels[$groupKey];
+        $tagged   = $request->boolean('tagged');
+
+        $none = fn ($c) => $c === 'source' || $c === 'medium' ? '(unknown)' : '(none)';
+        $keyOf = function ($row) use ($cols, $none) {
+            return implode("\x1f", array_map(fn ($c) => ($row->$c ?? null) === null || $row->$c === '' ? $none($c) : $row->$c, $cols));
+        };
+
+        // ── Visits ──
+        $pv = DB::table('visitor_pageviews')->select('user_visit_id', DB::raw('COUNT(*) as n'))
+            ->where('created_at', '>=', $from)->groupBy('user_visit_id');
+
+        $visitRows = DB::table('user_visits as v')
+            ->leftJoinSub($pv, 'pv', 'pv.user_visit_id', '=', 'v.id')
+            ->whereNotNull('v.visitor_id')
+            ->where('v.country', 'IN')
+            ->where('v.created_at', '>=', $from)
+            ->when($tagged, fn ($q) => $q->where('v.tagged', true))
+            ->select(array_map(fn ($c) => "v.$c", $cols))
+            ->selectRaw('COUNT(*) as visits, COUNT(DISTINCT v.visitor_id) as people, SUM(v.visit_no = 1) as new_visits, COALESCE(SUM(pv.n), 0) as pageviews')
+            ->groupBy(array_map(fn ($c) => "v.$c", $cols))
+            ->get();
+
+        $rows = [];
+        $blank = fn ($r) => [
+            'visits' => 0, 'people' => 0, 'new_visits' => 0, 'pageviews' => 0,
+            'forms' => 0, 'whatsapp' => 0, 'phone' => 0, 'email' => 0, 'email_wa' => 0, 'lead_people' => [],
+        ] + array_combine($cols, array_map(fn ($c) => ($r->$c ?? null) ?: $none($c), $cols));
+
+        foreach ($visitRows as $r) {
+            $k = $keyOf($r);
+            $rows[$k] = $blank($r);
+            foreach (['visits', 'people', 'new_visits', 'pageviews'] as $f) {
+                $rows[$k][$f] = (int) $r->$f;
+            }
+        }
+
+        // ── Leads ──
+        $leads = collect();
+        foreach (FormSubmission::whereNotNull('visitor_id')->where('created_at', '>=', $from)->get(['visitor_id', 'created_at']) as $f) {
+            $leads->push(['visitor_id' => (int) $f->visitor_id, 'visit_id' => null, 'type' => 'forms', 'at' => $f->created_at]);
+        }
+        foreach (\App\Models\PropertyInquiry::whereNotNull('visitor_id')->where('created_at', '>=', $from)->get(['visitor_id', 'created_at']) as $f) {
+            $leads->push(['visitor_id' => (int) $f->visitor_id, 'visit_id' => null, 'type' => 'forms', 'at' => $f->created_at]);
+        }
+        if (\Illuminate\Support\Facades\Schema::hasTable('visitor_events')) {
+            foreach (DB::table('visitor_events')->where('created_at', '>=', $from)->get(['visitor_id', 'user_visit_id', 'type', 'created_at']) as $e) {
+                $leads->push(['visitor_id' => (int) $e->visitor_id, 'visit_id' => $e->user_visit_id ? (int) $e->user_visit_id : null, 'type' => $e->type, 'at' => Carbon::parse($e->created_at)]);
+            }
+        }
+
+        $visitsBy = UserVisit::whereIn('visitor_id', $leads->pluck('visitor_id')->unique()->values())
+            ->where('created_at', '>=', $from->copy()->subDays(30))
+            ->orderByDesc('created_at')
+            ->get(['id', 'visitor_id', 'country', 'created_at', 'source', 'medium', 'campaign', 'content', 'tagged'])
+            ->groupBy('visitor_id');
+
+        foreach ($leads as $l) {
+            $list = ($visitsBy[$l['visitor_id']] ?? collect())->filter(fn ($v) => $v->created_at->lte($l['at']->copy()->addSeconds(5)))->values();
+            $visit = $l['visit_id'] ? ($list->firstWhere('id', $l['visit_id']) ?? $list->first()) : $list->first();
+            if (!$visit || $visit->country !== 'IN') {
+                continue;
+            }
+            if ($visit->medium === '(none)') {
+                $visit = $list->first(fn ($v) => $v->medium !== '(none)' && $v->medium !== null
+                    && $v->created_at->lt($visit->created_at) && $v->created_at->gte($l['at']->copy()->subDays(30))) ?? $visit;
+            }
+            if ($tagged && !$visit->tagged) {
+                continue;
+            }
+            $k = $keyOf($visit);
+            $rows[$k] ??= $blank($visit);
+            $rows[$k][$l['type']]++;
+            $rows[$k]['lead_people'][$l['visitor_id']] = true;
+        }
+
+        // WhatsApp taps inside the newsletter email (they skip the website)
+        if (\Illuminate\Support\Facades\Schema::hasTable('newsletter_clicks')) {
+            $nl = DB::table('newsletter_clicks as k')->join('newsletter_campaigns as c', 'c.id', '=', 'k.campaign_id')
+                ->where('k.created_at', '>=', $from)->where('k.likely_bot', false)
+                ->where('k.url', 'like', 'https://wa.me/%')
+                ->select('c.week', 'k.label', DB::raw('COUNT(*) as n'))->groupBy('c.week', 'k.label')->get();
+            foreach ($nl as $n) {
+                $r = (object) ['source' => 'newsletter', 'medium' => 'email', 'campaign' => strtolower($n->week), 'content' => $n->label ?: null];
+                $k = $keyOf($r);
+                $rows[$k] ??= $blank($r);
+                $rows[$k]['email_wa'] += (int) $n->n;
+            }
+        }
+
+        $out = collect($rows)->map(function ($r) {
+            $r['leads']       = $r['forms'] + $r['whatsapp'] + $r['phone'] + $r['email'] + $r['email_wa'];
+            $r['lead_people'] = count($r['lead_people']);
+            $r['lead_rate']   = $r['people'] ? round(100 * $r['lead_people'] / $r['people'], 2) : null;
+            $r['pages_per_visit'] = $r['visits'] ? round($r['pageviews'] / $r['visits'], 1) : null;
+            return $r;
+        })->sortByDesc(fn ($r) => [$r['leads'], $r['visits']])->values();
+
+        return response()->json([
+            'columns' => $cols,
+            'from'    => $from->toDateString(),
+            'rows'    => $out,
+        ]);
+    }
+
+    /**
      * Helper: Common Filter Logic
      */
     private function buildFilterQuery(Request $request)

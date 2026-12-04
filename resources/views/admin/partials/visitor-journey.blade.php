@@ -29,7 +29,7 @@
             <div style="margin-top:6px;">
                 <div style="color:#334155;font-weight:600;">
                     Visit {{ $visit->visit_no }} · {{ $visit->created_at->format('d M, g:i A') }}
-                    <span style="color:#64748b;font-weight:400;">· from {{ $source($visit->referrer) }}@if($visit->city) · {{ $visit->city }}@endif</span>
+                    <span style="color:#64748b;font-weight:400;">· from {{ ($visit->source ? $visit->sourceLabel() : $source($visit->referrer)) . ($visit->content ? ' (' . $visit->content . ')' : '') }}@if($visit->city) · {{ $visit->city }}@endif</span>
                 </div>
                 <ol style="margin:2px 0 0 18px;padding:0;color:#475569;">
                     @foreach($visit->pageviews->take(40) as $pv)

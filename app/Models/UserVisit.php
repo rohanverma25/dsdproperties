@@ -18,9 +18,20 @@ class UserVisit extends Model
 
     protected $fillable = [
         'visitor_id', 'user_location_id', 'ip', 'country', 'city', 'page', 'referrer', 'visit_no', 'created_at',
+        'source', 'medium', 'campaign', 'content', 'term', 'tagged',
     ];
 
-    protected $casts = ['created_at' => 'datetime'];
+    protected $casts = ['created_at' => 'datetime', 'tagged' => 'boolean'];
+
+    /** "google / organic", "newsletter / email · 2026-w48" … */
+    public function sourceLabel(): string
+    {
+        if ($this->source === null) {
+            return '';
+        }
+
+        return $this->source . ' / ' . $this->medium . ($this->campaign ? ' · ' . $this->campaign : '');
+    }
 
     public function pageviews()
     {

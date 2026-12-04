@@ -316,3 +316,4 @@ gtag('js', new Date());
   }
 })();
 </script>
+@include('partials.lead-click-beacon')
