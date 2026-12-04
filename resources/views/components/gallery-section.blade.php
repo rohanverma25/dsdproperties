@@ -1,7 +1,7 @@
 @php
     $isNews = $gallery->type === 'news_clipping';
 @endphp
-<section class="dsd-gallery-section" style="margin:36px 0;">
+<section class="dsd-gallery-section{{ $isNews ? ' dsd-gallery-news' : '' }}" style="margin:36px 0;">
     <style>
         .dsd-gallery-section .dsd-gallery-head {
             font-size:clamp(1.05rem,2.2vw,1.25rem); font-weight:800;
@@ -25,6 +25,9 @@
         }
         .dsd-gallery-img-wrap { background:#f3f4f6; }
         .dsd-gallery-card img { width:100%; height:auto; max-height:420px; object-fit:contain; display:block; cursor:zoom-in; }
+        .dsd-gallery-news .dsd-gallery-img-wrap { background:#fff; aspect-ratio:1/1; }
+        .dsd-gallery-news .dsd-gallery-card img { height:100%; max-height:none; }
+        .dsd-gallery-source { margin-left:auto; font-weight:700; color:#6b7280; }
         .dsd-gallery-body { padding:12px 14px 14px; flex:1; display:flex; flex-direction:column; }
         .dsd-gallery-caption { font-size:.85rem; color:var(--text-secondary,#374151); line-height:1.5; margin:0; }
         .dsd-gallery-lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,.85); z-index:99999; align-items:center; justify-content:center; padding:20px; }
@@ -41,6 +44,9 @@
             @if($isNews && $image->published_on)
             <div class="dsd-gallery-date-bar">
                 📅 {{ $image->published_on->format('d M Y') }}
+                @if($image->source_name && !str_starts_with($image->source_name, 'http'))
+                <span class="dsd-gallery-source">{{ $image->source_name }}</span>
+                @endif
             </div>
             @endif
             <div class="dsd-gallery-img-wrap">
