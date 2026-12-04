@@ -2,7 +2,10 @@
     Website browser notifications (OneSignal Web SDK v16). Included in the <head> of every
     public layout, next to partials/ga4. Topics and tags: config/push.php.
 
-    When we ask: on the 2nd visit, or once the reader has scrolled 60% of a long page.
+    When we ask: only returning visitors — from their 2nd visit (server count: a visit is
+    4 h+ after the previous one began, see LogUserLocation), 6 s after the page loads.
+    First-time visitors are never asked (until 4 Dec 2026 a 60% scroll also asked them).
+    If the server count is missing (tracking skipped/failed) the old per-browser counter is used.
     After "Not now" we wait 7 days. A browser that blocked notifications is never asked.
     The topic of the current page is pre-ticked, and on subscribe we record the page in
     site_push_subscribers (POST /push/subscribed) so /admin/push shows what brings subscribers.
@@ -17,6 +20,7 @@
     // Production serves public files under /public/, so build the worker path from asset().
     $pushWorkerPath  = ltrim(preg_replace('#/+#', '/', parse_url(asset(config('push.worker_path')), PHP_URL_PATH)), '/');
     $pushWorkerScope = '/' . dirname($pushWorkerPath) . '/';
+    $pushVisitNo     = request()->attributes->get('dsd_visit_no');
 @endphp
 @if($pushAppId && !request()->is('admin', 'admin/*', 'seller', 'seller/*'))
 <style>
@@ -68,7 +72,8 @@
     function write(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
     function track(name, params) { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); }
 
-    // One visit per browser session.
+    // Fallback counter (one visit per browser session); the server count wins when present.
+    var SERVER_VISIT = @json($pushVisitNo);
     var visits = parseInt(read('dsd_push_visits') || '0', 10);
     try {
         if (!sessionStorage.getItem('dsd_push_session')) {
@@ -184,20 +189,11 @@
             OneSignal.Slidedown.promptPushCategories();
         }
 
-        if (visits >= 2) {
-            setTimeout(function () { ask('second_visit'); }, 6000);
-            return;
+        // Returning visitors only.
+        var visitNo = SERVER_VISIT || visits;
+        if (visitNo >= 2) {
+            setTimeout(function () { ask(SERVER_VISIT ? 'return_visit_' + Math.min(SERVER_VISIT, 5) : 'second_visit'); }, 6000);
         }
-
-        function onScroll() {
-            var doc = document.documentElement;
-            if (doc.scrollHeight < window.innerHeight * 1.5) return; // short page
-            if ((window.scrollY + window.innerHeight) / doc.scrollHeight >= 0.6) {
-                window.removeEventListener('scroll', onScroll);
-                ask('scroll_60');
-            }
-        }
-        window.addEventListener('scroll', onScroll, { passive: true });
     });
 })();
 </script>

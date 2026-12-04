@@ -22,7 +22,9 @@ use App\Services\IpInfoLookup;
  *
  * Identity (per browser, visitors): a random id in the dsd_vid cookie (400 days).
  * A visit starts on the first page view and lasts 4 hours (dsd_visit cookie holds
- * "visitorId:visitId"). Coming back after that = visit 2, 3, … whatever the IP —
+ * "visitorId:visitId:visitNo"). The visit number is put on the request as the
+ * `dsd_visit_no` attribute, so views can treat returning visitors differently
+ * (the push prompt asks from visit 2). Coming back after that = visit 2, 3, … whatever the IP —
  * so travelling users and changing mobile IPs no longer look like new people.
  * Every page view inside a visit goes to visitor_pageviews; forms copy the
  * visitor id (FormSubmission / PropertyInquiry) so a lead shows its journey.
@@ -95,7 +97,10 @@ class LogUserLocation
 
         // Fast path: inside a visit we already know → just the page view.
         if (!$isBot && ($session = $this->session($request))) {
-            [$visitorId, $visitId] = $session;
+            [$visitorId, $visitId, $visitNo] = $session;
+            if ($visitNo) {
+                $request->attributes->set('dsd_visit_no', $visitNo);
+            }
             VisitorPageview::create([
                 'visitor_id' => $visitorId, 'user_visit_id' => $visitId, 'path' => $path, 'created_at' => $now,
             ]);
@@ -155,18 +160,20 @@ class LogUserLocation
             'visitor_id' => $visitor->id, 'user_visit_id' => $visit->id, 'path' => $path, 'created_at' => $now,
         ]);
 
+        $request->attributes->set('dsd_visit_no', (int) $visit->visit_no);
+
         // dsd_visit expires 4 h after the visit began, so the next request after that starts a new visit.
         $left = max(1, self::VISIT_GAP_MINUTES - (int) floor($visit->created_at->diffInSeconds($now) / 60));
         cookie()->queue(cookie(Visitor::COOKIE, $visitor->vid, self::VID_MINUTES));
-        cookie()->queue(cookie(self::VISIT_COOKIE, $visitor->id . ':' . $visit->id, $left));
+        cookie()->queue(cookie(self::VISIT_COOKIE, $visitor->id . ':' . $visit->id . ':' . $visit->visit_no, $left));
     }
 
-    /** @return array{0:int,1:int}|null */
+    /** @return array{0:int,1:int,2:?int}|null  visitNo is null on cookies set before it was added */
     private function session(Request $request): ?array
     {
         $v = $request->cookie(self::VISIT_COOKIE);
-        if (is_string($v) && preg_match('/^(\d+):(\d+)$/', $v, $m) && $this->cookieVid($request)) {
-            return [(int) $m[1], (int) $m[2]];
+        if (is_string($v) && preg_match('/^(\d+):(\d+)(?::(\d+))?$/', $v, $m) && $this->cookieVid($request)) {
+            return [(int) $m[1], (int) $m[2], isset($m[3]) ? (int) $m[3] : null];
         }
 
         return null;
