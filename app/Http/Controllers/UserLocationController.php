@@ -70,7 +70,7 @@ class UserLocationController extends Controller
     {
         $query = $this->buildFilterQuery($request);
 
-        $totalRecords = UserLocation::count();
+        $totalRecords = UserLocation::where('country', 'IN')->count();
         $filteredRecords = $query->count();
 
         // Sorting Logic
@@ -286,11 +286,8 @@ class UserLocationController extends Controller
      */
     private function buildFilterQuery(Request $request)
     {
-        $query = UserLocation::query();
-
-        if ($request->country) {
-            $query->where('country', $request->country);
-        }
+        // /users shows India only (user, 5 Dec 2026)
+        $query = UserLocation::query()->where('country', 'IN');
         if ($request->region) {
             $query->where('region', $request->region);
         }
@@ -317,7 +314,6 @@ class UserLocationController extends Controller
              $query->where(function($q) use ($searchValue) {
                 $q->where('city', 'like', "%{$searchValue}%")
                   ->orWhere('region', 'like', "%{$searchValue}%")
-                  ->orWhere('country', 'like', "%{$searchValue}%")
                   ->orWhere('page', 'like', "%{$searchValue}%")
                   ->orWhere('ip', 'like', "%{$searchValue}%");
             });

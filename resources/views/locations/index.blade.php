@@ -41,28 +41,21 @@
     <div class="card mb-4">
         <div class="card-body bg-white rounded">
             <div class="row g-3">
-                <div class="col-md-3 col-sm-6">
-                    <label class="filter-label">Country (IN/US)</label>
-                    <select id="filter_country" class="form-select select2">
-                        <option value="">All Countries</option>
-                        @foreach($countries as $country) <option value="{{ $country }}">{{ $country }}</option> @endforeach
-                    </select>
-                </div>
-                <div class="col-md-3 col-sm-6">
+                <div class="col-md-4 col-sm-6">
                     <label class="filter-label">State (India Only)</label>
                     <select id="filter_region" class="form-select select2">
                         <option value="">All States</option>
                         @foreach($regions as $region) <option value="{{ $region }}">{{ $region }}</option> @endforeach
                     </select>
                 </div>
-                <div class="col-md-3 col-sm-6">
+                <div class="col-md-4 col-sm-6">
                     <label class="filter-label">City (Famous + UP)</label>
                     <select id="filter_city" class="form-select select2">
                         <option value="">All Cities</option>
                         @foreach($cities as $city) <option value="{{ $city }}">{{ $city }}</option> @endforeach
                     </select>
                 </div>
-                <div class="col-md-3 col-sm-6">
+                <div class="col-md-4 col-sm-6">
                     <label class="filter-label">Date Range</label>
                     <select id="filter_date" class="form-select select2">
                         <option value="">All Time</option>
@@ -76,10 +69,10 @@
     </div>
 
     <div class="row mb-4">
-        <div class="col-lg-8">
+        <div class="col-12">
             <div class="card h-100">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                    <span>Lead Trends</span>
+                    <span>Lead Trends (India)</span>
                     <div class="btn-group btn-group-sm" role="group">
                         <input type="radio" class="btn-check" name="chart_view" id="view_day" value="day" checked>
                         <label class="btn btn-outline-primary" for="view_day">Daily</label>
@@ -95,20 +88,10 @@
                 </div>
             </div>
         </div>
-        <div class="col-lg-4">
-            <div class="card h-100">
-                <div class="card-header">Top Countries</div>
-                <div class="card-body">
-                    <div class="chart-container">
-                        <canvas id="countryChart"></canvas>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
 
     <div class="card mb-4">
-        <div class="card-header bg-primary text-white">Detailed Lead Data</div>
+        <div class="card-header bg-primary text-white">Detailed Lead Data (India)</div>
         <div class="card-body">
             <div class="table-responsive">
                 <table id="locations_table" class="table table-hover table-bordered nowrap w-100">
@@ -128,7 +111,7 @@
     </div>
 
     <div class="card">
-        <div class="card-header">Date-wise Summary (Sortable by Date & Count)</div>
+        <div class="card-header">Date-wise Summary (India)</div>
         <div class="card-body">
             <div class="table-responsive">
                 <table id="summary_table" class="table table-striped table-bordered w-100">
@@ -385,7 +368,6 @@ $(document).ready(function() {
         ajax: {
             url: "{{ route('locations.data') }}",
             data: function (d) {
-                d.country = $('#filter_country').val();
                 d.region = $('#filter_region').val();
                 d.city = $('#filter_city').val();
                 d.date_range = $('#filter_date').val();
@@ -423,7 +405,6 @@ $(document).ready(function() {
             url: "{{ route('locations.summary') }}",
             data: function (d) {
                 // Pass filters to summary table as well
-                d.country = $('#filter_country').val();
                 d.region = $('#filter_region').val();
                 d.city = $('#filter_city').val();
                 d.date_range = $('#filter_date').val();
@@ -446,8 +427,7 @@ $(document).ready(function() {
 
     // 5. Charts Configuration
     var trendCtx = document.getElementById('trendChart').getContext('2d');
-    var countryCtx = document.getElementById('countryChart').getContext('2d');
-    var trendChart, countryChart;
+    var trendChart;
 
     function loadCharts() {
         var viewMode = $('input[name="chart_view"]:checked').val(); // day or month
@@ -456,7 +436,6 @@ $(document).ready(function() {
             url: "{{ route('locations.charts') }}",
             method: 'GET',
             data: {
-                country: $('#filter_country').val(),
                 region: $('#filter_region').val(),
                 city: $('#filter_city').val(),
                 date_range: $('#filter_date').val(),
@@ -488,22 +467,6 @@ $(document).ready(function() {
                     }
                 });
 
-                // --- Country Chart ---
-                var cLabels = response.countries.map(item => item.country);
-                var cCounts = response.countries.map(item => item.total);
-
-                if(countryChart) countryChart.destroy();
-                countryChart = new Chart(countryCtx, {
-                    type: 'doughnut',
-                    data: {
-                        labels: cLabels,
-                        datasets: [{
-                            data: cCounts,
-                            backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6']
-                        }]
-                    },
-                    options: { maintainAspectRatio: false }
-                });
             }
         });
     }
