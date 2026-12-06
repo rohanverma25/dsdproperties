@@ -1458,5 +1458,6 @@ h2.section-title {
 })();
 </script>
 @include('components.readers-toast')
+@include('partials.cloudflare-analytics')
 </body>
 </html>

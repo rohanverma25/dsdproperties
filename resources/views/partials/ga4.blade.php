@@ -307,7 +307,9 @@ gtag('js', new Date());
   var errs = 0;
   window.addEventListener('error', function (ev) {
     if (errs >= 3 || !ev || !ev.message) return; errs++;
-    send('exception', { description: cut(ev.message + (ev.lineno ? ' @' + ev.lineno : ''), 100), fatal: false });
+    // Source file name (last path part) so GA4 shows which script failed; inline page scripts show "page".
+    var src = ev.filename ? (ev.filename.split('?')[0] === location.href.split('?')[0] ? 'page' : ev.filename.split('?')[0].split('/').slice(-1)[0]) : '';
+    send('exception', { description: cut(ev.message + (ev.lineno ? ' @' + ev.lineno : '') + (src ? ' ' + src : ''), 100), fatal: false });
   });
 
   // ── 404 pages ──

@@ -83,5 +83,6 @@
 @include('partials.scheme-wa-side-tab', ['waTabSlug' => 'property-in-saumitra-vihar'])
 @include('partials.lead-click-beacon')
 <footer class="footer"><div class="wrap"><p><strong>DSD Properties</strong> · Lucknow · <a href="tel:{{ config('contact.tel') }}">{{ config('contact.display') }}</a> · <a href="https://dsdproperties.in">dsdproperties.in</a></p><p>Independent buyer information by DSD Properties. UP Awas Evam Vikas Parishad manages its own scheme allotments. Confirm availability, records, prices and terms for the specific plot before making a payment.</p></div></footer>
+@include('partials.cloudflare-analytics')
 </body>
 </html>
