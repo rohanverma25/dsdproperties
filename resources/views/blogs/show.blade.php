@@ -495,6 +495,24 @@
                 );
             }
 
+            // Latest news shortcode: [news:it-city:5] or [news:it-city:5:en]
+            if (stripos($content, '[news:') !== false) {
+                $content = preg_replace_callback(
+                    '/\[news:([a-z0-9\-]+):(\d{1,2})(?::(en|hi))?\]/i',
+                    function ($m) {
+                        if (!isset(\App\Models\NewsArticle::CATEGORIES[$m[1]])) {
+                            return '<!-- news category not found: ' . htmlspecialchars($m[1]) . ' -->';
+                        }
+                        return view('components.news-list-section', [
+                            'category' => $m[1],
+                            'count'    => max(1, min(10, (int) $m[2])),
+                            'lang'     => strtolower($m[3] ?? 'hi'),
+                        ])->render();
+                    },
+                    $content
+                );
+            }
+
             // Gallery shortcode: [gallery:some-slug]
             if (stripos($content, '[gallery:') !== false) {
                 $content = preg_replace_callback(
