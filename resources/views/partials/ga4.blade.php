@@ -56,7 +56,7 @@
     ];
 @endphp
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q3FHCGKDZ9"></script>
+<script async crossorigin="anonymous" src="https://www.googletagmanager.com/gtag/js?id=G-Q3FHCGKDZ9"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
@@ -309,7 +309,10 @@ gtag('js', new Date());
     if (errs >= 3 || !ev || !ev.message) return; errs++;
     // Source file name (last path part) so GA4 shows which script failed; inline page scripts show "page".
     var src = ev.filename ? (ev.filename.split('?')[0] === location.href.split('?')[0] ? 'page' : ev.filename.split('?')[0].split('/').slice(-1)[0]) : '';
-    send('exception', { description: cut(ev.message + (ev.lineno ? ' @' + ev.lineno : '') + (src ? ' ' + src : ''), 100), fatal: false });
+    // Seconds since page load: "Script error." (another site's script, browser hides details) at ~0s
+    // points to scripts loading with the page; later times match timed prompts (push, reviews) or clicks.
+    var secs = Math.round((window.performance && performance.now ? performance.now() : 0) / 1000);
+    send('exception', { description: cut(ev.message + (ev.lineno ? ' @' + ev.lineno : '') + (src ? ' ' + src : '') + ' t' + secs + 's', 100), fatal: false });
   });
 
   // ── 404 pages ──

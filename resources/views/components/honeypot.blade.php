@@ -27,10 +27,17 @@
 @if(config('services.turnstile.site_key'))
 <div class="cf-turnstile" data-sitekey="{{ config('services.turnstile.site_key') }}"
      data-appearance="interaction-only" data-size="flexible" data-theme="light"
-     data-action="{{ $formId ?? 'form' }}" style="margin:6px 0;"></div>
+     data-action="{{ $formId ?? 'form' }}" data-error-callback="dsdTurnstileError" style="margin:6px 0;"></div>
 @once
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
+// Without an error callback Turnstile throws uncaught errors (codes 300xxx/600xxx), which showed up as
+// JS "exception" events. Handle them here (returning true = handled; Turnstile still retries by itself)
+// and log the code as its own GA4 event so failed checks on real forms stay visible.
+window.dsdTurnstileError = function (code) {
+    try { if (window.gtag) gtag('event', 'turnstile_error', { error_code: String(code || '').slice(0, 20) }); } catch (e) {}
+    return true;
+};
 // A Turnstile token works once. After any form on the page is submitted, give its widget a fresh
 // token so a retry (e.g. after fixing a phone number) isn't silently dropped by the server.
 document.addEventListener('submit', function (e) {
