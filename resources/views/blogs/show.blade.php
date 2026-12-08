@@ -246,10 +246,13 @@
 
 /* ── Justified body text: straight left AND right edges ──
    Set on the container so it is only inherited: any element a post styles
-   (centered cards, buttons, CTAs) keeps its own alignment. Headings, tables
-   and buttons go back to left with zero specificity (:where). */
-.blog-content { text-align:justify; text-align-last:start; hyphens:auto; -webkit-hyphens:auto; }
-:where(.blog-content) :where(h1,h2,h3,h4,h5,h6,th,td,button,figcaption,pre,code) { text-align:start; }
+   (centered cards, buttons, CTAs) keeps its own alignment. No text-align-last
+   here: it would push centered one-line labels to the left.
+   Main article headings (directly in the content or a <section>) go back to
+   left; headings inside boxes are left alone, many CTA boxes center them. */
+.blog-content { text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
+:where(.blog-content) > :where(h1,h2,h3,h4,h5,h6),
+:where(.blog-content) > :where(section,article,header) > :where(h1,h2,h3,h4,h5,h6) { text-align:start; }
 
 /* ── Author box ── */
 .bs-author {
