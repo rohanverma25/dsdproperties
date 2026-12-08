@@ -244,6 +244,13 @@
 .content-area .dsd-stat-label,.blog-content .dsd-stat-label { color:rgba(255,255,255,.65)!important; font-size:11px!important; }
 @media(max-width:768px){ .dsd-stats-bar{display:none!important} }
 
+/* ── Justified body text: straight left AND right edges ──
+   Set on the container so it is only inherited: any element a post styles
+   (centered cards, buttons, CTAs) keeps its own alignment. Headings, tables
+   and buttons go back to left with zero specificity (:where). */
+.blog-content { text-align:justify; text-align-last:start; hyphens:auto; -webkit-hyphens:auto; }
+:where(.blog-content) :where(h1,h2,h3,h4,h5,h6,th,td,button,figcaption,pre,code) { text-align:start; }
+
 /* ── Author box ── */
 .bs-author {
     display:flex; align-items:flex-start; gap:16px;
