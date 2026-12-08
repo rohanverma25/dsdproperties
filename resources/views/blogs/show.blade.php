@@ -24,6 +24,10 @@
 @section('meta_description', $blog->meta_description)
 @section('meta_keywords', $blog->meta_keywords)
 @section('og_image', asset($blog->featured_image))
+{{-- Posts kept out of search on the user's request (9 Dec 2026). Also excluded in BlogsitemapController. --}}
+@if(in_array($blog->slug, ['nri-founder-story-lucknow-land'], true))
+    @section('robots', 'noindex, nofollow')
+@endif
 
 @push('faq_schema')
     @if(!empty($blog->seo_schema))

@@ -41,7 +41,7 @@
     <meta name="twitter:image" content="{{ asset('logo/og-image.webp') }}">
     <meta name="author" content="DSD Properties">
     {{-- max-snippet / max-image-preview let Google (incl. AI Overviews) quote full passages --}}
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="robots" content="@yield('robots', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1')">
     <meta name="google-adsense-account" content="ca-pub-7668303809064282">
     @stack('main_schema')
     @stack('faq_schema')
