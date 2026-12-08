@@ -9,6 +9,15 @@
     }
     $wordCount = str_word_count(strip_tags($blog->content_html ?? ''));
     $readTime  = max(1, ceil($wordCount / 200));
+    // Byline: config/author.php, unless the post is mapped to a guest author (post_authors). A cached config from
+    // before 9 Dec lacks these keys, so fall back to reading the file.
+    $authorCfg = config('author.guests') !== null ? config('author') : (require config_path('author.php'));
+    $guestKey  = $authorCfg['post_authors'][$blog->slug ?? ''] ?? null;
+    $guest     = $guestKey ? ($authorCfg['guests'][$guestKey] ?? null) : null;
+    $au = $guest ?: [
+        'name' => config('author.name'), 'url' => url('/author/' . config('author.slug')),
+        'job_title' => config('author.job_title'), 'same_as' => config('author.same_as'), 'bio' => config('author.bio'),
+    ];
 @endphp
 @section('title', $blog->title)
 @section('lang', $htmlLang)
@@ -38,10 +47,10 @@
   "image": { "@type": "ImageObject", "url": "{{ $blog->featured_image }}", "width": 1200, "height": 630 },
   "author": {
     "@type": "Person",
-    "name": {!! json_encode(config('author.name'), JSON_UNESCAPED_UNICODE) !!},
-    "url": "{{ url('/author/' . config('author.slug')) }}",
-    "jobTitle": {!! json_encode(config('author.job_title'), JSON_UNESCAPED_UNICODE) !!},
-    "sameAs": {!! json_encode(config('author.same_as'), JSON_UNESCAPED_SLASHES) !!},
+    "name": {!! json_encode($au['name'], JSON_UNESCAPED_UNICODE) !!},
+    "url": "{{ $au['url'] }}",
+    "jobTitle": {!! json_encode($au['job_title'], JSON_UNESCAPED_UNICODE) !!},
+    "sameAs": {!! json_encode($au['same_as'], JSON_UNESCAPED_SLASHES) !!},
     "worksFor": { "@type": "Organization", "name": "DSD Properties", "url": "{{ url('/') }}" }
   },
   "publisher": {
@@ -369,7 +378,7 @@
     {{-- Meta bar --}}
     <div class="bs-meta">
         <span class="bs-meta-item">
-            By <a href="{{ url('/author/' . config('author.slug')) }}" rel="author" style="color:#008080;font-weight:600;text-decoration:none;margin-left:3px;">{{ config('author.name') }}</a>
+            By <a href="{{ $au['url'] }}" rel="author" style="color:#008080;font-weight:600;text-decoration:none;margin-left:3px;">{{ $au['name'] }}</a>
         </span>
         <span class="bs-meta-item">
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -540,13 +549,14 @@
         </div>
 
         {{-- Author Box --}}
+        @php if ($guest) { $author = ['name' => $guest['name'], 'description' => $guest['bio'], 'url' => $guest['url']]; } @endphp
         @if(isset($author) && $author)
         <div class="bs-author">
             <div class="bs-author-ico">{{ strtoupper(substr($author['name'] ?? 'D', 0, 1)) }}</div>
             <div style="flex:1;min-width:0;">
                 <p class="bs-author-name"><a href="{{ $author['url'] }}" rel="author" style="color:inherit;text-decoration:none;">{{ $author['name'] }}</a></p>
-                <p class="bs-author-role">{{ config('author.job_title') }}</p>
-                <p class="bs-author-bio">{{ $author['description'] }} <a href="{{ $author['url'] }}" style="color:#008080;font-weight:600;">How we research →</a></p>
+                <p class="bs-author-role">{{ $au['job_title'] }}</p>
+                <p class="bs-author-bio">{{ $author['description'] }} <a href="{{ $author['url'] }}" style="color:#008080;font-weight:600;">{{ $guest ? 'Meet the team →' : 'How we research →' }}</a></p>
             </div>
         </div>
         @endif

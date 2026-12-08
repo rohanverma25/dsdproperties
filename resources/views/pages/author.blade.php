@@ -8,6 +8,9 @@
     Data: $posts, $news, $newsCount from the route in routes/web.php. CSS is scoped to #au.
 --}}
 @php
+    // Posts by a guest author (config author.post_authors) are not Dheer's; keep them off his list (9 Dec 2026).
+    $guestSlugs = config('author.post_authors') ?? ((require config_path('author.php'))['post_authors'] ?? []);
+    $posts = $posts->reject(fn ($p) => isset($guestSlugs[$p->slug]))->values();
     $a = config('author');
     $pageUrl = url('/author/' . $a['slug']);
     // Blog "tag" values grouped into a few reader-facing topics (tags not listed fall under "More guides")

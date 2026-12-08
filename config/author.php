@@ -16,4 +16,20 @@ return [
     'alumni_of' => 'APJ Abdul Kalam Technological University',
     'knows_about' => ['Real estate in Lucknow', 'LDA schemes', 'UP Awas Vikas Parishad schemes', 'UP RERA', 'Property documents and verification', 'Circle rates and stamp duty in Uttar Pradesh'],
     'same_as'   => ['https://www.linkedin.com/in/dheer-singh-416370137/'],
+
+    // Posts written by another real team member in their own words (9 Dec 2026). Every other post stays bylined
+    // to the author above. post_authors maps a blog slug to a key in guests. Only real people, with their OK.
+    'guests' => [
+        'praveen-jaiswal' => [
+            'name'      => 'Praveen Jaiswal',
+            'job_title' => 'Co-founder, NRI Desk, DSD Properties',
+            'url'       => 'https://dsdproperties.in/about#praveen',
+            'bio'       => 'Praveen Jaiswal is co-founder of DSD Properties and runs its NRI Desk from the UAE. '
+                         . 'He has ten years in software QA and checks NRI property purchases from verification to registry.',
+            'same_as'   => ['https://www.linkedin.com/in/jaiswalkpraveen/'],
+        ],
+    ],
+    'post_authors' => [
+        'nri-founder-story-lucknow-land' => 'praveen-jaiswal',
+    ],
 ];

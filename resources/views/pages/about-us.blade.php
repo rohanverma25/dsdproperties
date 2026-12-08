@@ -443,6 +443,7 @@
                 <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:28px;">
                     <strong>Now I do that for your purchase, from verification to registry.</strong>
                 </p>
+                <p style="font-size:.9rem;margin:-14px 0 24px;"><a href="/blog/nri-founder-story-lucknow-land" style="color:var(--ab-teal);font-weight:700;text-decoration:none;">Read my full story &gt;</a></p>
 
                 <div style="display:flex;flex-wrap:wrap;gap:8px;">
                     <a href="https://www.linkedin.com/in/jaiswalkpraveen/" target="_blank" rel="noopener"
