@@ -362,6 +362,143 @@
 </section>
 
 {{-- ════════════════════════════════════════
+     MEET THE TEAM
+════════════════════════════════════════ --}}
+<section id="team" class="ab" style="padding:80px 0;background:var(--color-light-teal,#e0f2f1);scroll-margin-top:90px;">
+    <div class="ab-c">
+        <div class="text-center mb-12 ab-rv" style="--rd:.05s;text-align:center;margin-bottom:40px;">
+            <p class="ab-slabel">The People</p>
+            <h2 class="ab-stitle">Meet the team</h2>
+        </div>
+
+        <div class="ab-founder">
+            <div class="ab-founder__img-wrap ab-rv" style="--rd:.05s">
+                {{-- Placeholder: replace with Dheer's photo (images/team/dheer-singh.webp) --}}
+                <div class="ab-photo-ph" role="img" aria-label="Dheer Singh — Founder &amp; CEO of DSD Properties">DS</div>
+                <div class="ab-founder__badge">
+                    <div class="ab-founder__badge-ico"><i class="fas fa-code"></i></div>
+                    <div>
+                        <strong>Software → Real Estate</strong>
+                        <span>Senior Dev turned Founder</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ab-rv" style="--rd:.15s">
+                <p class="ab-slabel">The Founder</p>
+                <h2 class="ab-stitle" style="text-align:left;margin-bottom:4px;">Meet Dheer Singh</h2>
+                <p class="ab-founder__role">Founder &amp; CEO</p>
+
+                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:16px;">
+                    Hi, I'm Dheer Singh, founder of DSD Properties. Before this, I worked as a Senior Software Developer, where I built a strong understanding of data, systems, and solving real-world problems.
+                </p>
+                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:28px;">
+                    I read the newspaper every day, and in the summer of 2025 it was full of LDA demolishing home after home in Lucknow — houses that families had built on plots sold without LDA or RERA approval. I kept wondering why this was happening. DSD Properties started from that summer, with one aim: no buyer should lose their home because nobody checked the papers before they paid.
+                </p>
+
+                <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                    <a href="/contact-us" class="ab-btn ab-btn--primary" style="font-size:.82rem;padding:11px 20px;">
+                        Talk to Dheer
+                        <svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/dheer-singh-416370137/" target="_blank" rel="noopener"
+                       style="display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;border:1.5px solid var(--ab-border);font-size:.82rem;font-weight:600;color:var(--ab-t2);text-decoration:none;transition:all .2s;font-family:'Poppins',sans-serif;">
+                        <i class="fab fa-linkedin" style="color:#0077b5;"></i> LinkedIn
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="ab-team-sep">
+
+        {{-- CO-FOUNDER --}}
+        <div id="praveen" class="ab-founder" style="scroll-margin-top:90px;">
+            <div class="ab-founder__img-wrap ab-rv" style="--rd:.05s">
+                <img src="{{ asset('images/team/praveen.webp') }}"
+                     alt="Praveen — Co-Founder, NRI Desk at DSD Properties"
+                     class="ab-founder__img" width="600" height="600" loading="lazy">
+                <div class="ab-founder__badge">
+                    <div class="ab-founder__badge-ico"><i class="fas fa-bug"></i></div>
+                    <div>
+                        <strong>10+ yrs Software QA</strong>
+                        <span>Checks every edge case</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ab-rv" style="--rd:.15s">
+                <p class="ab-slabel">Co-Founder</p>
+                <h2 class="ab-stitle" style="text-align:left;margin-bottom:4px;">Meet Praveen</h2>
+                <p class="ab-founder__role">Co-Founder, NRI Desk</p>
+
+                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:16px;">
+                    I'm Praveen. Ten years in software QA. My job is finding the edge cases that break things before they break you.
+                </p>
+                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:16px;">
+                    I studied in Lucknow. Work took me through Jaipur, Mumbai, Noida, Abu Dhabi and Dubai. Lucknow stayed home.
+                </p>
+                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:16px;">
+                    I bought property in Jaunpur and in Lucknow's IT City. Both times I hit the wall every NRI knows: no reliable information, no one on the ground to trust. So I checked everything. Every document, every date, every claim.
+                </p>
+                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:28px;">
+                    <strong>Now I do that for your purchase, from verification to registry.</strong>
+                </p>
+
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <a href="https://www.linkedin.com/in/jaiswalkpraveen/" target="_blank" rel="noopener"
+                       style="display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;border:1.5px solid var(--ab-border);font-size:.82rem;font-weight:600;color:var(--ab-t2);text-decoration:none;transition:all .2s;font-family:'Poppins',sans-serif;">
+                        <i class="fab fa-linkedin" style="color:#0077b5;"></i> LinkedIn
+                    </a>
+                    <a href="mailto:praveen@dsdproperties.in"
+                       style="display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;border:1.5px solid var(--ab-border);font-size:.82rem;font-weight:600;color:var(--ab-t2);text-decoration:none;transition:all .2s;font-family:'Poppins',sans-serif;">
+                        <i class="fas fa-envelope" style="color:#0f766e;"></i> praveen@dsdproperties.in
+                    </a>
+                    <a href="tel:+971561604780"
+                       style="display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;border:1.5px solid var(--ab-border);font-size:.82rem;font-weight:600;color:var(--ab-t2);text-decoration:none;transition:all .2s;font-family:'Poppins',sans-serif;">
+                        <i class="fas fa-phone" style="color:#0f766e;"></i> +971 56 160 4780
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="ab-team-sep">
+
+        {{-- LEGAL --}}
+        <div class="ab-founder">
+            <div class="ab-founder__img-wrap ab-rv" style="--rd:.05s">
+                <img src="{{ asset('images/team/arun-mishra.webp') }}"
+                     alt="Advocate Arun Shankar Mishra — Legal, DSD Properties"
+                     class="ab-founder__img" width="600" height="600" loading="lazy">
+                <div class="ab-founder__badge">
+                    <div class="ab-founder__badge-ico"><i class="fas fa-balance-scale"></i></div>
+                    <div>
+                        <strong>4+ yrs · Revenue Law</strong>
+                        <span>LL.B., Enrolled Advocate</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ab-rv" style="--rd:.15s">
+                <p class="ab-slabel">Legal</p>
+                <h2 class="ab-stitle" style="text-align:left;margin-bottom:4px;">Arun Shankar Mishra</h2>
+                <p class="ab-founder__role">Advocate, Revenue &amp; Real Estate Law · Legal Team</p>
+
+                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:16px;">
+                    Arun Shankar Mishra is an LL.B.-qualified advocate enrolled with the Bar Council of Uttar Pradesh. He practises at the High Court in Lucknow, and has more than four years of experience in revenue (rajasv) and real estate law.
+                </p>
+                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:16px;">
+                    Revenue law is where most land problems in and around Lucknow begin: who the khatauni shows as the owner, whether mutation (dakhil-kharij) has been done, what the land is recorded as, and whether the title passes cleanly from one seller to the next. This is the work Arun does every day.
+                </p>
+                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:0;">
+                    He leads the legal side of our <a href="/services/property-verification-lucknow" style="color:var(--ab-teal);font-weight:600;">property verification</a> work, so the papers behind a property are checked by a lawyer who knows land records before you pay.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{{-- ════════════════════════════════════════
      A LITTLE BIT ABOUT US
 ════════════════════════════════════════ --}}
 <section class="ab" style="padding:72px 0 40px;background:var(--bg-primary);">
@@ -422,142 +559,6 @@
                     <p style="margin-top:10px;">When we spoke, Praveen told us this was not just his problem. Almost every NRI buying in Lucknow runs into it. Our buyers needed a safe property to buy, and NRIs like him needed someone on the ground they could trust. So Praveen joined us, and together we started selling property, working only with authorised sellers.</p>
                     <p style="margin-top:10px;">Today we do both. We sell plots and flats in Lucknow from authorised sellers and dealers, and we verify property for anyone who is buying, from us or from anyone else.</p>
                 </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- ════════════════════════════════════════
-     MEET THE TEAM
-════════════════════════════════════════ --}}
-<section class="ab" style="padding:80px 0;background:var(--color-light-teal,#e0f2f1);">
-    <div class="ab-c">
-        <div class="text-center mb-12 ab-rv" style="--rd:.05s;text-align:center;margin-bottom:40px;">
-            <p class="ab-slabel">The People</p>
-            <h2 class="ab-stitle">Meet the team</h2>
-        </div>
-
-        <div class="ab-founder">
-            <div class="ab-founder__img-wrap ab-rv" style="--rd:.05s">
-                {{-- Placeholder: replace with Dheer's photo (images/team/dheer-singh.webp) --}}
-                <div class="ab-photo-ph" role="img" aria-label="Dheer Singh — Founder &amp; CEO of DSD Properties">DS</div>
-                <div class="ab-founder__badge">
-                    <div class="ab-founder__badge-ico"><i class="fas fa-code"></i></div>
-                    <div>
-                        <strong>Software → Real Estate</strong>
-                        <span>Senior Dev turned Founder</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="ab-rv" style="--rd:.15s">
-                <p class="ab-slabel">The Founder</p>
-                <h2 class="ab-stitle" style="text-align:left;margin-bottom:4px;">Meet Dheer Singh</h2>
-                <p class="ab-founder__role">Founder &amp; CEO</p>
-
-                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:16px;">
-                    Hi, I'm Dheer Singh, founder of DSD Properties. Before this, I worked as a Senior Software Developer, where I built a strong understanding of data, systems, and solving real-world problems.
-                </p>
-                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:28px;">
-                    I read the newspaper every day, and in the summer of 2025 it was full of LDA demolishing home after home in Lucknow — houses that families had built on plots sold without LDA or RERA approval. I kept wondering why this was happening. DSD Properties started from that summer, with one aim: no buyer should lose their home because nobody checked the papers before they paid.
-                </p>
-
-                <div style="display:flex;gap:12px;flex-wrap:wrap;">
-                    <a href="/contact-us" class="ab-btn ab-btn--primary" style="font-size:.82rem;padding:11px 20px;">
-                        Talk to Dheer
-                        <svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                    </a>
-                    <a href="https://www.linkedin.com/in/dheer-singh-416370137/" target="_blank" rel="noopener"
-                       style="display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;border:1.5px solid var(--ab-border);font-size:.82rem;font-weight:600;color:var(--ab-t2);text-decoration:none;transition:all .2s;font-family:'Poppins',sans-serif;">
-                        <i class="fab fa-linkedin" style="color:#0077b5;"></i> LinkedIn
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <hr class="ab-team-sep">
-
-        {{-- CO-FOUNDER --}}
-        <div class="ab-founder">
-            <div class="ab-founder__img-wrap ab-rv" style="--rd:.05s">
-                <img src="{{ asset('images/team/praveen.webp') }}"
-                     alt="Praveen — Co-Founder, NRI Desk at DSD Properties"
-                     class="ab-founder__img" width="600" height="600" loading="lazy">
-                <div class="ab-founder__badge">
-                    <div class="ab-founder__badge-ico"><i class="fas fa-bug"></i></div>
-                    <div>
-                        <strong>10+ yrs Software QA</strong>
-                        <span>Checks every edge case</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="ab-rv" style="--rd:.15s">
-                <p class="ab-slabel">Co-Founder</p>
-                <h2 class="ab-stitle" style="text-align:left;margin-bottom:4px;">Meet Praveen</h2>
-                <p class="ab-founder__role">Co-Founder, NRI Desk</p>
-
-                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:16px;">
-                    I'm Praveen. I've spent over 10 years as a software quality engineer — my job is finding the edge cases that break things before they break you.
-                </p>
-                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:16px;">
-                    I studied in Lucknow, and since then life has taken me through Jaipur, Mumbai, Noida, Abu Dhabi and Dubai. But Lucknow never stopped being home.
-                </p>
-                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:16px;">
-                    When I bought property myself — in my hometown Jaunpur, and then in Lucknow's IT City and Wellness City — I hit the wall every NRI knows: no reliable information, and no one on the ground you can actually trust. I got through it the only way I know how: checking everything like a QA engineer. Every document, every date, every claim.
-                </p>
-                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:28px;">
-                    Now I bring that same edge-case mindset to your purchase. From verification to registry, checked the way I'd check it with my own money — because I have.
-                </p>
-
-                <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                    <a href="https://www.linkedin.com/in/jaiswalkpraveen/" target="_blank" rel="noopener"
-                       style="display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;border:1.5px solid var(--ab-border);font-size:.82rem;font-weight:600;color:var(--ab-t2);text-decoration:none;transition:all .2s;font-family:'Poppins',sans-serif;">
-                        <i class="fab fa-linkedin" style="color:#0077b5;"></i> LinkedIn
-                    </a>
-                    <a href="mailto:praveen@dsdproperties.in"
-                       style="display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;border:1.5px solid var(--ab-border);font-size:.82rem;font-weight:600;color:var(--ab-t2);text-decoration:none;transition:all .2s;font-family:'Poppins',sans-serif;">
-                        <i class="fas fa-envelope" style="color:#0f766e;"></i> praveen@dsdproperties.in
-                    </a>
-                    <a href="tel:+971561604780"
-                       style="display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:11px;border:1.5px solid var(--ab-border);font-size:.82rem;font-weight:600;color:var(--ab-t2);text-decoration:none;transition:all .2s;font-family:'Poppins',sans-serif;">
-                        <i class="fas fa-phone" style="color:#0f766e;"></i> +971 56 160 4780
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <hr class="ab-team-sep">
-
-        {{-- LEGAL --}}
-        <div class="ab-founder">
-            <div class="ab-founder__img-wrap ab-rv" style="--rd:.05s">
-                <img src="{{ asset('images/team/arun-mishra.webp') }}"
-                     alt="Advocate Arun Shankar Mishra — Legal, DSD Properties"
-                     class="ab-founder__img" width="600" height="600" loading="lazy">
-                <div class="ab-founder__badge">
-                    <div class="ab-founder__badge-ico"><i class="fas fa-balance-scale"></i></div>
-                    <div>
-                        <strong>4+ yrs · Revenue Law</strong>
-                        <span>LL.B., Enrolled Advocate</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="ab-rv" style="--rd:.15s">
-                <p class="ab-slabel">Legal</p>
-                <h2 class="ab-stitle" style="text-align:left;margin-bottom:4px;">Arun Shankar Mishra</h2>
-                <p class="ab-founder__role">Advocate, Revenue &amp; Real Estate Law · Legal Team</p>
-
-                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:16px;">
-                    Arun Shankar Mishra is an LL.B.-qualified advocate enrolled with the Bar Council of Uttar Pradesh. He practises at the High Court in Lucknow, and has more than four years of experience in revenue (rajasv) and real estate law.
-                </p>
-                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:16px;">
-                    Revenue law is where most land problems in and around Lucknow begin: who the khatauni shows as the owner, whether mutation (dakhil-kharij) has been done, what the land is recorded as, and whether the title passes cleanly from one seller to the next. This is the work Arun does every day.
-                </p>
-                <p class="ab-founder__body" style="font-size:.9rem;color:var(--ab-t2);line-height:1.82;margin-bottom:0;">
-                    He leads the legal side of our <a href="/services/property-verification-lucknow" style="color:var(--ab-teal);font-weight:600;">property verification</a> work, so the papers behind a property are checked by a lawyer who knows land records before you pay.
-                </p>
             </div>
         </div>
     </div>
