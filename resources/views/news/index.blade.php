@@ -12,7 +12,7 @@
     <meta name="description"  content="Lucknow real estate news, updated daily: LDA scheme launches and lotteries, Awas Vikas flats, UP RERA approvals, registry rules and demolitions. Every story checked against the original report.">
     <meta name="keywords"     content="Lucknow real estate news, real estate news Lucknow, Lucknow property news, LDA news, Awas Vikas Lucknow, RERA Lucknow">
     <link rel="canonical"     href="{{ url('/news') }}">
-    <meta name="robots"       content="index, follow">
+    <meta name="robots"       content="index, follow, max-image-preview:large">
 
     <meta property="og:type"        content="website">
     <meta property="og:title"       content="Lucknow Real Estate News">

@@ -11,7 +11,7 @@
     <title>{{ $article->title }} | DSD Properties Lucknow</title>
     <meta name="description" content="{{ $article->meta_description }}">
     <link rel="canonical"    href="{{ $article->url }}">
-    <meta name="robots"      content="index, follow">
+    <meta name="robots"      content="index, follow, max-image-preview:large">
     {{-- Hindi story + its English version point at each other; Hindi is the default --}}
     @if($translation)
         @php $hiUrl = $article->lang === 'en' ? $translation->url : $article->url;
@@ -44,7 +44,7 @@
             'url'              => $article->url,
             'image'            => [asset('images/og-news.png')],
             'datePublished'    => $article->created_at->toIso8601String(),
-            'dateModified'     => $article->updated_at->toIso8601String(),
+            'dateModified'     => $article->updated_at->max($article->created_at)->toIso8601String(),
             'articleSection'   => $article->category_label,
             'inLanguage'       => $article->lang === 'en' ? 'en-IN' : 'hi-IN',
             'author'           => ['@type' => 'Person', 'name' => config('author.name'), 'url' => url('/author/' . config('author.slug')),
@@ -55,8 +55,11 @@
                 'name'  => 'DSD Properties',
                 'url'   => url('/'),
                 'logo'  => ['@type' => 'ImageObject', 'url' => asset('images/logo.webp')],
+                'publishingPrinciples' => url('/author/' . config('author.slug')) . '#how-we-research',
+                'correctionsPolicy'    => url('/author/' . config('author.slug')) . '#how-we-research',
             ],
             'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $article->url],
+            'publishingPrinciples' => url('/author/' . config('author.slug')) . '#how-we-research',
         ];
         if ($article->source_url) {
             $newsLd['isBasedOn'] = [
