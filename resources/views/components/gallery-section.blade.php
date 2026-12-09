@@ -27,6 +27,12 @@
         .dsd-gallery-card img { width:100%; height:auto; max-height:420px; object-fit:contain; display:block; cursor:zoom-in; }
         .dsd-gallery-news .dsd-gallery-img-wrap { background:#fff; aspect-ratio:1/1; }
         .dsd-gallery-news .dsd-gallery-card img { height:100%; max-height:none; }
+        /* Newspaper coverage: same compact layout as the Wellness City posts (89/90) everywhere — 2 cols mobile, 3 cols desktop */
+        .dsd-gallery-section.dsd-gallery-news { margin:16px 0 22px !important; }
+        .dsd-gallery-news .dsd-gallery-grid { grid-template-columns:1fr 1fr !important; gap:10px !important; }
+        @media (min-width:700px) { .dsd-gallery-news .dsd-gallery-grid { grid-template-columns:repeat(3,1fr) !important; } }
+        .dsd-gallery-news .dsd-gallery-date-bar { flex-wrap:wrap; font-size:.68rem; padding:6px 8px; gap:4px; }
+        .dsd-gallery-news .dsd-gallery-card img { margin:0 !important; border-radius:0 !important; }
         .dsd-gallery-source { margin-left:auto; font-weight:700; color:#6b7280; }
         .dsd-gallery-body { padding:12px 14px 14px; flex:1; display:flex; flex-direction:column; }
         .dsd-gallery-caption { font-size:.85rem; color:var(--text-secondary,#374151); line-height:1.5; margin:0; }
