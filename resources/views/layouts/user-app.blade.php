@@ -273,5 +273,6 @@ document.addEventListener("DOMContentLoaded", function () {
 {{-- GA4 events now come from partials/ga4.blade.php --}}
 @include('components.readers-toast')
 @include('partials.cloudflare-analytics')
+@include('partials.justify-text')
 </body>
 </html>

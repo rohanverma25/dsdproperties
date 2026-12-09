@@ -124,6 +124,7 @@
     @stack('scripts')
 @include('components.readers-toast')
 @include('partials.cloudflare-analytics')
+@include('partials.justify-text')
 </body>
 
 {{-- Maps can load before the valuation modal wraps pmInitMap on window load; a no-op stub stops the
