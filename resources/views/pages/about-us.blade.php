@@ -53,6 +53,7 @@
   "worksFor": { "@type": "Organization", "name": "DSD Properties" },
   "alumniOf": { "@type": "CollegeOrUniversity", "name": "APJ Abdul Kalam Technological University" },
   "knowsAbout": ["Real Estate in Lucknow", "Property Valuation", "RERA Compliance", "LDA Schemes", "Property Documentation"],
+  "image": "https://dsdproperties.in/images/team/dheer-singh.webp",
   "address": { "@type": "PostalAddress", "addressLocality": "Lucknow", "addressRegion": "Uttar Pradesh", "addressCountry": "IN" },
   "sameAs": "https://www.linkedin.com/in/dheer-singh-416370137/"
 }
@@ -373,8 +374,9 @@
 
         <div class="ab-founder">
             <div class="ab-founder__img-wrap ab-rv" style="--rd:.05s">
-                {{-- Placeholder: replace with Dheer's photo (images/team/dheer-singh.webp) --}}
-                <div class="ab-photo-ph" role="img" aria-label="Dheer Singh — Founder &amp; CEO of DSD Properties">DS</div>
+                <img src="{{ asset('images/team/dheer-singh.webp') }}?v=20261215"
+                     alt="Dheer Singh — Founder &amp; CEO of DSD Properties"
+                     class="ab-founder__img" width="800" height="800" loading="lazy">
                 <div class="ab-founder__badge">
                     <div class="ab-founder__badge-ico"><i class="fas fa-code"></i></div>
                     <div>
