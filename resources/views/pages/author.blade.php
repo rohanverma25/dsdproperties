@@ -59,6 +59,7 @@
             'name' => $a['name'],
             'url' => $pageUrl,
             'jobTitle' => $a['job_title'],
+            'image' => 'https://dsdproperties.in/images/team/dheer-singh.webp',
             'description' => $a['bio'],
             'alumniOf' => ['@type' => 'CollegeOrUniversity', 'name' => $a['alumni_of']],
             'knowsAbout' => $a['knows_about'],
@@ -88,6 +89,7 @@
 #au .au-crumb a{color:var(--teal);text-decoration:none}
 #au .au-crumb a:hover{text-decoration:underline}
 #au .au-top{display:flex;gap:22px;align-items:center}
+#au .au-photo{flex:none;display:block;width:120px;height:auto;border-radius:14px;border:1px solid #cfe6e6;box-shadow:0 6px 18px rgba(1,31,75,.12)}
 #au .au-ava{flex:none;width:88px;height:88px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:800}
 #au h1{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:800;margin:0;line-height:1.15;color:var(--navy)}
 #au .au-role{margin:6px 0 0;font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
@@ -139,6 +141,7 @@
 @media(max-width:560px){
   #au .au-top{flex-direction:column;align-items:flex-start;gap:14px}
   #au .au-ava{width:68px;height:68px;font-size:1.7rem}
+  #au .au-photo{width:104px}
   #au .au-bio{font-size:.95rem}
   #au .au-btn{flex:1 1 auto;justify-content:center}
 }
@@ -155,6 +158,9 @@
                 <a href="{{ url('/') }}">Home</a> / <a href="{{ url('/about') }}">About</a> / <span>{{ $a['name'] }}</span>
             </nav>
             <div class="au-top">
+                {{-- Full photo, never cropped (user, 15 Dec 2026) --}}
+                <img class="au-photo" src="{{ asset('images/team/dheer-singh.webp') }}?v=20261215b"
+                     alt="{{ $a['name'] }}, founder of DSD Properties" width="800" height="875">
                 <div>
                     <h1>{{ $a['name'] }}</h1>
                     <p class="au-role">{{ $a['job_title'] }} · Lucknow</p>
