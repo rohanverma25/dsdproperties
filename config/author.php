@@ -24,6 +24,7 @@ return [
             'name'      => 'Praveen Jaiswal',
             'job_title' => 'Co-founder, NRI Desk, DSD Properties',
             'url'       => 'https://dsdproperties.in/about#praveen',
+            'photo'     => 'images/team/praveen.webp',
             'bio'       => 'Praveen Jaiswal is co-founder of DSD Properties and runs its NRI Desk from the UAE. '
                          . 'He has ten years in software QA and checks NRI property purchases from verification to registry.',
             'same_as'   => ['https://www.linkedin.com/in/jaiswalkpraveen/'],

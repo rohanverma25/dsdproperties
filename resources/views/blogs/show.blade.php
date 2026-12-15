@@ -56,6 +56,8 @@
     "jobTitle": {!! json_encode($au['job_title'], JSON_UNESCAPED_UNICODE) !!},
 @if(!$guest)
     "image": "https://dsdproperties.in/images/team/dheer-singh.webp",
+@elseif(!empty($guest['photo']))
+    "image": "https://dsdproperties.in/{{ $guest['photo'] }}",
 @endif
     "sameAs": {!! json_encode($au['same_as'], JSON_UNESCAPED_SLASHES) !!},
     "worksFor": { "@type": "Organization", "name": "DSD Properties", "url": "{{ url('/') }}" }
@@ -574,6 +576,8 @@
             @if(!$guest)
             {{-- Dheer's full photo, never cropped (user, 16 Dec 2026) --}}
             <a href="{{ $author['url'] }}" class="bs-author-photo-link"><img class="bs-author-photo" src="{{ asset('images/team/dheer-singh.webp') }}?v=20261215b" alt="{{ $author['name'] }}" width="800" height="875" loading="lazy"></a>
+            @elseif(!empty($guest['photo']))
+            <a href="{{ $author['url'] }}" class="bs-author-photo-link"><img class="bs-author-photo" src="{{ asset($guest['photo']) }}" alt="{{ $author['name'] }}" width="600" height="600" loading="lazy"></a>
             @else
             <div class="bs-author-ico">{{ strtoupper(substr($author['name'] ?? 'D', 0, 1)) }}</div>
             @endif
