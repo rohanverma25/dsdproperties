@@ -161,6 +161,8 @@
     width:100%;border-radius:20px;box-shadow:0 24px 64px rgba(0,0,0,.13);
     display:block;object-fit:cover;aspect-ratio:1/1;height:auto;
 }
+/* full photo, no crop (Dheer) */
+.ab-founder__img--full { aspect-ratio:auto; object-fit:contain; }
 .ab-founder__badge {
     position:absolute;bottom:-16px;right:-16px;
     background:var(--ab-card);border:1px solid var(--ab-border);
@@ -374,9 +376,9 @@
 
         <div class="ab-founder">
             <div class="ab-founder__img-wrap ab-rv" style="--rd:.05s">
-                <img src="{{ asset('images/team/dheer-singh.webp') }}?v=20261215"
+                <img src="{{ asset('images/team/dheer-singh.webp') }}?v=20261215b"
                      alt="Dheer Singh — Founder &amp; CEO of DSD Properties"
-                     class="ab-founder__img" width="800" height="800" loading="lazy">
+                     class="ab-founder__img ab-founder__img--full" width="800" height="875" loading="lazy">
                 <div class="ab-founder__badge">
                     <div class="ab-founder__badge-ico"><i class="fas fa-code"></i></div>
                     <div>
