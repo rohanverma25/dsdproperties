@@ -54,6 +54,9 @@
     "name": {!! json_encode($au['name'], JSON_UNESCAPED_UNICODE) !!},
     "url": "{{ $au['url'] }}",
     "jobTitle": {!! json_encode($au['job_title'], JSON_UNESCAPED_UNICODE) !!},
+@if(!$guest)
+    "image": "https://dsdproperties.in/images/team/dheer-singh.webp",
+@endif
     "sameAs": {!! json_encode($au['same_as'], JSON_UNESCAPED_SLASHES) !!},
     "worksFor": { "@type": "Organization", "name": "DSD Properties", "url": "{{ url('/') }}" }
   },
@@ -272,6 +275,8 @@
     display:flex; align-items:center; justify-content:center;
     font-size:18px; color:#fff; font-weight:700; font-family:'Poppins',sans-serif;
 }
+.bs-author-photo-link { flex-shrink:0; display:block; }
+.bs-author-photo { display:block; width:72px; height:auto; border-radius:10px; border:1px solid var(--border-color,#e5e7eb); }
 .bs-author-name { font-size:.95rem; font-weight:700; color:var(--text-primary,#111827); margin:0 0 2px; }
 .bs-author-role { font-size:.72rem; font-weight:600; color:#008080; text-transform:uppercase; letter-spacing:.8px; margin:0 0 8px; }
 .bs-author-bio  { font-size:.83rem; color:var(--text-secondary,#4b5563); line-height:1.72; margin:0; }
@@ -566,7 +571,12 @@
         @php if ($guest) { $author = ['name' => $guest['name'], 'description' => $guest['bio'], 'url' => $guest['url']]; } @endphp
         @if(isset($author) && $author)
         <div class="bs-author">
+            @if(!$guest)
+            {{-- Dheer's full photo, never cropped (user, 16 Dec 2026) --}}
+            <a href="{{ $author['url'] }}" class="bs-author-photo-link"><img class="bs-author-photo" src="{{ asset('images/team/dheer-singh.webp') }}?v=20261215b" alt="{{ $author['name'] }}" width="800" height="875" loading="lazy"></a>
+            @else
             <div class="bs-author-ico">{{ strtoupper(substr($author['name'] ?? 'D', 0, 1)) }}</div>
+            @endif
             <div style="flex:1;min-width:0;">
                 <p class="bs-author-name"><a href="{{ $author['url'] }}" rel="author" style="color:inherit;text-decoration:none;">{{ $author['name'] }}</a></p>
                 <p class="bs-author-role">{{ $au['job_title'] }}</p>
