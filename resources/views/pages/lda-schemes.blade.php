@@ -64,7 +64,7 @@
       "name": "When is the next LDA ballot date in 2026?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Completed in 2026: Anant Nagar Phase 4 (12 June) and Phase 5 (5–6 October), Wellness City landowner draws (30 June and 17 November), Atal Nagar Phase II (1 July), Lake View Apartments (13 July), Varun Vihar and Naimish Nagar phase 1 (4–6 November, 4,539 plots, 38,457 applicants) and Park View Phase III (17 November). Next: Varun Vihar and Naimish Nagar phase 2 (2,000 plots each); its registration and draw dates are not yet announced."
+        "text": "Completed in 2026: Anant Nagar Phase 4 (12 June) and Phase 5 (5–6 October), Wellness City landowner draws (30 June and 17 November), Atal Nagar Phase II (1 July), Lake View Apartments (13 July), Varun Vihar and Naimish Nagar phase 1 (4–6 November, 4,539 plots, 38,457 applicants) and Park View Phase III (17 November). Next: Varun Vihar and Naimish Nagar phase 2 and Anant Nagar phase 6 (2,025 plots in all), whose registration runs from 16 December 2026 to 15 January 2027; the draw date is not yet announced."
       }
     },
     {
@@ -80,7 +80,7 @@
       "name": "What is the last date for LDA online registration in Lucknow?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Last dates vary per scheme and are listed in the table on this page. Varun Vihar and Naimish Nagar phase-1 registration closed on 27 October 2026; their phase 2 (2,000 plots each) had not opened as of 26 November 2026, and unsuccessful phase-1 applicants can give consent for it until 30 November 2026. Park View Phase III closed on 7 October 2026. For the latest cutoff, always verify on ldalucknow.in or send us a query through the form on this page."
+        "text": "Last dates vary per scheme and are listed in the table on this page. Varun Vihar phase 2 (1,327 plots), Naimish Nagar phase 2 (193 plots) and Anant Nagar phase 6 (505 plots) are open from 16 December 2026 to 15 January 2027. LDA's Aditi Apartment registration runs till 17 December and Vageshwari Apartment till 26 December 2026. Park View Phase III closed on 7 October 2026. For the latest cutoff, always verify on ldalucknow.in or send us a query through the form on this page."
       }
     },
     {
@@ -104,7 +104,7 @@
       "name": "What are the latest LDA flat prices in Lucknow 2026?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "LDA flat rates in Lucknow currently range from ₹2,045/sqft (PMAY Basant Kunj — EWS/LIG affordable housing, delivered) to ₹4,522/sqft (Park View Apartments Basant Kunj — premium 3BHK). Plot rates: Varun Vihar ₹2,800/sqft, Naimish Nagar ₹3,800/sqft, Anant Nagar about ₹4,155/sqft, Wellness City proposed base ₹54,559/sq m (about ₹5,070/sqft); IT City proposed about ₹4,200/sqft (not yet notified). Premium resale schemes like Picadilly Enclave trade at ~₹9,500/sqft."
+        "text": "LDA flat rates in Lucknow currently range from ₹2,045/sqft (PMAY Basant Kunj — EWS/LIG affordable housing, delivered) to ₹4,831/sqft (Lake View Apartments Viraj Khand — premium 3BHK + servant). Plot rates: Varun Vihar ₹2,800/sqft, Naimish Nagar ₹3,800/sqft, Anant Nagar about ₹4,155/sqft, Wellness City proposed base ₹54,559/sq m (about ₹5,070/sqft); IT City proposed about ₹4,200/sqft (not yet notified). Premium resale schemes like Picadilly Enclave trade at ~₹9,500/sqft."
       }
     },
     {
@@ -128,7 +128,7 @@
       "name": "Which is the most affordable LDA housing scheme in Lucknow?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "PMAY Basant Kunj is the most affordable LDA housing at ₹2,045/sqft for EWS and LIG flats (delivered). Among plotted schemes, Varun Vihar Yojna on Agra Expressway is ₹2,800/sqft and Naimish Nagar Yojna on Sitapur Road is ₹3,800/sqft; their phase-1 lottery was held on 4–6 November 2026 and phase 2 (2,000 plots each) is yet to open."
+        "text": "PMAY Basant Kunj is the most affordable LDA housing at ₹2,045/sqft for EWS and LIG flats (delivered). Among plotted schemes, Varun Vihar Yojna on Agra Expressway is ₹2,800/sqft and Naimish Nagar Yojna on Sitapur Road is ₹3,800/sqft; their phase-1 lottery was held on 4–6 November 2026 and phase 2 registration is open from 16 December 2026 to 15 January 2027."
       }
     }
   ]
@@ -1027,13 +1027,13 @@
         <tr>
             <td>
                 <span class="scheme-name">Park View Apartments — Basant Kunj</span><br>
-                <small style="color:#6b7280;">Hardoi Road, 3BHK Premium (Phase I + II)</small>
+                <small style="color:#6b7280;">Hardoi Road, 3BHK Premium (364 flats)</small>
             </td>
             <td>Flats</td>
             <td>₹4,522</td>
-            <td><span class="status-closed">Closed (Phase II: 30 June 2026)</span></td>
-            <td>Completed (Phase I & II)</td>
-            <td>Dec 2031 (Estimated)</td>
+            <td><span class="status-closed">Closed (Phase III: 7 Oct 2026)</span></td>
+            <td>Phase I &amp; II completed; Phase III: 17 Nov 2026 (39 flats)</td>
+            <td>Oct 2030 (RERA)</td>
         </tr>
 
         <tr>
@@ -1050,62 +1050,62 @@
 
         <tr>
             <td>
-                <span class="scheme-name">Anant Nagar (Phase 4 & 5)</span><br>
-                <small style="color:#6b7280;">Mohan Road (Aashish / Akash / Adarsh Khand)</small>
+                <span class="scheme-name">Anant Nagar (Phase 6)</span><br>
+                <small style="color:#6b7280;">Mohan Road (Aditya &amp; Amod Khand, 505 plots)</small>
             </td>
             <td>Plots</td>
-            <td>₹3,825</td>
-            <td><span class="status-closed">Phase 5 Closed (9 Sept 2026)</span></td>
-            <td>Phase 4: 12 June 2026<br>Phase 5: Pending</td>
-            <td>March 2027 onwards</td>
+            <td>₹4,156 (₹44,731/sq m)</td>
+            <td><span class="status-open">Open: 16 Dec 2026 – 15 Jan 2027</span></td>
+            <td>Phase 5: 5–6 Oct 2026 (completed)<br>Phase 6: TBA</td>
+            <td>Not announced</td>
         </tr>
 
         <tr>
             <td>
                 <span class="scheme-name">IT City Lucknow</span><br>
-                <small style="color:#6b7280;">Sultanpur Road Township</small>
+                <small style="color:#6b7280;">Sultanpur Road Township (land pooling)</small>
             </td>
             <td>Plots / Township</td>
-            <td>₹4,180 (Phase 1)</td>
-            <td><span class="status-closed">Farmer Phases Ongoing / Sold Out</span></td>
-            <td>Multiple draws completed (2026)</td>
-            <td>2030-12</td>
+            <td>~₹4,200 (proposed)</td>
+            <td><span class="status-tba">Public registration not open; launch date not announced</span></td>
+            <td>Landowner draws only (2026)</td>
+            <td>Not announced</td>
         </tr>
 
         <tr>
             <td>
                 <span class="scheme-name">Wellness City</span><br>
-                <small style="color:#6b7280;">Sultanpur Road (1,474 Acres)</small>
+                <small style="color:#6b7280;">Sultanpur Road (1,474 Acres, land pooling)</small>
             </td>
-            <td>Mixed Use</td>
-            <td>~₹4,200 (Est.)</td>
-            <td><span class="status-open" style="color:#10b981; font-weight:bold;">Land Pooling Active</span></td>
-            <td>1st draw: 30 June 2026<br>2nd: Aug–Sep 2026</td>
-            <td>2029–2030</td>
+            <td>Plots / Township</td>
+            <td>~₹5,070 (proposed)</td>
+            <td><span class="status-tba">Public registration not open; launch date not announced</span></td>
+            <td>Landowner draws: 30 June &amp; 17 Nov 2026</td>
+            <td>Not announced</td>
         </tr>
 
         <tr>
             <td>
                 <span class="scheme-name">Naimish Nagar Yojna</span><br>
-                <small style="color:#6b7280;">Sitapur Road / IIM Road (Model Township)</small>
+                <small style="color:#6b7280;">Sitapur Road / IIM Road (Bhargav Khand, 193 plots)</small>
             </td>
-            <td>Township</td>
-            <td>~₹3,800 (Est.)</td>
-            <td><span class="status-tba" style="color:#3b82f6;">Launching 24 Sept 2026</span></td>
-            <td>TBA (after launch)</td>
-            <td>2028–2029</td>
+            <td>Plots</td>
+            <td>₹3,800</td>
+            <td><span class="status-open">Phase 2 open: 16 Dec 2026 – 15 Jan 2027</span></td>
+            <td>Phase 1: 4–6 Nov 2026 (completed)<br>Phase 2: TBA</td>
+            <td>Not announced</td>
         </tr>
 
         <tr>
             <td>
                 <span class="scheme-name">Varun Vihar Yojna</span><br>
-                <small style="color:#6b7280;">Agra Expressway</small>
+                <small style="color:#6b7280;">Agra Expressway (Keshav &amp; Krishna Khand, 1,327 plots)</small>
             </td>
             <td>Plots</td>
-            <td>~₹2,800 (Est.)</td>
-            <td><span class="status-tba" style="color:#3b82f6;">Launching 24 Sept 2026</span></td>
-            <td>TBA (after launch)</td>
-            <td>TBA</td>
+            <td>₹2,800</td>
+            <td><span class="status-open">Phase 2 open: 16 Dec 2026 – 15 Jan 2027</span></td>
+            <td>Phase 1: 4–6 Nov 2026 (completed)<br>Phase 2: TBA</td>
+            <td>Not announced</td>
         </tr>
 
         <tr>
@@ -1126,10 +1126,34 @@
                 <small style="color:#6b7280;">Gomti Nagar, 3BHK + Servant</small>
             </td>
             <td>Flats</td>
-            <td>₹4,822</td>
+            <td>₹4,831</td>
             <td><span class="status-closed">Closed (18 June 2026)</span></td>
             <td>Completed (13 July 2026)</td>
             <td>Jan 2031 (Estimated)</td>
+        </tr>
+
+        <tr>
+            <td>
+                <span class="scheme-name">Aditi Apartment</span><br>
+                <small style="color:#6b7280;">Anant Nagar, Mohan Road (980 × 2BHK, ~50 sq m)</small>
+            </td>
+            <td>Flats (2BHK)</td>
+            <td>~₹35 lakh per flat</td>
+            <td><span class="status-open">Registration till 17 Dec 2026</span></td>
+            <td>Lottery (date TBA)</td>
+            <td>Not announced</td>
+        </tr>
+
+        <tr>
+            <td>
+                <span class="scheme-name">Vageshwari Apartment</span><br>
+                <small style="color:#6b7280;">Sharda Nagar Extension, Bijnor Road (936 × 2BHK, ~56 sq m)</small>
+            </td>
+            <td>Flats (2BHK)</td>
+            <td>~₹30 lakh per flat</td>
+            <td><span class="status-open">Registration till 26 Dec 2026</span></td>
+            <td>Lottery (date TBA)</td>
+            <td>Not announced</td>
         </tr>
 
     </tbody>
@@ -1297,7 +1321,7 @@
             <i class="fas fa-chevron-down faq-icon" aria-hidden="true"></i>
         </button>
         <div class="faq-a" id="faq-a1">
-            You can apply only through the official LDA portal at <a href="https://ldalucknow.in" target="_blank" rel="noopener noreferrer" style="color:#011f4b;font-weight:600;">ldalucknow.in</a> or <a href="https://registration.ldalucknow.in" target="_blank" rel="noopener noreferrer" style="color:#011f4b;font-weight:600;">registration.ldalucknow.in</a>. Most current schemes (Lake View, Park View, Atal Nagar Phase II, Anant Nagar Phase 5) have closed registration. <strong>Varun Vihar</strong> and <strong>Naimish Nagar</strong> phase 2 (2,000 plots each) will open on this portal; as of 26 November 2026 no date had been announced. Always check the live status on the official portal. DSD Properties can guide you through eligibility and documentation — <a href="/contact-us" style="color:#011f4b;font-weight:600;">contact us for a free consultation</a>.
+            You can apply only through the official LDA portal at <a href="https://ldalucknow.in" target="_blank" rel="noopener noreferrer" style="color:#011f4b;font-weight:600;">ldalucknow.in</a> or <a href="https://registration.ldalucknow.in" target="_blank" rel="noopener noreferrer" style="color:#011f4b;font-weight:600;">registration.ldalucknow.in</a>. Open now: <strong>Varun Vihar</strong> phase 2 (1,327 plots), <strong>Naimish Nagar</strong> phase 2 (193 plots) and <strong>Anant Nagar</strong> phase 6 (505 plots), from 16 December 2026 to 15 January 2027, plus the <strong>Aditi</strong> (till 17 December) and <strong>Vageshwari</strong> (till 26 December 2026) apartments. Lake View, Park View and Atal Nagar Phase II have closed registration. Always check the live status on the official portal. DSD Properties can guide you through eligibility and documentation — <a href="/contact-us" style="color:#011f4b;font-weight:600;">contact us for a free consultation</a>.
         </div>
     </div>
 
@@ -1307,7 +1331,7 @@
             <i class="fas fa-chevron-down faq-icon" aria-hidden="true"></i>
         </button>
         <div class="faq-a" id="faq-a2">
-            Confirmed 2026 ballot dates so far: <strong>Park View Apartments</strong> (Phase I & II) — completed, <strong>Lake View Apartments Viraj Khand</strong> — 13 July 2026 (completed), <strong>Atal Nagar Phase II</strong> — 1 July 2026 (completed), <strong>Anant Nagar Phase 4</strong> — 12 June 2026 (completed), <strong>Wellness City</strong> landowner draws — 30 June and 17 November 2026 (completed). <strong>Anant Nagar Phase 5</strong> — 5–6 October 2026 (completed). <strong>Varun Vihar</strong> and <strong>Naimish Nagar</strong> phase 1 — 4–6 November 2026 (completed). <strong>Park View Phase III</strong> — 17 November 2026 (completed, 39 flats). Next: Varun Vihar and Naimish Nagar phase 2 (2,000 plots each), date not yet announced. This page is refreshed weekly with confirmed dates.
+            Confirmed 2026 ballot dates so far: <strong>Park View Apartments</strong> (Phase I & II) — completed, <strong>Lake View Apartments Viraj Khand</strong> — 13 July 2026 (completed), <strong>Atal Nagar Phase II</strong> — 1 July 2026 (completed), <strong>Anant Nagar Phase 4</strong> — 12 June 2026 (completed), <strong>Wellness City</strong> landowner draws — 30 June and 17 November 2026 (completed). <strong>Anant Nagar Phase 5</strong> — 5–6 October 2026 (completed). <strong>Varun Vihar</strong> and <strong>Naimish Nagar</strong> phase 1 — 4–6 November 2026 (completed). <strong>Park View Phase III</strong> — 17 November 2026 (completed, 39 flats). Next: Varun Vihar and Naimish Nagar phase 2 and Anant Nagar phase 6, after registration closes on 15 January 2027; the draw date is not yet announced. This page is refreshed weekly with confirmed dates.
         </div>
     </div>
 
@@ -1327,7 +1351,7 @@
             <i class="fas fa-chevron-down faq-icon" aria-hidden="true"></i>
         </button>
         <div class="faq-a" id="faq-a4">
-            Last dates vary per scheme and are listed in the <a href="#lda-flats-status" style="color:#011f4b;font-weight:600;">LDA Flats Registration Status table</a> above. Key closures: Lake View Apartments (18 June 2026), Atal Nagar Phase II (17 May 2026), Park View Phase II (30 June 2026), Anant Nagar Phase 5 (9 September 2026). Park View Phase III closed on 7 October 2026. <strong>Varun Vihar</strong> and <strong>Naimish Nagar</strong> phase 1 closed on 27 October 2026; phase 2 (2,000 plots each) had not opened as of 26 November 2026, and unsuccessful phase-1 applicants can give consent for it until 30 November 2026. Always verify the latest cutoff on <a href="https://ldalucknow.in" target="_blank" rel="noopener noreferrer" style="color:#011f4b;font-weight:600;">ldalucknow.in</a> or <a href="#lda-enquiry" class="js-scheme-query" data-message="Hi, I want the latest registration cutoff for an LDA scheme." style="color:#011f4b;font-weight:600;">send us a query</a>.
+            Last dates vary per scheme and are listed in the <a href="#lda-flats-status" style="color:#011f4b;font-weight:600;">LDA Flats Registration Status table</a> above. Key closures: Lake View Apartments (18 June 2026), Atal Nagar Phase II (17 May 2026), Park View Phase II (30 June 2026), Anant Nagar Phase 5 (9 September 2026). Park View Phase III closed on 7 October 2026. <strong>Varun Vihar</strong> and <strong>Naimish Nagar</strong> phase 1 closed on 27 October 2026. Open now: Varun Vihar and Naimish Nagar phase 2 and <strong>Anant Nagar</strong> phase 6, till <strong>15 January 2027</strong>; Aditi Apartment till 17 December and Vageshwari Apartment till 26 December 2026. Always verify the latest cutoff on <a href="https://ldalucknow.in" target="_blank" rel="noopener noreferrer" style="color:#011f4b;font-weight:600;">ldalucknow.in</a> or <a href="#lda-enquiry" class="js-scheme-query" data-message="Hi, I want the latest registration cutoff for an LDA scheme." style="color:#011f4b;font-weight:600;">send us a query</a>.
         </div>
     </div>
 
@@ -1357,7 +1381,7 @@
             <i class="fas fa-chevron-down faq-icon" aria-hidden="true"></i>
         </button>
         <div class="faq-a" id="faq-a7">
-            LDA flat rates currently range from <strong>₹2,045/sqft</strong> (PMAY Basant Kunj — EWS/LIG, delivered) to <strong>₹4,822/sqft</strong> (Lake View Apartments Viraj Khand — premium 3BHK + Servant) and <strong>₹4,522/sqft</strong> (Park View Apartments). Plot rates: Varun Vihar ₹2,800/sqft, Naimish Nagar ₹3,800/sqft, Anant Nagar ~₹4,155/sqft, Wellness City proposed base ₹54,559/sq m (~₹5,070/sqft), IT City proposed ~₹4,200/sqft (not yet notified). See the <a href="#lda-flats-status" style="color:#011f4b;font-weight:600;">price comparison table</a> above for the full list.
+            LDA flat rates currently range from <strong>₹2,045/sqft</strong> (PMAY Basant Kunj — EWS/LIG, delivered) to <strong>₹4,831/sqft</strong> (Lake View Apartments Viraj Khand — premium 3BHK + Servant) and <strong>₹4,522/sqft</strong> (Park View Apartments). Plot rates: Varun Vihar ₹2,800/sqft, Naimish Nagar ₹3,800/sqft, Anant Nagar ~₹4,155/sqft, Wellness City proposed base ₹54,559/sq m (~₹5,070/sqft), IT City proposed ~₹4,200/sqft (not yet notified). See the <a href="#lda-flats-status" style="color:#011f4b;font-weight:600;">price comparison table</a> above for the full list.
         </div>
     </div>
 
@@ -1387,7 +1411,7 @@
             <i class="fas fa-chevron-down faq-icon" aria-hidden="true"></i>
         </button>
         <div class="faq-a" id="faq-a10">
-            <strong>PMAY Basant Kunj</strong> remains the most affordable at ₹2,045/sqft for EWS and LIG flats (already delivered). Among ongoing/upcoming plotted schemes, <strong>Varun Vihar Yojna</strong> on Agra Expressway is the most affordable (₹2,800/sqft), followed by <strong>Naimish Nagar Yojna</strong> (₹3,800/sqft). Their phase-1 lottery was held on 4–6 November 2026; phase 2 (2,000 plots each) is yet to open.
+            <strong>PMAY Basant Kunj</strong> remains the most affordable at ₹2,045/sqft for EWS and LIG flats (already delivered). Among ongoing/upcoming plotted schemes, <strong>Varun Vihar Yojna</strong> on Agra Expressway is the most affordable (₹2,800/sqft), followed by <strong>Naimish Nagar Yojna</strong> (₹3,800/sqft). Their phase-1 lottery was held on 4–6 November 2026; phase 2 registration is open from 16 December 2026 to 15 January 2027.
         </div>
     </div>
 
