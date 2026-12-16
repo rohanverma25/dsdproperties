@@ -38,6 +38,8 @@
 @endphp
 
 @section('title', $a['name'] . ': Author, DSD Properties Lucknow | How I Research')
+{{-- Author photo as share/search thumbnail (17 Dec 2026); was the site logo --}}
+@section('og_image', 'https://dsdproperties.in/images/team/dheer-singh.webp')
 @section('meta_description', $a['name'] . ' writes the LDA, Awas Vikas and UP RERA guides and news on DSD Properties from official orders, notices, layout plans and lottery lists. Read how we research, check and correct our articles.')
 @section('canonical', $pageUrl)
 
