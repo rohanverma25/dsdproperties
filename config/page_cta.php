@@ -37,10 +37,20 @@ return [
     'area_text'    => 'Talk to :name Expert — Free',
     'area_message' => "Hi, I read your :name guide. I'd like to talk to an expert about :name — price, availability and verification.",
 
+    // A rule may set its own 'text' / 'message' (and 'text_hi' / 'message_hi' for slugs
+    // containing "hindi") instead of the area_text / area_message template.
     'areas' => [
         ['match' => ['it-city-wellness-city'],               'name' => 'Land Pooling'],
-        ['match' => ['it-city'],                             'name' => 'IT City'],
-        ['match' => ['wellness-city'],                       'name' => 'Wellness City'],
+        ['match' => ['it-city'],                             'name' => 'IT City',
+            'text'       => 'Pooling Land Available — Get Rate',
+            'message'    => "Hi, I read your IT City guide. I want to buy land-pooling land in IT City. Please share the rate, available size (biswa) and documents.",
+            'text_hi'    => 'पूलिंग की ज़मीन उपलब्ध — रेट जानें',
+            'message_hi' => "नमस्ते, मैंने आपका IT City वाला लेख पढ़ा। मुझे IT City में land pooling की ज़मीन खरीदनी है। कृपया रेट, उपलब्ध साइज़ (बिस्वा) और कागज़ात बताइए।"],
+        ['match' => ['wellness-city'],                       'name' => 'Wellness City',
+            'text'       => 'Pooling Land Available — Get Rate',
+            'message'    => "Hi, I read your Wellness City guide. I want to buy land-pooling land in Wellness City. Please share the rate, available size (biswa) and documents.",
+            'text_hi'    => 'पूलिंग की ज़मीन उपलब्ध — रेट जानें',
+            'message_hi' => "नमस्ते, मैंने आपका Wellness City वाला लेख पढ़ा। मुझे Wellness City में land pooling की ज़मीन खरीदनी है। कृपया रेट, उपलब्ध साइज़ (बिस्वा) और कागज़ात बताइए।"],
         ['match' => ['ai-city'],                             'name' => 'AI City'],
         ['match' => ['saumitra-vihar'],                      'name' => 'Saumitra Vihar'],
         ['match' => ['varun-vihar'],                         'name' => 'Varun Vihar'],

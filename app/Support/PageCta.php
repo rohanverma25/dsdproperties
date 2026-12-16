@@ -27,10 +27,12 @@ class PageCta
         if ($slug !== '') {
             foreach ($cfg['areas'] as $rule) {
                 if (Str::contains($slug, $rule['match'])) {
+                    $hi = Str::contains($slug, 'hindi') ? '_hi' : '';
+
                     return self::whatsapp(
-                        str_replace(':name', $rule['name'], $cfg['area_text']),
+                        $rule['text' . $hi] ?? $rule['text'] ?? str_replace(':name', $rule['name'], $cfg['area_text']),
                         'buy',
-                        str_replace(':name', $rule['name'], $cfg['area_message'])
+                        $rule['message' . $hi] ?? $rule['message'] ?? str_replace(':name', $rule['name'], $cfg['area_message'])
                     );
                 }
             }
