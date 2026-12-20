@@ -1,0 +1,266 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <!-- Sky gradient: navy to deep teal -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#011f4b;stop-opacity:1" />
+      <stop offset="55%" style="stop-color:#013a63;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#005f73;stop-opacity:1" />
+    </linearGradient>
+    <!-- Ground gradient -->
+    <linearGradient id="groundGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#008080;stop-opacity:0.7" />
+      <stop offset="100%" style="stop-color:#004d40;stop-opacity:1" />
+    </linearGradient>
+    <!-- Orange glow -->
+    <radialGradient id="orangeGlow" cx="75%" cy="45%" r="35%">
+      <stop offset="0%" style="stop-color:#FF5C00;stop-opacity:0.18" />
+      <stop offset="100%" style="stop-color:#FF5C00;stop-opacity:0" />
+    </radialGradient>
+    <!-- Teal glow left -->
+    <radialGradient id="tealGlow" cx="20%" cy="50%" r="30%">
+      <stop offset="0%" style="stop-color:#20B2AA;stop-opacity:0.12" />
+      <stop offset="100%" style="stop-color:#20B2AA;stop-opacity:0" />
+    </radialGradient>
+    <!-- Road perspective gradient -->
+    <linearGradient id="roadGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a3a5c;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0d2137;stop-opacity:1" />
+    </linearGradient>
+    <!-- Grid fade -->
+    <linearGradient id="gridFade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#20B2AA;stop-opacity:0.25" />
+      <stop offset="100%" style="stop-color:#20B2AA;stop-opacity:0.02" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#skyGrad)" />
+  <rect width="1200" height="630" fill="url(#orangeGlow)" />
+  <rect width="1200" height="630" fill="url(#tealGlow)" />
+
+  <!-- Stars -->
+  <g fill="white" opacity="0.7">
+    <circle cx="85" cy="45" r="1.2"/><circle cx="150" cy="22" r="0.9"/><circle cx="210" cy="60" r="1.1"/>
+    <circle cx="320" cy="30" r="0.8"/><circle cx="420" cy="18" r="1.3"/><circle cx="510" cy="55" r="0.7"/>
+    <circle cx="580" cy="25" r="1.0"/><circle cx="640" cy="42" r="0.8"/><circle cx="700" cy="15" r="1.1"/>
+    <circle cx="760" cy="38" r="0.9"/><circle cx="830" cy="20" r="1.2"/><circle cx="900" cy="50" r="0.7"/>
+    <circle cx="960" cy="28" r="1.0"/><circle cx="1020" cy="48" r="0.8"/><circle cx="1080" cy="18" r="1.1"/>
+    <circle cx="1140" cy="36" r="0.9"/><circle cx="1170" cy="55" r="0.7"/><circle cx="65" cy="80" r="0.8"/>
+    <circle cx="195" cy="92" r="0.7"/><circle cx="390" cy="75" r="0.9"/><circle cx="550" cy="88" r="0.8"/>
+  </g>
+
+  <!-- Ground layer -->
+  <rect x="0" y="480" width="1200" height="150" fill="url(#groundGrad)" />
+
+  <!-- === RIGHT SIDE: Township Illustration === -->
+
+  <!-- Chandigarh-style grid roads (perspective) -->
+  <!-- Horizontal roads -->
+  <g opacity="0.55" fill="url(#roadGrad)" stroke="#20B2AA" stroke-width="0.5">
+    <rect x="620" y="200" width="560" height="16" rx="2"/>
+    <rect x="640" y="250" width="540" height="14" rx="2"/>
+    <rect x="660" y="295" width="520" height="13" rx="2"/>
+    <rect x="680" y="336" width="500" height="12" rx="2"/>
+    <rect x="700" y="373" width="480" height="11" rx="2"/>
+    <rect x="720" y="406" width="460" height="10" rx="2"/>
+    <rect x="740" y="435" width="440" height="9" rx="2"/>
+  </g>
+
+  <!-- Vertical roads (perspective lines) -->
+  <g opacity="0.45" stroke="#20B2AA" stroke-width="0.8" fill="none">
+    <line x1="660" y1="200" x2="750" y2="444"/>
+    <line x1="720" y1="200" x2="810" y2="444"/>
+    <line x1="780" y1="200" x2="870" y2="444"/>
+    <line x1="840" y1="200" x2="930" y2="444"/>
+    <line x1="900" y1="200" x2="990" y2="444"/>
+    <line x1="960" y1="200" x2="1050" y2="444"/>
+    <line x1="1020" y1="200" x2="1110" y2="444"/>
+    <line x1="1080" y1="200" x2="1170" y2="444"/>
+    <line x1="1140" y1="200" x2="1180" y2="340"/>
+  </g>
+
+  <!-- Green belt patches on grid -->
+  <g opacity="0.6">
+    <rect x="668" y="208" width="46" height="40" rx="3" fill="#008080"/>
+    <rect x="668" y="256" width="44" height="37" rx="3" fill="#006666"/>
+    <rect x="728" y="208" width="46" height="40" rx="3" fill="#007070"/>
+    <rect x="728" y="256" width="44" height="37" rx="3" fill="#009090"/>
+    <rect x="788" y="208" width="46" height="40" rx="3" fill="#006666"/>
+    <rect x="788" y="256" width="44" height="37" rx="3" fill="#008080"/>
+    <rect x="848" y="208" width="46" height="40" rx="3" fill="#007a7a"/>
+    <rect x="848" y="256" width="44" height="37" rx="3" fill="#006060"/>
+    <rect x="908" y="208" width="46" height="40" rx="3" fill="#009090"/>
+    <rect x="908" y="256" width="44" height="37" rx="3" fill="#008080"/>
+    <rect x="668" y="301" width="44" height="33" rx="3" fill="#009090"/>
+    <rect x="728" y="301" width="44" height="33" rx="3" fill="#007070"/>
+    <rect x="788" y="301" width="44" height="33" rx="3" fill="#008080"/>
+    <rect x="848" y="301" width="44" height="33" rx="3" fill="#006060"/>
+    <!-- Green park blocks highlighted -->
+    <rect x="968" y="208" width="46" height="40" rx="3" fill="#1a6b1a" opacity="0.8"/>
+    <rect x="968" y="256" width="44" height="37" rx="3" fill="#1a7a1a" opacity="0.7"/>
+  </g>
+
+  <!-- Buildings (multi-storey residential) -->
+  <!-- Building cluster 1 -->
+  <g fill="#1a3a5c" stroke="#20B2AA" stroke-width="0.6">
+    <rect x="670" y="178" width="12" height="28" rx="1"/>
+    <rect x="685" y="170" width="14" height="36" rx="1"/>
+    <rect x="702" y="175" width="12" height="31" rx="1"/>
+    <!-- Windows -->
+    <g fill="#20B2AA" opacity="0.5">
+      <rect x="672" y="181" width="3" height="3" rx="0.5"/>
+      <rect x="677" y="181" width="3" height="3" rx="0.5"/>
+      <rect x="672" y="188" width="3" height="3" rx="0.5"/>
+      <rect x="677" y="188" width="3" height="3" rx="0.5"/>
+      <rect x="687" y="173" width="3" height="3" rx="0.5"/>
+      <rect x="693" y="173" width="3" height="3" rx="0.5"/>
+      <rect x="687" y="180" width="3" height="3" rx="0.5"/>
+      <rect x="693" y="180" width="3" height="3" rx="0.5"/>
+      <rect x="687" y="187" width="3" height="3" rx="0.5"/>
+      <rect x="693" y="187" width="3" height="3" rx="0.5"/>
+    </g>
+  </g>
+
+  <!-- Building cluster 2 -->
+  <g fill="#0d2c4a" stroke="#20B2AA" stroke-width="0.5">
+    <rect x="820" y="162" width="16" height="36" rx="1"/>
+    <rect x="840" y="155" width="18" height="43" rx="1"/>
+    <rect x="862" y="168" width="14" height="30" rx="1"/>
+    <g fill="#FF5C00" opacity="0.4">
+      <rect x="822" y="165" width="4" height="3" rx="0.5"/>
+      <rect x="829" y="165" width="4" height="3" rx="0.5"/>
+      <rect x="822" y="172" width="4" height="3" rx="0.5"/>
+      <rect x="829" y="172" width="4" height="3" rx="0.5"/>
+      <rect x="842" y="158" width="4" height="3" rx="0.5"/>
+      <rect x="849" y="158" width="4" height="3" rx="0.5"/>
+      <rect x="856" y="158" width="4" height="3" rx="0.5"/>
+      <rect x="842" y="166" width="4" height="3" rx="0.5"/>
+      <rect x="849" y="166" width="4" height="3" rx="0.5"/>
+      <rect x="856" y="166" width="4" height="3" rx="0.5"/>
+    </g>
+  </g>
+
+  <!-- Building cluster 3 (Edu-Tech tower) -->
+  <g>
+    <rect x="1010" y="145" width="22" height="53" rx="2" fill="#012a5c" stroke="#FF5C00" stroke-width="1"/>
+    <rect x="1015" y="138" width="12" height="10" rx="1" fill="#013a6b"/>
+    <!-- Antenna -->
+    <line x1="1021" y1="138" x2="1021" y2="128" stroke="#FF5C00" stroke-width="1.5"/>
+    <circle cx="1021" cy="126" r="2.5" fill="#FF5C00" opacity="0.9"/>
+    <g fill="#20B2AA" opacity="0.6">
+      <rect x="1013" y="150" width="4" height="3" rx="0.5"/>
+      <rect x="1020" y="150" width="4" height="3" rx="0.5"/>
+      <rect x="1027" y="150" width="4" height="3" rx="0.5"/>
+      <rect x="1013" y="158" width="4" height="3" rx="0.5"/>
+      <rect x="1020" y="158" width="4" height="3" rx="0.5"/>
+      <rect x="1027" y="158" width="4" height="3" rx="0.5"/>
+      <rect x="1013" y="166" width="4" height="3" rx="0.5"/>
+      <rect x="1020" y="166" width="4" height="3" rx="0.5"/>
+      <rect x="1027" y="166" width="4" height="3" rx="0.5"/>
+      <rect x="1013" y="174" width="4" height="3" rx="0.5"/>
+      <rect x="1020" y="174" width="4" height="3" rx="0.5"/>
+      <rect x="1027" y="174" width="4" height="3" rx="0.5"/>
+    </g>
+    <!-- Edu label on building -->
+    <text x="1021" y="203" font-family="Arial" font-size="6" fill="#20B2AA" text-anchor="middle" opacity="0.8">EDU-TECH</text>
+  </g>
+
+  <!-- Trees in green belt -->
+  <g>
+    <circle cx="980" cy="215" r="7" fill="#1a5c1a" opacity="0.8"/>
+    <circle cx="993" cy="218" r="6" fill="#1a6b2a" opacity="0.8"/>
+    <circle cx="1005" cy="214" r="7" fill="#156015" opacity="0.8"/>
+    <circle cx="980" cy="260" r="6" fill="#1a6b2a" opacity="0.7"/>
+    <circle cx="993" cy="263" r="5" fill="#1a5c1a" opacity="0.7"/>
+    <circle cx="1005" cy="259" r="6" fill="#156015" opacity="0.7"/>
+  </g>
+
+  <!-- Phase badge on township -->
+  <g transform="translate(940, 155)">
+    <rect x="0" y="0" width="72" height="24" rx="12" fill="#FF5C00"/>
+    <text x="36" y="16" font-family="Arial" font-weight="bold" font-size="10" fill="white" text-anchor="middle">PHASE 6 OPEN</text>
+  </g>
+
+  <!-- Mohan Road label -->
+  <g opacity="0.7">
+    <line x1="620" y1="460" x2="1180" y2="460" stroke="#20B2AA" stroke-width="2" stroke-dasharray="8,4"/>
+    <text x="900" y="475" font-family="Arial" font-size="9" fill="#20B2AA" text-anchor="middle" opacity="0.8">MOHAN ROAD (KAKORI ROAD)</text>
+  </g>
+
+  <!-- Compass rose hint -->
+  <g transform="translate(1140, 530)" opacity="0.5">
+    <circle cx="0" cy="0" r="18" fill="none" stroke="#20B2AA" stroke-width="1"/>
+    <text x="0" y="-6" font-family="Arial" font-size="9" fill="#20B2AA" text-anchor="middle">N</text>
+    <line x1="0" y1="-14" x2="0" y2="-4" stroke="#20B2AA" stroke-width="1.5"/>
+    <polygon points="0,-14 -2.5,-5 2.5,-5" fill="#FF5C00"/>
+  </g>
+
+  <!-- === LEFT SIDE: Text Content === -->
+
+  <!-- Orange pill badge -->
+  <g transform="translate(40, 32)">
+    <rect x="0" y="0" width="148" height="28" rx="14" fill="#FF5C00"/>
+    <text x="74" y="19" font-family="Poppins, Arial" font-weight="700" font-size="11" fill="white" text-anchor="middle" letter-spacing="0.5">🏗️ LDA PLOT SCHEME</text>
+  </g>
+
+  <!-- Main Title -->
+  <text x="40" y="118" font-family="Poppins, Arial" font-weight="800" font-size="50" fill="white" letter-spacing="-0.5">Anant Nagar</text>
+  <text x="40" y="172" font-family="Poppins, Arial" font-weight="800" font-size="50" fill="white" letter-spacing="-0.5">Yojana</text>
+  <!-- Teal accent word -->
+  <text x="40" y="226" font-family="Poppins, Arial" font-weight="800" font-size="46" fill="#20B2AA" letter-spacing="-0.5">Lucknow</text>
+
+  <!-- Subtitle -->
+  <text x="40" y="268" font-family="Poppins, Arial" font-weight="400" font-size="18" fill="#e0f7f7" opacity="0.9">LDA's 785-Acre Township on Mohan Road</text>
+  <text x="40" y="293" font-family="Poppins, Arial" font-weight="600" font-size="17" fill="#FF5C00">Phase 6: 505 Plots in Aditya &amp; Amod Khand</text>
+
+  <!-- Divider line -->
+  <line x1="40" y1="312" x2="560" y2="312" stroke="#20B2AA" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- 3 Data Boxes -->
+  <!-- Box 1 -->
+  <g transform="translate(40, 328)">
+    <rect x="0" y="0" width="155" height="72" rx="10" fill="#011f4b" opacity="0.75" stroke="#20B2AA" stroke-width="1"/>
+    <text x="78" y="22" font-family="Poppins, Arial" font-weight="800" font-size="26" fill="#FF5C00" text-anchor="middle">785</text>
+    <text x="78" y="37" font-family="Poppins, Arial" font-weight="600" font-size="10" fill="#20B2AA" text-anchor="middle">ACRES TOTAL</text>
+    <text x="78" y="56" font-family="Poppins, Arial" font-size="9" fill="#e0f7f7" text-anchor="middle" opacity="0.8">Pyarepur &amp; Kaliya Kheda</text>
+  </g>
+
+  <!-- Box 2 -->
+  <g transform="translate(208, 328)">
+    <rect x="0" y="0" width="155" height="72" rx="10" fill="#011f4b" opacity="0.75" stroke="#20B2AA" stroke-width="1"/>
+    <text x="78" y="22" font-family="Poppins, Arial" font-weight="800" font-size="26" fill="#FF5C00" text-anchor="middle">505</text>
+    <text x="78" y="37" font-family="Poppins, Arial" font-weight="600" font-size="10" fill="#20B2AA" text-anchor="middle">PHASE 6 PLOTS</text>
+    <text x="78" y="56" font-family="Poppins, Arial" font-size="9" fill="#e0f7f7" text-anchor="middle" opacity="0.8">112.5 · 162 · 200 sq m</text>
+  </g>
+
+  <!-- Box 3 -->
+  <g transform="translate(376, 328)">
+    <rect x="0" y="0" width="175" height="72" rx="10" fill="#011f4b" opacity="0.75" stroke="#20B2AA" stroke-width="1"/>
+    <text x="88" y="22" font-family="Poppins, Arial" font-weight="800" font-size="24" fill="#FF5C00" text-anchor="middle">₹44,731</text>
+    <text x="88" y="37" font-family="Poppins, Arial" font-weight="600" font-size="10" fill="#20B2AA" text-anchor="middle">PER SQ.M RATE</text>
+    <text x="88" y="56" font-family="Poppins, Arial" font-size="9" fill="#e0f7f7" text-anchor="middle" opacity="0.8">8 Sectors · RERA Registered</text>
+  </g>
+
+  <!-- === Footer Bar === -->
+  <rect x="0" y="560" width="1200" height="70" fill="#011f4b" opacity="0.95"/>
+  <line x1="0" y1="560" x2="1200" y2="560" stroke="#FF5C00" stroke-width="2.5"/>
+
+  <!-- DSD Logo text in footer -->
+  <text x="40" y="602" font-family="Poppins, Arial" font-weight="800" font-size="22" fill="white" letter-spacing="1">DSD PROPERTIES</text>
+  <text x="40" y="620" font-family="Poppins, Arial" font-size="11" fill="#20B2AA" letter-spacing="0.5">dsdproperties.in  ·  Lucknow · Buy Safely</text>
+
+  <!-- Right side footer: category tag -->
+  <g transform="translate(980, 575)">
+    <rect x="0" y="0" width="170" height="34" rx="6" fill="#FF5C00" opacity="0.15" stroke="#FF5C00" stroke-width="1"/>
+    <text x="85" y="22" font-family="Poppins, Arial" font-weight="600" font-size="12" fill="#FF5C00" text-anchor="middle">LDA Schemes · Complete Guide</text>
+  </g>
+
+  <!-- Separator dot -->
+  <circle cx="615" cy="595" r="3" fill="#20B2AA" opacity="0.5"/>
+
+  <!-- Phase urgency strip at top-right -->
+  <g>
+    <rect x="620" y="0" width="580" height="36" fill="#FF5C00" opacity="0.12"/>
+    <text x="910" y="23" font-family="Poppins, Arial" font-weight="700" font-size="12" fill="#FF5C00" text-anchor="middle" letter-spacing="1">🔴  PHASE 6 REGISTRATION OPEN  ·  apply only at registration.ldalucknow.in</text>
+  </g>
+</svg>
