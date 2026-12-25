@@ -18,7 +18,9 @@ return [
     |
     */
 
-    'driver' => env('SESSION_DRIVER', 'file'),
+    // Never 'file': one file per visitor filled the Hostinger file quota and stopped deploys (Dec 2026).
+    // This overrides SESSION_DRIVER=file in the server .env; other drivers (array in tests) still work.
+    'driver' => env('SESSION_DRIVER', 'database') === 'file' ? 'database' : env('SESSION_DRIVER', 'database'),
 
     /*
     |--------------------------------------------------------------------------
@@ -31,7 +33,8 @@ return [
     |
     */
 
-    'lifetime' => env('SESSION_LIFETIME', 120),
+    // Minutes, capped at 30 days so old visitor sessions get cleaned out of the table.
+    'lifetime' => min((int) env('SESSION_LIFETIME', 43200), 43200),
 
     'expire_on_close' => false,
 
