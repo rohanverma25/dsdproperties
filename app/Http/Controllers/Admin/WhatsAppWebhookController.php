@@ -101,6 +101,8 @@ class WhatsAppWebhookController extends Controller
 
         $this->afterMessage($chat, $message, $inbound, $sentAt);
 
+        \App\Support\OldWhatsAppMedia::purgeDaily();
+
         return response()->json(['ok' => true]);
     }
 

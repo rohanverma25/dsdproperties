@@ -418,6 +418,8 @@ class WhatsAppController extends Controller
 
         $this->touchLead($chat);
 
+        \App\Support\OldWhatsAppMedia::purgeDaily();
+
         return $request->wantsJson()
             ? response()->json(['ok' => true, 'message' => $this->messageJson($message)])
             : back();

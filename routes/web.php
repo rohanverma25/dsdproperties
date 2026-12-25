@@ -71,7 +71,9 @@ Route::get('/run-route-cache', function () {
     $old = \App\Support\OldSessionFiles::purge(storage_path('framework/sessions'));
     $sessions = "Old session files: {$old['deleted']} deleted (" . round($old['bytes'] / 1048576, 1) . " MB), {$old['kept']} other kept"
         . ($old['finished'] ? '.' : '; more left, open this page again.');
-    return "Config cleared; routes cleared and cached; views cleared! View mirror: {$mirrored} files. {$sessions}";
+    $wa = \App\Support\OldWhatsAppMedia::purge();
+    $media = "Old WhatsApp files: {$wa['deleted']} deleted (" . round($wa['bytes'] / 1048576, 1) . " MB), {$wa['kept']} kept.";
+    return "Config cleared; routes cleared and cached; views cleared! View mirror: {$mirrored} files. {$sessions} {$media}";
 });
 
 // ─────────────────────────────────────────────

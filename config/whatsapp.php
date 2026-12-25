@@ -26,6 +26,8 @@ return [
     'media' => [
         'disk'   => env('WHATSAPP_MEDIA_DISK', 'local'),
         'max_mb' => (int) env('WHATSAPP_MAX_MEDIA_MB', 25),
+        // Files older than this are deleted from the server (App\Support\OldWhatsAppMedia). 0 keeps them for ever.
+        'keep_days' => (int) env('WHATSAPP_MEDIA_KEEP_DAYS', 30),
     ],
 
     /*

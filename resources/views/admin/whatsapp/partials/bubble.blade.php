@@ -40,10 +40,15 @@
                     @endif
                 </span>
             </a>
+        @elseif($m->media_expired)
+            <p class="mb-1 rounded-xl bg-black/5 px-3 py-2 text-xs text-slate-600">
+                {{ $m->mediaLabel() }}
+                <span class="block text-[10px] text-slate-500">File removed after {{ config('whatsapp.media.keep_days') }} days</span>
+            </p>
         @endif
 
         {{-- A media message only shows text when it actually had a caption. --}}
-        @if(filled($m->body) || ! $m->has_media)
+        @if(filled($m->body) || (! $m->has_media && ! $m->media_expired))
             <p class="whitespace-pre-wrap break-words">{{ $m->has_media ? $m->body : $m->preview }}</p>
         @endif
 

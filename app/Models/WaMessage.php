@@ -130,7 +130,18 @@ class WaMessage extends Model
     /** True once the file itself is on disk, not just its label in the thread. */
     public function getHasMediaAttribute(): bool
     {
-        return filled($this->media_path);
+        return filled($this->media_path) && ! $this->media_expired;
+    }
+
+    /** Past the keep period: the file is (or is about to be) deleted, only its name is left. */
+    public function getMediaExpiredAttribute(): bool
+    {
+        $days = (int) config('whatsapp.media.keep_days');
+
+        return $days > 0
+            && filled($this->media_path)
+            && $this->created_at !== null
+            && $this->created_at->lt(now()->subDays($days));
     }
 
     /** Admin-only streaming URL; the files never sit under the web root. */
