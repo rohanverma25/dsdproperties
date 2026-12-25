@@ -24,13 +24,8 @@
 .ft-grid { display:grid; grid-template-columns:1.4fr 0.85fr 0.85fr 1fr 1fr; gap:40px 28px; padding-bottom:52px; border-bottom:1px solid rgba(255,255,255,.06); }
 
 .ft-logo { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
-.ft-logo-icon {
-    width:36px; height:36px; border-radius:9px;
-    background:linear-gradient(135deg,#011f4b,#008080);
-    display:flex; align-items:center; justify-content:center;
-}
-.ft-logo-icon svg { width:18px; height:18px; fill:white; }
-.ft-logo-name { font-size:17px; font-weight:600; color:#fff; letter-spacing:-.2px; }
+.ft-logo-img { display:block; width:42px; height:42px; flex-shrink:0; }
+.ft-logo-name { font-size:17px; font-weight:600; color:#fff; letter-spacing:-.2px; white-space:nowrap; }
 .ft-logo-city { font-size:11px; color:rgba(255,255,255,.3); letter-spacing:.5px; display:block; margin-top:-2px; }
 
 .ft-desc { font-size:13px; color:rgba(255,255,255,.42); line-height:1.75; margin:0 0 22px; max-width:270px; }
@@ -105,9 +100,7 @@
     <div class="ft-grid">
       <div>
         <div class="ft-logo">
-          <div class="ft-logo-icon">
-            <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/></svg>
-          </div>
+          <img src="{{ asset('images/ds-logo-dark.webp') }}" alt="DSD Properties" width="42" height="42" class="ft-logo-img" loading="lazy">
           <div>
             <span class="ft-logo-name">DSD Properties</span>
             <span class="ft-logo-city">Lucknow &middot; Buy Safely</span>
