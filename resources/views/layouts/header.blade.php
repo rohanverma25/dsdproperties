@@ -22,7 +22,7 @@
 /* Logo */
 .hdr__logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .hdr__logo-img-wrap { position: relative; flex-shrink: 0; }
-.hdr__logo-img { height: 44px; width: 44px; transition: transform .3s; }
+.hdr__logo-img { display: block; height: 42px; width: 42px; transition: transform .3s; }
 .hdr__logo-img--dark { display: none; }
 [data-theme="dark"] .hdr__logo-img--light { display: none; }
 [data-theme="dark"] .hdr__logo-img--dark { display: block; }
@@ -250,8 +250,8 @@
         {{-- Logo --}}
         <a href="{{ route('homepage') }}" class="hdr__logo">
             <div class="hdr__logo-img-wrap">
-                <img src="{{ asset('images/ds-logo.webp') }}" alt="DSD Properties" width="44" height="44" class="hdr__logo-img hdr__logo-img--light">
-                <img src="{{ asset('images/ds-logo-dark.webp') }}" alt="" width="44" height="44" class="hdr__logo-img hdr__logo-img--dark" loading="lazy">
+                <img src="{{ asset('images/ds-logo.webp') }}" alt="DSD Properties" width="42" height="42" class="hdr__logo-img hdr__logo-img--light">
+                <img src="{{ asset('images/ds-logo-dark.webp') }}" alt="" width="42" height="42" class="hdr__logo-img hdr__logo-img--dark" loading="lazy">
             </div>
             <div class="hdr__logo-text">
                 <div class="hdr__logo-name">
