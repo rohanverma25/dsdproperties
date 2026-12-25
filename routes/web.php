@@ -68,7 +68,10 @@ Route::get('/run-route-cache', function () {
     Artisan::call('view:clear');
     // Refresh the copy of resources/views that pages fall back to while a deploy is rewriting files.
     $mirrored = \App\View\RetryingFileViewFinder::syncMirror();
-    return "Config cleared; routes cleared and cached; views cleared! View mirror: {$mirrored} files.";
+    $old = \App\Support\OldSessionFiles::purge(storage_path('framework/sessions'));
+    $sessions = "Old session files: {$old['deleted']} deleted (" . round($old['bytes'] / 1048576, 1) . " MB), {$old['kept']} other kept"
+        . ($old['finished'] ? '.' : '; more left, open this page again.');
+    return "Config cleared; routes cleared and cached; views cleared! View mirror: {$mirrored} files. {$sessions}";
 });
 
 // ─────────────────────────────────────────────
