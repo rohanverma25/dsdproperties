@@ -27,14 +27,6 @@
 [data-theme="dark"] .hdr__logo-img--light { display: none; }
 [data-theme="dark"] .hdr__logo-img--dark { display: block; }
 .hdr__logo:hover .hdr__logo-img { transform: scale(1.05); }
-.hdr__logo-dot {
-    position: absolute; bottom: -2px; right: -2px;
-    width: 12px; height: 12px; background: #4ade80;
-    border-radius: 50%; border: 2px solid #fff;
-    animation: hdrPulse 2.5s infinite;
-}
-[data-theme="dark"] .hdr__logo-dot { border-color: #1f2937; }
-@keyframes hdrPulse { 0%,100%{box-shadow:0 0 0 2px rgba(74,222,128,.3)} 50%{box-shadow:0 0 0 5px rgba(74,222,128,.1)} }
 
 .hdr__logo-name { display: flex; align-items: baseline; gap: 3px; }
 .hdr__logo-dsd  { font-size: 1.4rem; font-weight: 800; color: #011f4b; letter-spacing: -.5px; }
@@ -260,7 +252,6 @@
             <div class="hdr__logo-img-wrap">
                 <img src="{{ asset('images/ds-logo.webp') }}" alt="DSD Properties" width="44" height="44" class="hdr__logo-img hdr__logo-img--light">
                 <img src="{{ asset('images/ds-logo-dark.webp') }}" alt="" width="44" height="44" class="hdr__logo-img hdr__logo-img--dark" loading="lazy">
-                <span class="hdr__logo-dot"></span>
             </div>
             <div class="hdr__logo-text">
                 <div class="hdr__logo-name">
