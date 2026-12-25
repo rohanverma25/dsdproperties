@@ -30,8 +30,8 @@
     @endunless
 
     {{-- ── FAVICON ────────────────────────────────────── --}}
-    <link rel="icon"       type="image/webp" href="{{ asset('images/logo.webp') }}">
-    <link rel="shortcut icon"                href="{{ asset('favicon.ico') }}">
+    <link rel="icon"       type="image/png" sizes="48x48" href="{{ asset('images/ds-favicon-48.png') }}">
+    <link rel="shortcut icon"                href="{{ asset('favicon.ico') . '?v=20261225' }}">
 
     {{-- ── FONTS ─────────────────────────────────────── --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">

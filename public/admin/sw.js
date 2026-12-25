@@ -8,12 +8,12 @@
  * can open offline and tell you plainly that it needs a connection.
  * Bump CACHE_VERSION whenever this file or offline.html changes.
  */
-const CACHE_VERSION = 'dsd-leads-v2';
+const CACHE_VERSION = 'dsd-leads-v3';
 const SHELL = [
   '/admin/offline.html',
-  '/admin/manifest.webmanifest',
-  '/admin/icons/icon-192.png',
-  '/admin/icons/icon-512.png',
+  '/admin/manifest.webmanifest?v=20261225',
+  '/admin/icons/icon-192.png?v=20261225',
+  '/admin/icons/icon-512.png?v=20261225',
 ];
 
 self.addEventListener('install', (event) => {
@@ -105,8 +105,8 @@ self.addEventListener('push', (event) => {
       body: data.body || '',
       tag: data.tag || 'wa-message',
       renotify: true,
-      icon: '/admin/icons/icon-192.png',
-      badge: '/admin/icons/icon-192.png',
+      icon: '/admin/icons/icon-192.png?v=20261225',
+      badge: '/admin/icons/icon-192.png?v=20261225',
       data: { url: data.url || '/admin/whatsapp' },
     })
   );

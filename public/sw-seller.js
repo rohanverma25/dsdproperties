@@ -10,7 +10,7 @@
  * requests inside that scope.
  */
 
-const VERSION     = 'seller-v1';
+const VERSION     = 'seller-v2';
 const SHELL_CACHE = `${VERSION}-shell`;
 const ASSET_CACHE = `${VERSION}-assets`;
 
@@ -18,9 +18,9 @@ const OFFLINE_URL = '/seller-app/offline.html';
 
 const PRECACHE = [
     OFFLINE_URL,
-    '/seller-app/manifest.webmanifest',
-    '/seller-app/icon-192.png',
-    '/seller-app/icon-512.png',
+    '/seller-app/manifest.webmanifest?v=20261225',
+    '/seller-app/icon-192.png?v=20261225',
+    '/seller-app/icon-512.png?v=20261225',
 ];
 
 self.addEventListener('install', (event) => {

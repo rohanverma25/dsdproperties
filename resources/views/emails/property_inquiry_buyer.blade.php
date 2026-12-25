@@ -57,7 +57,7 @@
         <tr>
             <td class="email-header">
                 <div class="email-logo">
-                    <img src="https://dsdproperties.in/public//images/logo.webp" alt="DSD Properties" />
+                    <img src="https://dsdproperties.in/public/images/ds-app-icon.png" alt="DSD Properties" width="88" height="88" style="width:88px;height:88px;border-radius:16px;" />
                 </div>
                 <p class="header-tagline">LUCKNOW REAL ESTATE INTELLIGENCE</p>
             </td>

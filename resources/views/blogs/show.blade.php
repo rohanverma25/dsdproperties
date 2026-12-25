@@ -65,7 +65,7 @@
   "publisher": {
     "@type": "Organization",
     "name": "DSD Properties",
-    "logo": { "@type": "ImageObject", "url": "{{ asset('logo/image911.png') }}", "width": 600, "height": 60 }
+    "logo": { "@type": "ImageObject", "url": "{{ asset('images/ds-logo.webp') }}", "width": 512, "height": 512 }
   },
   "datePublished": "{{ $blog->created_at->toIso8601String() }}",
   "dateModified": "{{ $blog->updated_at->toIso8601String() }}",

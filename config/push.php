@@ -20,7 +20,7 @@ return [
     'worker_path'  => 'push/onesignal/OneSignalSDKWorker.js',
     'worker_scope' => '/push/onesignal/',
 
-    'icon'         => 'images/push-icon-192.png',
+    'icon'         => 'images/ds-icon-192.png',
 
     'topics' => [
         'lda' => [

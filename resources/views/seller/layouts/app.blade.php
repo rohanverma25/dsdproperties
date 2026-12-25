@@ -7,14 +7,14 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     {{-- Installable seller app. Scope is /seller/ only; the public site is untouched. --}}
-    <link rel="manifest" href="/seller-app/manifest.webmanifest">
+    <link rel="manifest" href="/seller-app/manifest.webmanifest?v=20261225">
     <meta name="theme-color" content="#011f4b">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="DSD Seller">
-    <link rel="apple-touch-icon" href="/seller-app/apple-touch-icon.png">
-    <link rel="icon" href="/seller-app/icon-192.png">
+    <link rel="apple-touch-icon" href="/seller-app/apple-touch-icon.png?v=20261225">
+    <link rel="icon" href="/seller-app/icon-192.png?v=20261225">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -358,7 +358,7 @@
 <main class="sp-main">
     {{-- Shown only when the browser says the app can actually be installed. --}}
     <div class="sp-install" id="spInstall">
-        <img src="/seller-app/icon-192.png" class="sp-install-icon" alt="">
+        <img src="/seller-app/icon-192.png?v=20261225" class="sp-install-icon" alt="">
         <div class="sp-install-text">
             <strong>Add DSD Seller to your home screen</strong>
             <span>Post and manage properties from your phone, like an app.</span>

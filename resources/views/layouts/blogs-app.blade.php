@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'DSD Properties Blog')</title>
     <!-- ✅ Clean favicon setup (only keep necessary) -->
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/logo.webp') }}">
-    <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('images/logo.webp') }}">
-    <link rel="apple-touch-icon" href="{{ asset('images/logo.webp') }}">
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ asset('images/ds-favicon-48.png') }}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('images/ds-icon-192.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/ds-apple-touch-icon.png') }}">
     <meta property="og:site_name" content="DSD Properties">
     <meta name="description" content="@yield('meta_description', 'Latest updates on Lucknow properties')">
     <meta name="keywords" content="@yield('meta_keywords', 'Lucknow property, real estate, plots')">
@@ -54,7 +54,7 @@
       "@id": "https://dsdproperties.in/#organization",
       "name": "DSD Properties",
       "url": "https://dsdproperties.in",
-      "logo": "{{ asset('logo/image911.png') }}",
+      "logo": "{{ asset('images/ds-logo.webp') }}",
       "image": "{{ asset('logo/og-image.webp') }}",
       "description": "Lucknow real estate advisory and property verification firm: LDA scheme guidance, legal verification of plots and flats, registry support for buyers, sellers and NRIs.",
       "telephone": "+91-{{ config('contact.phone') }}",

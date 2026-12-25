@@ -9,9 +9,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 {{-- Installable web app (PWA). All static files under public/admin/ — no build step. --}}
-<link rel="manifest" href="/admin/manifest.webmanifest">
+<link rel="manifest" href="/admin/manifest.webmanifest?v=20261225">
 <meta name="theme-color" content="#0d6efd">
-<link rel="apple-touch-icon" href="/admin/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/admin/icons/apple-touch-icon.png?v=20261225">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="DSD Leads">

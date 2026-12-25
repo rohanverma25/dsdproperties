@@ -104,12 +104,10 @@
     <!-- ── HEADER ── -->
     <tr>
         <td class="d-band sp-pad" align="center" style="background-color:#f5f8fc;padding:28px 36px 24px;">
-            {{-- The logo is a light mark, so it needs a dark ground. That ground
-                 is the mid-tone brand teal, not near-black: Gmail Android flips
-                 near-black to white and a white logo would vanish, while a
-                 mid-tone fill is left alone. --}}
-            <div style="background-color:#0f766e;border-radius:10px;padding:14px 18px;display:inline-block;">
-                <img src="{{ $site }}/public//images/logo.webp" alt="DSD Properties" width="150" style="display:block;max-width:150px;height:auto;">
+            {{-- The app icon carries its own navy ground inside the PNG, so mail
+                 clients that repaint backgrounds in dark mode cannot hide it. --}}
+            <div style="display:inline-block;">
+                <img src="{{ $site }}/public/images/ds-app-icon.png" alt="DSD Properties" width="88" height="88" style="display:block;width:88px;height:88px;border-radius:16px;">
             </div>
             <div class="d-mut" style="margin-top:14px;font-size:11px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:#5d6e85;">
                 Lucknow Real Estate Intelligence

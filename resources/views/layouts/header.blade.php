@@ -22,7 +22,10 @@
 /* Logo */
 .hdr__logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .hdr__logo-img-wrap { position: relative; flex-shrink: 0; }
-.hdr__logo-img { height: 44px; width: 44px; border-radius: 10px; transition: transform .3s; }
+.hdr__logo-img { height: 44px; width: 44px; transition: transform .3s; }
+.hdr__logo-img--dark { display: none; }
+[data-theme="dark"] .hdr__logo-img--light { display: none; }
+[data-theme="dark"] .hdr__logo-img--dark { display: block; }
 .hdr__logo:hover .hdr__logo-img { transform: scale(1.05); }
 .hdr__logo-dot {
     position: absolute; bottom: -2px; right: -2px;
@@ -255,7 +258,8 @@
         {{-- Logo --}}
         <a href="{{ route('homepage') }}" class="hdr__logo">
             <div class="hdr__logo-img-wrap">
-                <img src="{{ asset('images/logo.webp') }}" alt="DSD Properties" class="hdr__logo-img">
+                <img src="{{ asset('images/ds-logo.webp') }}" alt="DSD Properties" width="44" height="44" class="hdr__logo-img hdr__logo-img--light">
+                <img src="{{ asset('images/ds-logo-dark.webp') }}" alt="" width="44" height="44" class="hdr__logo-img hdr__logo-img--dark" loading="lazy">
                 <span class="hdr__logo-dot"></span>
             </div>
             <div class="hdr__logo-text">
