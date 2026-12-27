@@ -303,7 +303,7 @@
                 Prices, possession dates &amp; availability updated regularly.
             </p>
             <div class="hero-cta-row">
-                <a href="/services/property-advisory-lucknow" class="hero-btn-primary">
+                <a href="/contact-us#ct-form-card" class="hero-btn-primary">
                     <i class="fas fa-calendar-check" aria-hidden="true"></i> Free Consultation
                 </a>
                 <a href="https://wa.me/{{ config('contact.wa') }}?text=Hi%2C+I+have+a+query+about+Awas+Vikas+schemes+in+Lucknow"
@@ -523,7 +523,7 @@
                 For personalised guidance on eligibility, documentation and home loan assistance for any Awas Vikas scheme, contact DSD Properties for a <strong>free consultation</strong>.
             </p>
             <div class="about-cta-row">
-                <a href="/services/property-advisory-lucknow" class="about-btn-primary">
+                <a href="/contact-us#ct-form-card" class="about-btn-primary">
                     <i class="fas fa-calendar-check" aria-hidden="true"></i> Book Free Consultation
                 </a>
                 <a href="https://wa.me/{{ config('contact.wa') }}?text=Hi%2C+I+need+guidance+on+Awas+Vikas+schemes+in+Lucknow"
