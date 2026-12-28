@@ -42,17 +42,9 @@ class NewsController extends Controller
             abort(NewsArticle::where('slug', $slug)->exists() ? 410 : 404);
         }
 
-        $related = NewsArticle::published()
-            ->where('category', $article->category)
-            ->where('lang', $article->lang)
-            ->where('id', '!=', $article->id)
-            ->orderBy('created_at', 'desc')
-            ->limit(3)
-            ->get();
-
         $translation = $article->translation();
 
-        return view('news.show', compact('article', 'related', 'translation'));
+        return view('news.show', compact('article', 'translation'));
     }
 
     // ─────────────────────────────────────────────────────
