@@ -7,7 +7,7 @@
     Usage: @include('components.plot-sale-cta', ['focus' => 'it-city', 'from' => 'news-story'])
            focus:  saumitra | it-city | wellness | null — that scheme's card is shown first.
            verify: false hides the verification strip (the /news sidebar has its own box).
-           plain:  true draws the boxed version with a coloured edge (the /news list and lottery result pages).
+           plain:  true draws the boxed version with a coloured edge (the two lottery result pages).
 --}}
 @php
     $wa = config('contact.wa');

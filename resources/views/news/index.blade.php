@@ -134,7 +134,7 @@
         @media (max-width:700px) { .nr-top { display:none; } }  /* phones go straight to the lead story */
         .nr-top__head { display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
         .nr-top__label { font-family:'Plus Jakarta Sans','Poppins',sans-serif; font-size:.98rem; font-weight:700; color:var(--nr-navy); margin:0; }
-        .nr-top__live { font-family:'Plus Jakarta Sans',sans-serif; font-size:.64rem; font-weight:800; letter-spacing:.12em; color:#dc2626; background:#fef2f2; border-radius:999px; padding:3px 9px; }
+        .nr-top__live { font-family:'Plus Jakarta Sans',sans-serif; font-size:.64rem; font-weight:800; letter-spacing:.12em; color:#008080; background:#e6f2f2; border-radius:999px; padding:3px 9px; }
         .nr-top ol { list-style:none; margin:0; padding:0; counter-reset:top; }
         .nr-top li { display:flex; gap:12px; padding:12px 0; border-top:1px solid var(--nr-line); }
         .nr-top li:first-child { border-top:none; }
@@ -153,10 +153,8 @@
             background:#fff; border:1px solid var(--nr-line); font-size:.9rem; font-weight:600;
             color:var(--nr-body); text-decoration:none; white-space:nowrap; transition:all .15s;
         }
-        .nr-tab::before { content:''; width:8px; height:8px; border-radius:50%; background:var(--c); }
         .nr-tab:hover { border-color:var(--c); color:var(--nr-ink); text-decoration:none; }
-        .nr-tab--on { background:var(--c); border-color:var(--c); color:#fff !important; box-shadow:0 6px 16px -8px var(--c); }
-        .nr-tab--on::before { background:#fff; }
+        .nr-tab--on { background:var(--nr-navy); border-color:var(--nr-navy); color:#fff !important; }
 
         /* ─── Layout ─────────────────────────────────────── */
         .nr-main { padding:28px 0 72px; }
@@ -168,15 +166,10 @@
             display:inline-flex; align-items:center; gap:6px; padding:2px 10px; border-radius:999px;
             font-size:.76rem; font-weight:700; color:var(--c); background:color-mix(in srgb, var(--c) 12%, #fff);
         }
-        .nr-hot {
-            display:inline-flex; align-items:center; gap:4px; font-size:.72rem; font-weight:700; color:#fff;
-            background:linear-gradient(90deg,#ef4444,#f97316); border-radius:999px; padding:2px 9px;
-        }
         .nr-meta { display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:.8rem; color:var(--nr-faint); }
         .nr-ico {
-            display:flex; align-items:center; justify-content:center; flex-shrink:0; width:44px; height:44px; border-radius:12px; color:#fff;
-            background:linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 60%, #0b1e5b));
-            box-shadow:0 8px 18px -10px var(--c);
+            display:flex; align-items:center; justify-content:center; flex-shrink:0; width:44px; height:44px; border-radius:12px;
+            color:var(--c); background:color-mix(in srgb, var(--c) 10%, #fff);
         }
 
         /* ─── Lead story ─────────────────────────────────── */
@@ -187,9 +180,8 @@
         @media (max-width:700px) { .nr-lead { grid-template-columns:minmax(0,1fr); } }
         .nr-lead__art {
             position:relative; display:flex; flex-direction:column; justify-content:space-between; gap:16px; padding:22px; color:#fff; overflow:hidden;
-            background:linear-gradient(160deg, var(--c), color-mix(in srgb, var(--c) 45%, #0b1e5b));
+            background:#011f4b;
         }
-        .nr-lead__art::after { content:''; position:absolute; width:180px; height:180px; right:-60px; bottom:-60px; border-radius:50%; background:rgba(255,255,255,.12); }
         .nr-lead__art svg { width:46px; height:46px; opacity:.95; }
         .nr-lead__label { font-family:'Plus Jakarta Sans',sans-serif; font-size:.66rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; opacity:.85; }
         .nr-lead__day  { font-family:'Plus Jakarta Sans','Poppins',sans-serif; font-size:1.8rem; font-weight:800; line-height:1; }
@@ -232,7 +224,6 @@
             position:relative; display:flex; flex-direction:column; background:var(--nr-paper); border:1px solid var(--nr-line);
             border-radius:16px; padding:18px 18px 16px; overflow:hidden; transition:transform .18s, box-shadow .18s, border-color .18s;
         }
-        .nr-story::before { content:''; position:absolute; left:0; top:0; right:0; height:4px; background:linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 40%, #fff)); }
         .nr-story:hover { transform:translateY(-3px); box-shadow:0 16px 30px -20px rgba(15,31,92,.45); border-color:color-mix(in srgb, var(--c) 35%, #fff); }
         .nr-story__top { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
         .nr-story__top .nr-ico { width:38px; height:38px; border-radius:10px; }
@@ -257,23 +248,24 @@
         .nr-side { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:start;
                    padding-top:32px; border-top:1px solid var(--nr-line); }
         .nr-side > .psc, .nr-side > [data-push-ask] { grid-column:1 / -1; }
+        .nr-side > .psc { border-top:0; padding:4px 0 12px; }
         @media (max-width:760px) { .nr-side { grid-template-columns:minmax(0,1fr); } }
         .nr-box { background:var(--nr-paper); border:1px solid var(--nr-line); border-radius:18px; padding:22px; }
-        .nr-box__kicker { display:inline-block; font-family:'Plus Jakarta Sans',sans-serif; font-size:.64rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--nr-orange); margin-bottom:8px; }
+        .nr-box__kicker { display:inline-block; font-family:'Plus Jakarta Sans',sans-serif; font-size:.64rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#008080; margin-bottom:8px; }
         .nr-box__title { font-family:'Plus Jakarta Sans','Poppins',sans-serif; font-size:1.1rem; font-weight:700; color:var(--nr-ink); line-height:1.4; margin-bottom:8px; }
         .nr-box__text { font-size:.9rem; line-height:1.6; color:var(--nr-muted); margin-bottom:14px; }
         .nr-box--verify {
             position:relative; overflow:hidden; border:none; color:#fff;
-            background:radial-gradient(260px 160px at 100% 0%, rgba(255,92,0,.45), transparent 70%), linear-gradient(150deg,#0a1a4f,#0d3270 60%,#0b5a6e);
+            background:#011f4b;
         }
-        .nr-box--verify .nr-box__kicker { color:#fdba74; }
+        .nr-box--verify .nr-box__kicker { color:#5eead4; }
         .nr-box--verify .nr-box__title { color:#fff; }
         .nr-price { font-family:'Plus Jakarta Sans','Poppins',sans-serif; font-size:2.1rem; font-weight:800; color:#fff; line-height:1; margin:6px 0 4px; }
         .nr-price small {  font-size:.85rem; font-weight:500; color:rgba(255,255,255,.65); }
         .nr-checks { list-style:none; padding:0; margin:14px 0 18px; }
         .nr-checks li { display:flex; gap:9px; align-items:flex-start; font-size:.9rem; color:rgba(255,255,255,.88); margin-bottom:8px; }
         .nr-checks li::before { content:'✓'; display:flex; align-items:center; justify-content:center; width:18px; height:18px; flex-shrink:0; margin-top:2px;
-                                border-radius:50%; background:#22c55e; color:#fff; font-size:.7rem; font-weight:800; }
+                                border-radius:50%; background:#008080; color:#fff; font-size:.7rem; font-weight:800; }
         .nr-cta {
             display:flex; align-items:center; justify-content:center; gap:8px; width:100%;
             padding:12px 16px; border-radius:10px; font-size:.92rem; font-weight:700; text-decoration:none; transition:transform .15s;
@@ -333,10 +325,11 @@
 @section('content')
 
 @php
-    // Tabs, labels and colours come from NewsArticle::CATEGORIES (the one list to edit).
+    // Tabs and labels come from NewsArticle::CATEGORIES (the one list to edit). Every category uses the site teal here
+    // (29 Dec 2026): one colour per category made the page look unlike the rest of the site.
     $cats      = \App\Models\NewsArticle::CATEGORIES;
     $catLabel  = array_map(fn ($c) => $c['label'], $cats);
-    $catColor  = ['all' => '#0b1e5b'] + array_map(fn ($c) => $c['color'], $cats);
+    $catColor  = ['all' => '#008080'] + array_map(fn ($c) => '#008080', $cats);
     $categories = ['all' => 'All News'] + array_map(fn ($c) => $c['tab'] ?? $c['label'], $cats);
     // Inner SVG paths for each category's icon tile (24×24, stroke). A new category without one gets 'default'.
     $catIcon = [
@@ -528,7 +521,7 @@
                     onclick="window.dsdPushAsk && window.dsdPushAsk()">🔔 Turn on notifications</button>
         </div>
 
-        @include('components.plot-sale-cta', ['from' => 'news', 'verify' => false, 'plain' => true])
+        @include('components.plot-sale-cta', ['from' => 'news', 'verify' => false])
 
         <div class="nr-box nr-box--verify">
             <p class="nr-box__kicker">Property Verification</p>
