@@ -124,14 +124,6 @@
         .mob-cta-buy{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff !important}
         .mob-cta-sell{background:linear-gradient(135deg,#011f4b,#013870);color:#fff !important}
 
-        /* ── Related article hover ────────────────────────── */
-        .related-link { display:block; text-decoration:none; padding:12px 0;
-                        border-bottom:1px solid #f3f4f6; }
-        .related-link:last-child { border-bottom:none; }
-        .related-link:hover .related-title { color:#0f1f5c; }
-        .related-title { font-size:.85rem; font-weight:600; color:#111827;
-                         line-height:1.4; transition:color .2s; }
-
         /* page bottom padding behind sticky bar */
         .show-page { padding-bottom: 80px; }
     </style>
@@ -170,16 +162,9 @@
     </div>
 </div>
 
-{{-- ══ ARTICLE + SIDEBAR ═══════════════════════════════ --}}
-<div class="show-page" style="max-width:1080px; margin:0 auto; padding:32px 16px;">
+{{-- ══ ARTICLE ═══════════════════════════════ --}}
+<div class="show-page" style="max-width:900px; margin:0 auto; padding:32px 16px;">
     <div style="display:grid; grid-template-columns:1fr; gap:32px;">
-
-        {{-- On large screens: 2-col layout --}}
-        <style>
-            @media(min-width:1024px){
-                .show-grid { grid-template-columns: 1fr 300px !important; }
-            }
-        </style>
 
         <div class="show-grid" style="display:grid; grid-template-columns:1fr; gap:32px;">
 
@@ -289,34 +274,6 @@
                 </div>
 
             </article>
-
-            {{-- ── SIDEBAR ──────────────────────────────── --}}
-            <aside>
-                {{-- Related Articles --}}
-                @if($related->count() > 0)
-                    <div style="background:#fff; border:1px solid #e5e7eb; border-radius:16px; padding:20px;">
-                        <h4 style="font-size:.85rem; font-weight:700; color:#111827; margin-bottom:16px;">
-                            Related Articles
-                        </h4>
-                        @foreach($related as $item)
-                            <a href="{{ route('news.show', $item->slug) }}" class="related-link">
-                                <div style="display:flex; align-items:center; gap:6px; margin-bottom:5px; flex-wrap:wrap;">
-                                    <span class="news-tag"
-                                          style="--c:{{ $item->category_color }}; font-size:.62rem; font-weight:700; padding:2px 8px;
-                                                 border-radius:999px; border-width:1px; border-style:solid;">
-                                        {{ $item->category_label }}
-                                    </span>
-                                    <span style="font-size:.7rem; color:#9ca3af;">
-                                        {{ $item->created_at->diffForHumans() }}
-                                    </span>
-                                </div>
-                                <p class="related-title">{{ Str::limit($item->title, 75) }}</p>
-                            </a>
-                        @endforeach
-                    </div>
-                @endif
-
-            </aside>
 
         </div>
     </div>
