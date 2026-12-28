@@ -179,13 +179,6 @@
                         {{ $article->category_label }}
                     </span>
 
-                    @if($article->is_hot)
-                        <span style="font-size:.68rem; font-weight:700; background:#fff5f5; color:#ef4444;
-                                     border:1px solid #fecaca; padding:3px 10px; border-radius:999px;">
-                            🔥 HOT
-                        </span>
-                    @endif
-
                     <span style="font-size:.75rem; color:#9ca3af;">
                         By <a href="{{ url('/author/' . config('author.slug')) }}" rel="author" style="color:#008080; font-weight:600; text-decoration:none;">{{ config('author.name') }}</a>
                         · {{ $article->created_at->format('M j, Y') }}
