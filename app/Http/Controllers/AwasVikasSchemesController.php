@@ -7,13 +7,13 @@ use Illuminate\Http\Request;
 class AwasVikasSchemesController extends Controller
 {
     /**
-     * Upload awas_vikas_schemes.json to storage/app/data/ via cPanel File Manager.
+     * Scheme cards live in resources/data/awas_vikas_schemes.json (in git, goes live with a deploy).
      */
     private string $jsonPath;
 
     public function __construct()
     {
-        $this->jsonPath = storage_path('app/data/awas_vikas_schemes.json');
+        $this->jsonPath = resource_path('data/awas_vikas_schemes.json');
     }
 
     public function index()
