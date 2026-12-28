@@ -1,12 +1,13 @@
 {{--
     Plot sales + verification CTA (30 Oct 2026 focus: Saumitra Vihar, IT City, Wellness City, ₹5,000 verification).
     The three plot cards open WhatsApp directly (hot leads); verification goes to its service page.
-    Redesigned 31 Oct 2026: each scheme is its own coloured card with its own line and button text.
+    Restyled 29 Dec 2026 to match the home page "Plots we are selling now" cards: white card, teal label,
+    navy name, green WhatsApp button.
     GA4 counts the wa.me clicks as whatsapp_click / generate_lead via partials/ga4.
     Usage: @include('components.plot-sale-cta', ['focus' => 'it-city', 'from' => 'news-story'])
            focus:  saumitra | it-city | wellness | null — that scheme's card is shown first.
            verify: false hides the verification strip (the /news sidebar has its own box).
-           plain:  true draws white cards with a coloured edge instead of gradients (the /news list page).
+           plain:  true draws the boxed version with a coloured edge (the /news list and lottery result pages).
 --}}
 @php
     $wa = config('contact.wa');
@@ -17,7 +18,7 @@
         'saumitra' => [
             'name'  => 'Saumitra Vihar',
             'badge' => 'Awas Vikas · RERA approved',
-            'line'  => '2,000+ plots in phase 1',
+            'line'  => 'Farmer-quota plots',
             'btn'   => 'Get plot details',
             'msg'   => 'Hi, I want to buy a plot in Saumitra Vihar. Please share available plot sizes and rates.',
         ],
@@ -31,7 +32,7 @@
         'wellness' => [
             'name'  => 'Wellness City',
             'badge' => 'LDA scheme',
-            'line'  => 'Available plots and rates in the new scheme',
+            'line'  => 'Farmer-quota plots and land-pooling land',
             'btn'   => 'Check availability',
             'msg'   => 'Hi, I want to buy a plot in Wellness City Lucknow. Please share which plots are available.',
         ],
@@ -79,63 +80,63 @@
 
 @once
 <style>
-    .psc { background:#fff; border:1px solid #e5e7eb; border-radius:18px; padding:20px; font-family:'Plus Jakarta Sans',sans-serif;
-           box-shadow:0 10px 30px -18px rgba(15,31,92,.35); }
-    .psc__head { margin-bottom:14px; }
-    .psc__kicker { display:inline-block; font-family:'Plus Jakarta Sans',sans-serif; font-size:.64rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
-                   color:#128C7E; background:#e7f8f2; border-radius:999px; padding:3px 10px; margin:0 0 8px; }
-    .psc__title { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.2rem; font-weight:700; color:#0b1e5b; line-height:1.3; margin:0 0 2px; }
-    .psc__text { font-size:.9rem; line-height:1.5; color:#6b7280; margin:0; }
+    .psc { font-family:'Plus Jakarta Sans',sans-serif; border-top:1px solid #e5e7eb; padding-top:26px; }
+    .psc__head { margin-bottom:16px; }
+    .psc__kicker { display:flex; align-items:center; gap:8px; font-size:.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#008080; margin:0 0 8px; }
+    .psc__kicker::before { content:''; width:18px; height:2px; background:#008080; }
+    .psc__title { font-size:1.35rem; font-weight:700; color:#0b1a33; line-height:1.3; margin:0 0 4px; }
+    .psc__text { font-size:.95rem; line-height:1.5; color:#64748b; margin:0; }
 
-    .psc__list { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; }
-    .psc__card { position:relative; display:flex; flex-direction:column; gap:2px; padding:14px 16px 14px; border-radius:14px; overflow:hidden;
-                 color:#fff !important; text-decoration:none !important; transition:transform .18s, box-shadow .18s; isolation:isolate; }
-    .psc__card::after { content:''; position:absolute; right:-28px; top:-28px; width:110px; height:110px; border-radius:50%;
-                        background:rgba(255,255,255,.12); z-index:-1; }
-    .psc__card:hover { transform:translateY(-2px); box-shadow:0 12px 24px -12px rgba(0,0,0,.45); }
-    .psc__card--saumitra { background:linear-gradient(135deg,#6d28d9 0%,#4338ca 100%); }
-    .psc__card--it-city  { background:linear-gradient(135deg,#0369a1 0%,#0891b2 100%); }
-    .psc__card--wellness { background:linear-gradient(135deg,#047857 0%,#0d9488 100%); }
-    .psc__card--focus    { box-shadow:0 0 0 3px #fff, 0 0 0 5px #FF5C00; }
-    .psc__tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px; }
-    .psc__ribbon { font-size:.7rem; font-weight:700; background:#FF5C00; color:#fff; border-radius:999px; padding:2px 9px; }
-    .psc__badge { font-size:.7rem; font-weight:600; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.25);
-                  border-radius:999px; padding:1px 9px; }
-    .psc__name { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.18rem; font-weight:700; line-height:1.3; }
-    .psc__line { font-size:.86rem; line-height:1.45; color:rgba(255,255,255,.85); margin-bottom:10px; }
-    .psc__btn { display:flex; align-items:center; gap:8px; margin-top:auto; background:#fff; border-radius:10px; padding:8px 12px;
-                font-size:.88rem; font-weight:700; }
-    .psc__card--saumitra .psc__btn { color:#4338ca; }
-    .psc__card--it-city  .psc__btn { color:#0369a1; }
-    .psc__card--wellness .psc__btn { color:#047857; }
-    .psc__btn svg { color:#25D366; flex-shrink:0; }
-    .psc__arrow { margin-left:auto; transition:transform .18s; }
-    .psc__card:hover .psc__arrow { transform:translateX(3px); }
+    .psc__list { display:grid; grid-template-columns:1fr; gap:14px; }
+    @media(min-width:720px){ .psc__list { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    .psc__card { display:flex; flex-direction:column; padding:18px; border-radius:16px; background:#fff; border:1px solid #e2e8f0;
+                 color:#0b1a33 !important; text-decoration:none !important; transition:border-color .15s, box-shadow .15s; }
+    .psc__card:hover { border-color:#008080; box-shadow:0 8px 20px -14px rgba(1,31,75,.4); }
+    .psc__card--focus { border-color:#008080; }
+    .psc__tags { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin-bottom:6px; }
+    .psc__badge { font-size:.68rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#008080; }
+    .psc__ribbon { font-size:.68rem; font-weight:600; color:#c2410c; background:#fff4ec; border-radius:999px; padding:2px 9px; }
+    .psc__name { font-size:1.15rem; font-weight:700; line-height:1.3; }
+    .psc__line { font-size:.88rem; line-height:1.5; color:#64748b; margin:4px 0 16px; }
+    .psc__btn { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:auto; background:#25D366; color:#fff; border-radius:999px;
+                padding:10px 14px; font-size:.88rem; font-weight:700; transition:background .15s; }
+    .psc__card:hover .psc__btn { background:#1ebe5a; }
+    .psc__btn svg { flex-shrink:0; }
+    .psc__arrow { display:none; }
 
-    .psc__verify { display:flex; align-items:center; gap:10px; margin-top:12px; padding:11px 14px; border-radius:12px;
-                   background:linear-gradient(135deg,#fff4ec,#ffe7d6); border:1px solid #fed7aa; color:#7c2d12 !important; text-decoration:none !important; }
-    .psc__verify:hover { border-color:#FF5C00; }
-    .psc__vicon { display:flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:9px; background:#FF5C00; color:#fff; flex-shrink:0; }
-    .psc__vtext { font-size:.86rem; line-height:1.45; }
-    .psc__vtext strong { color:#c2410c; }
-    .psc__vgo { margin-left:auto; font-weight:800; color:#FF5C00; }
-    .psc__note { font-size:.72rem; color:#9ca3af; margin:12px 0 0; }
+    .psc__verify { display:flex; align-items:center; gap:12px; margin-top:14px; padding:14px 18px; border-radius:16px;
+                   background:#f5f7f9; border:1px solid #e2e8f0; color:#0b1a33 !important; text-decoration:none !important; transition:border-color .15s; }
+    .psc__verify:hover { border-color:#008080; }
+    .psc__vicon { display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:10px; background:#e0f0f0; color:#008080; flex-shrink:0; }
+    .psc__vtext { font-size:.92rem; line-height:1.45; }
+    .psc__vtext strong { color:#FF5C00; }
+    .psc__vgo { margin-left:auto; font-weight:700; color:#008080; }
+    .psc__note { font-size:.75rem; color:#94a3b8; margin:12px 0 0; }
 
     /* Plain variant: white cards, a thin coloured edge, green WhatsApp button text */
-    .psc--plain { box-shadow:none; }
-    .psc--plain .psc__kicker { background:none; padding:0; color:#64748b; }
-    .psc--plain .psc__list { gap:10px; }
-    .psc--plain .psc__card { background:#fff; color:#0f172a !important; border:1px solid #e5e7eb; border-left:4px solid var(--psc-c); padding:12px 14px; }
-    .psc--plain .psc__card::after { display:none; }
+    .psc--plain { background:#fff; border:1px solid #e5e7eb; border-radius:18px; padding:20px; }
+    .psc--plain .psc__head { margin-bottom:14px; }
+    .psc--plain .psc__kicker { display:inline-block; font-size:.64rem; font-weight:800; letter-spacing:.14em; color:#64748b; }
+    .psc--plain .psc__kicker::before { display:none; }
+    .psc--plain .psc__title { font-size:1.2rem; color:#0b1e5b; margin-bottom:2px; }
+    .psc--plain .psc__text { font-size:.9rem; color:#6b7280; }
+    .psc--plain .psc__list { grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; }
+    .psc--plain .psc__card { gap:2px; border-radius:14px; color:#0f172a !important; border:1px solid #e5e7eb; border-left:4px solid var(--psc-c); padding:12px 14px; }
     .psc--plain .psc__card:hover { box-shadow:none; border-color:var(--psc-c); }
     .psc--plain .psc__card--saumitra { --psc-c:#6d28d9; }
     .psc--plain .psc__card--it-city  { --psc-c:#0369a1; }
     .psc--plain .psc__card--wellness { --psc-c:#047857; }
-    .psc--plain .psc__badge { background:none; border:none; padding:0; color:#64748b; }
+    .psc--plain .psc__badge { font-size:.7rem; font-weight:600; letter-spacing:0; text-transform:none; color:#64748b; }
     .psc--plain .psc__name { font-size:1.05rem; }
-    .psc--plain .psc__line { color:#64748b; margin-bottom:8px; }
-    .psc--plain .psc__btn { background:none; padding:0; color:#128C7E !important; }
-    .psc--plain .psc__verify { background:#fff; border-color:#e5e7eb; color:#0f172a !important; }
+    .psc--plain .psc__line { font-size:.86rem; line-height:1.45; margin:0 0 8px; }
+    .psc--plain .psc__btn, .psc--plain .psc__card:hover .psc__btn { justify-content:flex-start; background:none; border-radius:0; padding:0; color:#128C7E; }
+    .psc--plain .psc__btn svg { color:#25D366; }
+    .psc--plain .psc__arrow { display:inline; margin-left:auto; }
+    .psc--plain .psc__verify { gap:10px; margin-top:12px; padding:11px 14px; border-radius:12px; background:#fff; border-color:#e5e7eb; color:#0f172a !important; }
     .psc--plain .psc__verify:hover { border-color:#FF5C00; }
+    .psc--plain .psc__vicon { width:32px; height:32px; border-radius:9px; background:#FF5C00; color:#fff; }
+    .psc--plain .psc__vtext { font-size:.86rem; }
+    .psc--plain .psc__vtext strong { color:#c2410c; }
+    .psc--plain .psc__vgo { color:#FF5C00; }
 </style>
 @endonce
