@@ -184,11 +184,6 @@
                         · {{ $article->created_at->format('M j, Y') }}
                     </span>
 
-                    @if($article->source_name)
-                        <span style="font-size:.75rem; color:#9ca3af;">
-                            · Source: {{ $article->source_name }}
-                        </span>
-                    @endif
                 </div>
 
                 {{-- H1 --}}
