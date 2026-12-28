@@ -134,10 +134,6 @@
 
         /* page bottom padding behind sticky bar */
         .show-page { padding-bottom: 80px; }
-            .sticky-sidebar {
-            position: sticky;
-            z-index: 40;
-        }
     </style>
 @endsection
 
@@ -296,12 +292,9 @@
 
             {{-- ── SIDEBAR ──────────────────────────────── --}}
             <aside>
-                <div class="sticky-sidebar">
-                    @include('components.inquiry-form')
-                </div>
                 {{-- Related Articles --}}
                 @if($related->count() > 0)
-                    <div style="margin-top:20px; background:#fff; border:1px solid #e5e7eb; border-radius:16px; padding:20px;">
+                    <div style="background:#fff; border:1px solid #e5e7eb; border-radius:16px; padding:20px;">
                         <h4 style="font-size:.85rem; font-weight:700; color:#111827; margin-bottom:16px;">
                             Related Articles
                         </h4>
@@ -331,20 +324,5 @@
 
 {{-- ══ MOBILE BUY / SELL BAR ════════════════════════════ --}}
 @include('components.mobile-cta-bar', ['ctaSlug' => $article->slug ?? null])
-
-@push('scripts')
-<script>
-    const stickySidebar = document.querySelector('.sticky-sidebar');
-    if (stickySidebar) {
-        const header = document.querySelector('.sticky-header');
-        const headerHeight = header ? header.offsetHeight : 0;
-        stickySidebar.style.top = (headerHeight + 85) + 'px';
-        window.addEventListener('resize', function() {
-            const newHeaderHeight = header ? header.offsetHeight : 0;
-            stickySidebar.style.top = (newHeaderHeight + 85) + 'px';
-        });
-    }
-</script>
-@endpush
 
 @endsection
