@@ -14,13 +14,20 @@ class BlogController extends Controller
         $search   = $request->input('search');
         $category = $request->input('category');
 
-        // Fixed category list — keys match exact DB values
+        // Buttons on /blog: category value in the URL => label (30 Dec 2026)
         $allTags = [
-            'Property Law'     => 'Property Law',
-            'Legal Advice'     => 'Legal Advice',
-            'LDA Scheme Guide' => 'LDA Scheme Guide',
-            'Buying Tips'      => 'Buying Tips',
-            'Selling Tips'     => 'Selling Tips',
+            'LDA Scheme Guide' => 'LDA & Awas Vikas Schemes',
+            'Buying Tips'      => 'Buying Guides',
+            'Legal Advice'     => 'Legal & Documents',
+            'Selling Tips'     => 'Selling',
+        ];
+        // Each button also covers the smaller tags, so every article is under one button.
+        // Any other ?category= value (old links) still filters by that single tag.
+        $tagGroups = [
+            'LDA Scheme Guide' => ['LDA Scheme Guide', 'LDA Schemes', 'Awas Vikas', ''],
+            'Buying Tips'      => ['Buying Tips', 'Locality Guide', 'Lucknow Guides'],
+            'Legal Advice'     => ['Legal Advice', 'Legal Guide', 'Property Law', 'Property Verification'],
+            'Selling Tips'     => ['Selling Tips', 'Seller Guide'],
         ];
 
         // /blog lists English articles only (user, 17 Nov 2026). Hindi posts stay live at their own URLs.
@@ -34,8 +41,12 @@ class BlogController extends Controller
                       ->orWhere('meta_keywords', 'like', "%{$search}%");
                 });
             })
-            ->when($category, function ($query, $category) {
-                $query->where('tag', $category);
+            ->when($category, function ($query, $category) use ($tagGroups) {
+                $tags = $tagGroups[$category] ?? [$category];
+                $query->where(function ($q) use ($tags) {
+                    $q->whereIn('tag', $tags);
+                    if (in_array('', $tags, true)) $q->orWhereNull('tag');
+                });
             })
             ->paginate(20)
             ->withQueryString();

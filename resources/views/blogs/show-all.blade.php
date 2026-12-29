@@ -1,10 +1,41 @@
 @extends('layouts.user-app')
 @php
     $catLabel = $category ? ucwords(str_replace('-', ' ', $category)) : null;
+    $pageNo   = $blog->currentPage();
+    $pageSfx  = $pageNo > 1 ? ' (Page '.$pageNo.')' : '';
+    // Every list page is its own canonical; search results point to /blog
+    $listUrl  = $category ? route('blog.index', ['category' => $category]) : url('/blog');
+    $canonUrl = request('search') ? url('/blog')
+        : ($pageNo > 1 ? $listUrl.($category ? '&' : '?').'page='.$pageNo : $listUrl);
+    $crumbs = [
+        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => url('/')],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Blog', 'item' => url('/blog')],
+    ];
+    if ($catLabel) $crumbs[] = ['@type' => 'ListItem', 'position' => 3, 'name' => $catLabel, 'item' => $listUrl];
+    $items = [];
+    foreach ($blog as $i => $post) {
+        $items[] = ['@type' => 'ListItem', 'position' => $blog->firstItem() + $i,
+            'url' => url('/blog/'.$post->slug), 'name' => html_entity_decode($post->title, ENT_QUOTES, 'UTF-8')];
+    }
+    $collection = [
+        '@context' => 'https://schema.org', '@type' => 'CollectionPage',
+        'name' => $catLabel ? $catLabel.' Articles — DSD Properties Blog' : 'Real Estate Blog — DSD Properties',
+        'description' => 'Guides on Lucknow real estate: government schemes, plots, flats, legal documents and selling.',
+        'url' => $canonUrl, 'inLanguage' => 'en-IN',
+        'publisher' => ['@type' => 'Organization', 'name' => 'DSD Properties', 'url' => url('/'),
+            'logo' => ['@type' => 'ImageObject', 'url' => asset('images/logo.webp')]],
+        'mainEntity' => ['@type' => 'ItemList', 'itemListElement' => $items],
+    ];
+    $crumbLd = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $crumbs];
+    $ldFlags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP;
 @endphp
+@section('canonical', $canonUrl)
+@if($blog->count() && $blog->first()->featured_image)
+@section('og_image', $blog->first()->featured_image)
+@endif
 @section('title', $catLabel
-    ? $catLabel . ' Articles | DSD Properties Blog — Lucknow Real Estate'
-    : 'Real Estate Blog — Lucknow Property Insights | DSD Properties')
+    ? $catLabel . ' Articles' . $pageSfx . ' | DSD Properties Blog — Lucknow Real Estate'
+    : 'Real Estate Blog — Lucknow Property Insights' . $pageSfx . ' | DSD Properties')
 @section('meta_description', $catLabel
     ? 'Browse ' . $catLabel . ' articles on Lucknow real estate — expert tips, investment guides, property market insights by DSD Properties.'
     : 'Expert articles on Lucknow real estate — buying tips, investment guides, RERA regulations, market trends and property insights by DSD Properties.')
@@ -13,71 +44,8 @@
     : 'lucknow real estate blog, property tips lucknow, real estate investment lucknow, RERA lucknow, property market insights')
 
 @push('head')
-{{-- Canonical for category/search pages --}}
-@if($category || request('search'))
-<link rel="canonical" href="{{ url('/blog') . ($category ? '?category='.urlencode($category) : '') }}">
-@endif
-
-{{-- OG image: use first post's image if available --}}
-@if($blog->count() && $blog->first()->featured_image)
-<meta property="og:image" content="{{ $blog->first()->featured_image }}" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-@endif
-<meta property="og:type" content="website" />
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "{{ $catLabel ? $catLabel.' Articles — DSD Properties Blog' : 'Real Estate Blog — DSD Properties' }}",
-  "description": "Expert articles on Lucknow real estate — buying tips, investment guides, RERA regulations, market trends and property insights.",
-  "url": "{{ url('/blog') . ($category ? '?category='.urlencode($category) : '') }}",
-  "inLanguage": "en-IN",
-  "publisher": {
-    "@type": "Organization",
-    "name": "DSD Properties",
-    "url": "{{ url('/') }}",
-    "logo": { "@type": "ImageObject", "url": "{{ asset('images/logo.webp') }}" }
-  },
-  "breadcrumb": {
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ url('/') }}" },
-      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "{{ url('/blog') }}" }
-      @if($catLabel)
-      ,{ "@type": "ListItem", "position": 3, "name": "{{ $catLabel }}", "item": "{{ url('/blog?category='.urlencode($category)) }}" }
-      @endif
-    ]
-  },
-  "mainEntity": {
-    "@type": "ItemList",
-    "itemListElement": [
-      @foreach($blog as $i => $post)
-      {
-        "@type": "ListItem",
-        "position": {{ ($blog->currentPage() - 1) * $blog->perPage() + $i + 1 }},
-        "url": "{{ url('/blog/'.$post->slug) }}",
-        "name": "{{ addslashes($post->title) }}"
-      }{{ !$loop->last ? ',' : '' }}
-      @endforeach
-    ]
-  }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ url('/') }}" },
-    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "{{ url('/blog') }}" }
-    @if($catLabel)
-    ,{ "@type": "ListItem", "position": 3, "name": "{{ $catLabel }}", "item": "{{ url('/blog?category='.urlencode($category)) }}" }
-    @endif
-  ]
-}
-</script>
+<script type="application/ld+json">{!! json_encode($collection, $ldFlags) !!}</script>
+<script type="application/ld+json">{!! json_encode($crumbLd, $ldFlags) !!}</script>
 @endpush
 
 @section('content')
@@ -104,7 +72,7 @@
 .bp-hero {
     position:relative; overflow:hidden;
     background:linear-gradient(135deg,#011f4b 0%,#013870 45%,#005f6b 100%);
-    padding:88px 0 72px;
+    padding:36px 0 0;
 }
 .bp-hero__grid {
     position:absolute; inset:0;
@@ -121,15 +89,6 @@
 
 .bp-hero__inner { position:relative; z-index:2; text-align:center; }
 
-.bp-hero__badge {
-    display:inline-flex; align-items:center; gap:8px;
-    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18);
-    border-radius:99px; padding:6px 16px; margin-bottom:20px;
-    font-size:11px; font-weight:500; color:rgba(255,255,255,.82);
-    backdrop-filter:blur(8px);
-}
-.bp-hero__badge span { width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block; }
-
 .bp-hero__h1 {
     font-size:clamp(2rem,4.5vw,3.2rem); font-weight:800; color:#fff;
     line-height:1.13; margin-bottom:16px; letter-spacing:-.4px;
@@ -138,18 +97,8 @@
 
 .bp-hero__sub {
     font-size:.95rem; color:rgba(255,255,255,.68);
-    line-height:1.8; max-width:520px; margin:0 auto 32px;
+    line-height:1.8; max-width:520px; margin:0 auto 20px;
 }
-
-/* stats strip */
-.bp-hero__stats {
-    display:flex; justify-content:center; gap:40px; flex-wrap:wrap;
-    margin-top:36px; padding-top:32px;
-    border-top:1px solid rgba(255,255,255,.1);
-}
-.bp-hero__stat-val { font-size:1.6rem; font-weight:800; color:#fff; line-height:1; }
-.bp-hero__stat-val em { font-style:normal; color:#FF5C00; }
-.bp-hero__stat-lbl { font-size:.72rem; color:rgba(255,255,255,.5); margin-top:4px; text-transform:uppercase; letter-spacing:1px; }
 
 /* ── SECTION LABELS ── */
 .bp-slabel { font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--b-teal);margin-bottom:10px; }
@@ -157,35 +106,7 @@
 .bp-ssub   { font-size:.88rem;color:var(--b-t2);max-width:520px;margin:0 auto 48px;line-height:1.75; }
 
 
-/* ── FEATURED CARD ── */
-.bp-featured {
-    background:var(--b-card); border:1px solid var(--b-border);
-    border-radius:20px; overflow:hidden;
-    box-shadow:0 8px 40px rgba(0,0,0,.07);
-    display:grid; grid-template-columns:1fr 1fr; max-width:960px; margin:0 auto;
-}
-@media(max-width:700px){ .bp-featured{grid-template-columns:1fr} }
-.bp-featured__img { position:relative; min-height:260px; overflow:hidden; }
-.bp-featured__img img { width:100%; height:100%; object-fit:cover; object-position:top left; display:block; transition:transform .5s; }
-.bp-featured:hover .bp-featured__img img { transform:scale(1.04); }
-.bp-featured__tag {
-    position:absolute; top:16px; left:16px;
-    background:var(--b-orange); color:#fff;
-    padding:4px 12px; border-radius:99px; font-size:.72rem; font-weight:700;
-}
-.bp-featured__new {
-    position:absolute; top:16px; right:16px;
-    background:rgba(1,31,75,.85); color:#fff;
-    padding:4px 12px; border-radius:99px; font-size:.72rem; font-weight:700;
-}
-.bp-featured__body { padding:36px 32px; display:flex; flex-direction:column; justify-content:center; }
-@media(max-width:700px){ .bp-featured__body{padding:24px} }
-.bp-featured__label { font-size:.7rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--b-teal); margin-bottom:12px; }
-.bp-featured__title { font-size:1.35rem; font-weight:800; color:var(--b-t1); line-height:1.3; margin-bottom:14px; }
-.bp-featured__desc  { font-size:.86rem; color:var(--b-t2); line-height:1.72; margin-bottom:24px; flex-grow:1; }
-.bp-featured__meta  { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
-.bp-featured__author{ font-size:.8rem; color:var(--b-t3); }
-.bp-featured__author strong { display:block; color:var(--b-t1); font-weight:600; font-size:.84rem; }
+/* ── BUTTON ── */
 .bp-btn {
     display:inline-flex; align-items:center; gap:8px;
     font-family:'Poppins',sans-serif; font-weight:600; border-radius:10px;
@@ -217,7 +138,7 @@
 .bp-card:hover::before { height:100%; }
 .bp-card:hover { transform:translateY(-5px); box-shadow:0 16px 44px rgba(0,0,0,.09); border-color:rgba(0,128,128,.22); }
 
-.bp-card__img { position:relative; height:210px; overflow:hidden; }
+.bp-card__img { position:relative; aspect-ratio:1200/630; overflow:hidden; }
 .bp-card__img img { width:100%; height:100%; object-fit:cover; object-position:top left; transition:transform .5s; }
 .bp-card:hover .bp-card__img img { transform:scale(1.05); }
 .bp-card__tag {
@@ -271,7 +192,7 @@
 .bp-pagination { display:flex; justify-content:center; margin-top:48px; }
 
 /* ── WAVE ── */
-.bp-wave { line-height:0; }
+.bp-wave { line-height:0; position:relative; z-index:2; margin-bottom:-2px; }
 .bp-wave svg { display:block; width:100%; }
 </style>
 
@@ -284,15 +205,11 @@
     <div class="bp-orb bp-orb--b"></div>
 
     <div class="bp-c bp-hero__inner">
-        <div class="bp-hero__badge">
-            <span></span> Updated Weekly — Lucknow Real Estate Insights
-        </div>
-
         <h1 class="bp-hero__h1">
             Lucknow <em>Real Estate</em> Blog
         </h1>
         <p class="bp-hero__sub">
-            Expert articles on buying, investing &amp; understanding the Lucknow property market — written by local consultants, backed by data.
+            Guides on Lucknow schemes, plots, flats and property documents, written by the DSD Properties team.
         </p>
 
         {{-- Search --}}
@@ -336,100 +253,40 @@
                       {{ !$category ? 'background:#fff;color:#011f4b;' : 'background:rgba(255,255,255,.15);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.3);' }}">
                 All Posts
             </a>
-            @foreach($allTags as $tag)
+            @foreach($allTags as $tag => $label)
             <a href="{{ route('blog.index', ['category' => $tag]) }}"
                style="display:inline-block;padding:6px 18px;border-radius:99px;font-size:.78rem;font-weight:600;font-family:'Poppins',sans-serif;text-decoration:none;transition:all .2s;
                       {{ $category === $tag ? 'background:#FF5C00;color:#fff;border:1px solid #FF5C00;' : 'background:rgba(255,255,255,.15);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.3);' }}">
-                {{ ucwords(str_replace('-', ' ', $tag)) }}
+                {{ $label }}
             </a>
             @endforeach
         </div>
         @endif
 
-        {{-- Stats --}}
-        <div class="bp-hero__stats">
-            <div>
-                <div class="bp-hero__stat-val">100<em>+</em></div>
-                <div class="bp-hero__stat-lbl">Articles</div>
-            </div>
-            <div>
-                <div class="bp-hero__stat-val">8<em>+</em></div>
-                <div class="bp-hero__stat-lbl">Topics</div>
-            </div>
-            <div>
-                <div class="bp-hero__stat-val">10<em>+</em></div>
-                <div class="bp-hero__stat-lbl">Expert Authors</div>
-            </div>
-            <div>
-                <div class="bp-hero__stat-val">100<em>%</em></div>
-                <div class="bp-hero__stat-lbl">Free to Read</div>
-            </div>
-        </div>
     </div>
 
     <div class="bp-wave">
         <svg viewBox="0 0 1440 56" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-            <path d="M0 56L1440 56L1440 28C1200 0 960 0 720 28C480 56 240 56 0 28L0 56Z" fill="var(--bg-primary,#fff)"/>
+            <path d="M0 56L1440 56L1440 28C1200 0 960 0 720 28C480 56 240 56 0 28L0 56Z" fill="var(--color-light-teal,#e0f2f1)"/>
         </svg>
     </div>
 </section>
 
 
 {{-- ════════════════════════════════════════
-     FEATURED POST
-════════════════════════════════════════ --}}
-<section class="bp" style="padding:72px 0 48px;background:var(--bg-primary);">
-    <div class="bp-c">
-        <div class="text-center mb-10 bp-rv" style="--rd:.05s">
-            <p class="bp-slabel">Editor's Pick</p>
-            <h2 class="bp-stitle">Featured Article</h2>
-        </div>
-
-        <div class="bp-featured bp-rv" style="--rd:.15s">
-            <div class="bp-featured__img">
-                <img src="https://dsdproperties.in/public/images/blogs/lucknow-real-estate-2026-2027.png"
-                     alt="Lucknow Real Estate Market 2026-2027">
-                <div class="bp-featured__tag">Market Trends</div>
-                <div class="bp-featured__new">FEATURED</div>
-            </div>
-            <div class="bp-featured__body">
-                <p class="bp-featured__label">In-depth Analysis</p>
-                <h2 class="bp-featured__title">Lucknow Real Estate Market 2026–2027</h2>
-                <p class="bp-featured__desc">
-                    Planning to buy property in Lucknow in 2026? Read the verified price forecast, SCR infrastructure update, top 7 hotspots &amp; investment safety checklist from our expert team.
-                </p>
-                <div class="bp-featured__meta">
-                    <div class="bp-featured__author">
-                        <strong>Anjali Singh</strong>
-                        <span>Mar 4, 2026 &nbsp;·&nbsp; 8 min read</span>
-                    </div>
-                    <a href="{{ url('blog/lucknow-investment-hotspots-2026') }}" class="bp-btn">
-                        Read Article
-                        <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- ════════════════════════════════════════
      BLOG GRID
 ════════════════════════════════════════ --}}
-<section class="bp" style="padding:48px 0 80px;background:var(--color-light-teal,#e0f2f1);">
+<section class="bp" style="padding:32px 0 64px;background:var(--color-light-teal,#e0f2f1);">
     <div class="bp-c">
-        <div class="text-center mb-12 bp-rv" style="--rd:.05s">
+        <div class="text-center" style="margin-bottom:22px;">
             @if(!empty($search))
                 <p class="bp-slabel">Search Results</p>
                 <h2 class="bp-stitle">Results for "{{ $search }}"</h2>
             @elseif($catLabel)
-                <p class="bp-slabel">{{ $catLabel }}</p>
-                <h2 class="bp-stitle">{{ $catLabel }} Articles</h2>
+                <h2 class="bp-stitle">{{ $allTags[$category] ?? $catLabel.' Articles' }}{{ $pageSfx }}</h2>
             @else
-                <p class="bp-slabel">Latest Articles</p>
-                <h2 class="bp-stitle">Fresh from the Desk</h2>
+                <h2 class="bp-stitle">Latest Articles{{ $pageSfx }}</h2>
             @endif
-            <p class="bp-ssub">Explore our most recent insights on the Lucknow property market.</p>
         </div>
 
         <div class="bp-grid">
@@ -449,9 +306,6 @@
                     @endif
                     @if($post->tag)
                     <div class="bp-card__tag">{{ $post->tag }}</div>
-                    @endif
-                    @if($loop->first)
-                    <div class="bp-card__new">NEW</div>
                     @endif
                 </div>
                 <div class="bp-card__body">
@@ -565,7 +419,6 @@
 @media(max-width:580px){
     .bp-pop-grid { grid-template-columns:1fr !important; }
     .bp-popular__img { width:90px !important; height:90px !important; }
-    .bp-hero__stats { gap:24px; }
 }
 </style>
 
