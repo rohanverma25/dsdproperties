@@ -238,6 +238,29 @@
 /* Questions that carry their own .faq-toggle icon (post 138): hide the duplicate icon added above */
 .faq-li-class > .faq-q:has(.faq-toggle)::after { content:none; }
 .faq-li-class > .faq-q:has(.faq-toggle) { padding-right:18px !important; }
+/* FAQs whose question is an <h4> (posts 75, 134, 135, 136): the li is the one card and carries the
+   teal bar; the heading and answer inside drop their own borders, which used to draw a second bar. */
+.blog-content .faq-li-class:has(> h4) {
+    padding:0 !important; margin:0 0 12px !important; background:#fff; list-style:none;
+    border:1px solid #e0e6ed; border-left:4px solid #008080; border-radius:10px;
+    box-shadow:none; overflow:hidden;
+}
+.blog-content .faq-li-class:has(> h4):hover { transform:none; box-shadow:0 3px 10px rgba(0,0,0,.06); }
+.blog-content .faq-li-class > h4 {
+    margin:0; padding:15px 46px 15px 18px; border:0; border-radius:0; background:#f8fafc;
+    font-size:15.5px; line-height:1.5; text-align:left;
+}
+.blog-content .faq-li-class > h4 ~ p,
+.blog-content .faq-li-class > h4 ~ div {
+    margin:0; padding:14px 18px; border:0; border-top:1px solid #e0e6ed; border-radius:0; background:#fff;
+}
+.blog-content .faq-li-class > h4 ~ div { font-size:14.5px; font-weight:400; line-height:1.95; }
+.blog-content .faq-li-class > h4:has(+ div) { position:relative; }
+.blog-content .faq-li-class > h4:has(+ div)::after {
+    content:'+'; position:absolute; right:18px; top:50%; transform:translateY(-50%);
+    font-size:22px; font-weight:400; color:#008080; line-height:1;
+}
+.blog-content .faq-li-class > h4:has(+ div[style*="block"])::after { content:'−'; }
 .faq-li-class > .faq-q + .faq-a { font-size:15px; line-height:1.75; font-weight:400; color:#444; border-top:1px solid #e0e6ed; }
 .content-area .dsd-plot-card .dsd-plot-size,
 .blog-content .dsd-plot-card .dsd-plot-size { color:#fff!important; font-size:20px!important; font-weight:700!important; }
