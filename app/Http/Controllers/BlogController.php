@@ -33,6 +33,7 @@ class BlogController extends Controller
         // /blog lists English articles only (user, 17 Nov 2026). Hindi posts stay live at their own URLs.
         $blog = BlogPost::where('status', 'published')
             ->where('language', 'en')
+            ->when($search, fn ($query) => $query->orderByRaw('LOCATE(?, title) = 0, LOCATE(?, title)', [$search, $search]))
             ->latest('updated_at')
             ->when($search, function ($query, $search) {
                 $query->where(function ($q) use ($search) {

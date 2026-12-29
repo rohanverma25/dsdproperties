@@ -70,7 +70,7 @@
 
 /* ── HERO ── */
 .bp-hero {
-    position:relative; overflow:hidden;
+    position:relative; z-index:5; display:flow-root; overflow:visible; /* the search dropdown hangs below the hero */
     background:linear-gradient(135deg,#011f4b 0%,#013870 45%,#005f6b 100%);
     padding:36px 0 0;
 }
@@ -87,7 +87,8 @@
 .bp-orb--a { width:500px;height:500px;background:rgba(0,128,128,.22);top:-120px;right:-80px;animation:bp-float 9s ease-in-out infinite; }
 .bp-orb--b { width:340px;height:340px;background:rgba(255,92,0,.13);bottom:-60px;left:-60px;animation:bp-float 11s ease-in-out infinite 3s; }
 
-.bp-hero__inner { position:relative; z-index:2; text-align:center; }
+.bp-hero__bg { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.bp-hero__inner { position:relative; z-index:3; text-align:center; }
 
 .bp-hero__h1 {
     font-size:clamp(2rem,4.5vw,3.2rem); font-weight:800; color:#fff;
@@ -200,9 +201,11 @@
      HERO
 ════════════════════════════════════════ --}}
 <section class="bp bp-hero">
-    <div class="bp-hero__grid"></div>
-    <div class="bp-orb bp-orb--a"></div>
-    <div class="bp-orb bp-orb--b"></div>
+    <div class="bp-hero__bg">
+        <div class="bp-hero__grid"></div>
+        <div class="bp-orb bp-orb--a"></div>
+        <div class="bp-orb bp-orb--b"></div>
+    </div>
 
     <div class="bp-c bp-hero__inner">
         <h1 class="bp-hero__h1">
@@ -231,7 +234,7 @@
 
             {{-- Dropdown --}}
             <div id="blog-search-dropdown"
-                 style="position:absolute;left:16px;right:16px;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.18);margin-top:8px;overflow:hidden;z-index:50;display:none;">
+                 style="position:absolute;left:16px;right:16px;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.18);margin-top:8px;max-height:min(62vh,480px);overflow-y:auto;text-align:left;z-index:50;display:none;">
                 <div id="blog-search-results"></div>
                 <div id="blog-search-loading" style="display:none;padding:16px;text-align:center;font-size:14px;color:#6b7280;font-family:'Poppins',sans-serif;">Searching…</div>
                 <div id="blog-search-empty"   style="display:none;padding:16px;text-align:center;font-size:14px;color:#6b7280;font-family:'Poppins',sans-serif;">No results found.</div>

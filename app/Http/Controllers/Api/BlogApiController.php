@@ -87,12 +87,14 @@ class BlogApiController extends Controller
             return response()->json(['results' => []]);
         }
 
-        $results = BlogPost::where(function ($query) use ($q) {
+        // Best title match first (the earlier the words appear in the title, the higher), then newest
+        $results = BlogPost::where('status', 'published')->where(function ($query) use ($q) {
                 $query->where('title', 'like', "%{$q}%")
                       ->orWhere('meta_description', 'like', "%{$q}%")
                       ->orWhere('meta_keywords', 'like', "%{$q}%")
                       ->orWhere('tag', 'like', "%{$q}%");
             })
+            ->orderByRaw('LOCATE(?, title) = 0, LOCATE(?, title)', [$q, $q])
             ->latest('updated_at')
             ->limit(8)
             ->get(['title', 'slug', 'featured_image', 'meta_description']);
