@@ -2734,8 +2734,18 @@ class SeoLandingController extends Controller
             return view('pages.saumitra-vihar-yojna');
         }
 
-        $query   = PropertyListing::published()->with('images');
-        $filters = $config['filters'] ?? [];
+        $listings = static::listingQuery($config['filters'] ?? [])->with('images')->latest()->paginate(12)->withQueryString();
+
+        return view('pages.seo-landing', array_merge($config, [
+            'listings' => $listings,
+            'pageSlug' => $seoPage,
+        ]));
+    }
+
+    /** Published listings matching a landing page's filters. */
+    private static function listingQuery(array $filters)
+    {
+        $query = PropertyListing::published();
 
         if (!empty($filters['type']))        $query->where('property_type',    $filters['type']);
         if (!empty($filters['transaction'])) $query->where('transaction_type', $filters['transaction']);
@@ -2750,11 +2760,21 @@ class SeoLandingController extends Controller
             $query->whereHas('tags', fn($q) => $q->where('slug', $filters['tag']));
         }
 
-        $listings = $query->latest()->paginate(12)->withQueryString();
+        return $query;
+    }
 
-        return view('pages.seo-landing', array_merge($config, [
-            'listings' => $listings,
-            'pageSlug' => $seoPage,
-        ]));
+    /**
+     * Slugs that may be indexed, for sitemap-seo.xml. Same rule as the noindex in
+     * pages/seo-landing.blade.php: a page with no listings is noindex, so it stays out of
+     * the sitemap and comes back by itself once it has one.
+     */
+    public static function indexableSlugs(): array
+    {
+        $has = [];
+        return array_keys(array_filter(static::buildPages(), function ($config, $slug) use (&$has) {
+            if ($slug === 'property-in-saumitra-vihar') return true; // its own page, always indexed
+            $filters = $config['filters'] ?? [];
+            return $has[json_encode($filters)] ??= static::listingQuery($filters)->exists();
+        }, ARRAY_FILTER_USE_BOTH));
     }
 }

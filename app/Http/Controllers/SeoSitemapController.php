@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Cache;
 
 class SeoSitemapController extends Controller
 {
@@ -20,7 +21,8 @@ class SeoSitemapController extends Controller
 
     public function index(): Response
     {
-        $slugs = SeoLandingController::getSlugs();
+        // Only indexable pages: landing pages without listings are noindex
+        $slugs = Cache::remember('sitemap-seo-slugs', 3600, fn () => SeoLandingController::indexableSlugs());
         $today = now()->toAtomString();
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";

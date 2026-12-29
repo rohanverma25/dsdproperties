@@ -244,11 +244,11 @@ Route::view('/lda-lottery-result', 'pages.lda-lottery-result')->name('lda.lotter
 Route::view('/awas-vikas-lottery-result', 'pages.awas-vikas-lottery-result')->name('awas.vikas.lottery.result');
 Route::view('/lucknow-circle-rate', 'pages.lucknow-circle-rate')->name('lucknow.circle.rate');
 Route::view('/research', 'pages.research')->name('research');
-// Every mohalla page (indexed since 26 Oct 2026, listed in the /sitemap.xml index).
+// Indexable mohalla pages only (CircleRates::isIndexed); the rest are noindex and stay out of the sitemap.
 Route::get('/sitemap-circle-rate.xml', function () {
     $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
     foreach (\App\Support\CircleRates::all() as $sro => $l) {
-        foreach ($l['rows'] as $r) $xml .= '  <url><loc>' . e(\App\Support\CircleRates::url($sro, $r)) . "</loc></url>\n";
+        foreach ($l['rows'] as $r) if (\App\Support\CircleRates::isIndexed($sro, $r)) $xml .= '  <url><loc>' . e(\App\Support\CircleRates::url($sro, $r)) . "</loc></url>\n";
     }
     return response($xml . '</urlset>', 200, ['Content-Type' => 'application/xml']);
 })->name('sitemap.circle-rate');
