@@ -197,6 +197,16 @@ table td {
 .dsd-faq-li p strong,.dsd-faq-li p b{display:inline !important;font-size:inherit !important;clear:none !important}
 /* Numbered FAQ list: the cards carry their own number, so hide the browser list marker */
 ol.dsd-faq-ol{list-style:none;padding-left:0}
+/* Same cards as an accordion (.dsd-faq-acc is added by the script, so answers stay visible without JS) */
+.blog-content ol.dsd-faq-ol.dsd-faq-acc > li.dsd-faq-li.dsd-faq-li{padding:0 !important;margin:0 0 12px !important;background:#fff;border:1px solid #e0e6ed;border-left:4px solid #008080;border-radius:10px;box-shadow:none;overflow:hidden}
+.dsd-faq-acc .dsd-faq-li:hover{background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+.dsd-faq-acc .dsd-faq-li::before{content:none}
+.dsd-faq-acc .dsd-faq-li > strong{display:block;position:relative;margin:0 !important;padding:15px 46px 15px 18px;background:#f8fafc;font-size:15.5px;font-weight:600;line-height:1.5;color:#011f4b;text-align:left;cursor:pointer}
+.dsd-faq-acc .dsd-faq-li > strong::before{content:counter(faq-counter) ". "}
+.dsd-faq-acc .dsd-faq-li > strong::after{content:'+';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:400;line-height:1;color:#008080}
+.dsd-faq-acc .dsd-faq-li > strong[aria-expanded="true"]::after{content:'−'}
+.dsd-faq-acc .dsd-faq-li > :not(strong){display:none;margin:0 !important;padding:14px 18px !important;font-size:14.5px;line-height:1.9}
+.dsd-faq-acc .dsd-faq-li > strong[aria-expanded="true"] ~ *{display:block;border-top:1px solid #e0e6ed}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -270,6 +280,27 @@ document.addEventListener('DOMContentLoaded', function () {
             }, true);
         }
     }
+
+    // ── Structure 3: numbered cards, <li class="dsd-faq-li"><strong>Question</strong><p>Answer</p></li> ──
+    document.querySelectorAll('ol.dsd-faq-ol').forEach(function (list) {
+        var qs = list.querySelectorAll('.dsd-faq-li > strong:first-child');
+        if (!qs.length || qs.length !== list.querySelectorAll('.dsd-faq-li').length) return;
+        list.classList.add('dsd-faq-acc');
+        qs.forEach(function (q) {
+            q.setAttribute('role', 'button');
+            q.setAttribute('tabindex', '0');
+            q.setAttribute('aria-expanded', 'false');
+            function toggle() {
+                var open = q.getAttribute('aria-expanded') === 'true';
+                qs.forEach(function (x) { x.setAttribute('aria-expanded', 'false'); });
+                if (!open) q.setAttribute('aria-expanded', 'true');
+            }
+            q.addEventListener('click', toggle);
+            q.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+            });
+        });
+    });
 
     // ── Structure 2: .faq-li-class (li with cursor:pointer) ──
     // Items with a .faq-q question ship their own toggle in the article.
