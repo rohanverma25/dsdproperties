@@ -1,5 +1,5 @@
 @extends('layouts.user-app')
-@section('title', 'LDA Demolition Tracker Lucknow 2026 — Is Your Property Safe?')
+@section('title', 'LDA Demolition Tracker Lucknow 2026-27 — Is Your Property Safe?')
 @section('meta_description', 'Source-linked tracker of LDA demolitions, illegal plotting drives and sealing actions in Lucknow (2024–2026): Kakori, Dubagga, Gosainganj, BKT, Sushant Golf City, Aliganj. Check before you buy.')
 @section('meta_keywords', 'LDA demolition Lucknow, illegal colony demolished Lucknow, LDA bulldozer action Lucknow, LDA encroachment Lucknow, property verification Lucknow, illegal plotting Lucknow, LDA demolition tracker 2026, safe property Lucknow, LDA approved plot Lucknow, bulldozer action Lucknow 2026')
 

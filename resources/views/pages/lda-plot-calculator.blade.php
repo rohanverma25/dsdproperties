@@ -8,7 +8,7 @@
     Saumitra Vihar (UPAVP, not LDA) added 17 Nov 2026 at ₹3,000/sq ft by the user's choice, with LDA payment rules (also the
     user's choice); its note states the official ₹27,000/sq m and that UPAVP terms are unpublished.
 --}}
-@section('title', 'LDA Plot Cost Calculator 2026 — Varun Vihar, Naimish Nagar, Anant Nagar, Wellness City, IT City')
+@section('title', 'LDA Plot Cost Calculator 2026-27 — Varun Vihar, Naimish Nagar, Anant Nagar, Wellness City, IT City')
 @section('meta_description', 'Calculate the full cost of an LDA plot in Lucknow: price by size in sq m, 5% registration deposit, lump-sum discount (6% / 5% / 4%), 36-instalment EMI at 9.7% and 12% freehold charge. Varun Vihar, Naimish Nagar, Anant Nagar, Wellness City, IT City and Saumitra Vihar.')
 @section('meta_keywords', 'LDA plot calculator, LDA plot price calculator, Varun Vihar plot price, Naimish Nagar plot price, LDA registration amount, LDA installment calculator, Anant Nagar plot price, Wellness City plot price, IT City plot price, Saumitra Vihar plot price, LDA plot cost Lucknow 2026')
 

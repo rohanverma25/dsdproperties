@@ -52,7 +52,7 @@
     $css = 'css/lda-lottery.css';
 @endphp
 
-@section('title', 'LDA Lottery Result 2026: Varun Vihar, Naimish Nagar, Anant Nagar, IT City & PMAY (Official PDFs)')
+@section('title', 'LDA Lottery Result 2026-27: Varun Vihar, Naimish Nagar, Anant Nagar, IT City & PMAY (Official PDFs)')
 @section('meta_description', 'All LDA lottery results and eligibility lists in one place: Varun Vihar, Naimish Nagar, Anant Nagar, IT City and Wellness City land pooling, PMAY, Atal Nagar and LDA apartments. Each link opens the official PDF on ldalucknow.in.')
 @section('meta_keywords', 'LDA lottery result, LDA lottery result 2026, Varun Vihar lottery result, Naimish Nagar lottery result, Anant Nagar lottery result, IT City lottery result, LDA eligibility list, PMAY Lucknow lottery result, Atal Nagar lottery result')
 @section('canonical', $pageUrl)

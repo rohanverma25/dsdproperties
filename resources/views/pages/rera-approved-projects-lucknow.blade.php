@@ -9,8 +9,8 @@
        • "lucknow rera approved projects"     — 24 impr
      Target: lift CTR from 2.2% → 5%+ at avg position 6.8.
      ═══════════════════════════════════════════════════════════════ --}}
-@section('title', 'RERA Approved Projects in Lucknow 2026 — Verified UPRERA List | DSD Properties')
-@section('meta_description', 'Verified directory of RERA approved projects in Lucknow 2026 — apartments, plots & commercial. UPRERAPRJ numbers, prices, possession dates. Free verification by DSD.')
+@section('title', 'RERA Approved Projects in Lucknow 2027 — Verified UPRERA List | DSD Properties')
+@section('meta_description', 'Verified directory of RERA approved projects in Lucknow 2027 — apartments, plots & commercial. UPRERAPRJ numbers, prices, possession dates. Free verification by DSD.')
 @section('meta_keywords', 'rera approved projects in lucknow, rera lucknow, rera registered projects in lucknow, lucknow rera approved projects, uprera projects lucknow, rera approved flats lucknow, rera approved plots in lucknow, rera approved builders, up rera lucknow, uprera registered projects, rera verified projects lucknow 2026, rera approved residential projects lucknow, rera approved commercial projects lucknow, rera compliant projects gomti nagar, rera approved projects sultanpur road lucknow')
 
 @push('head')
@@ -22,13 +22,13 @@
 
 {{-- Open Graph (better social CTR) --}}
 <meta property="og:type" content="website" />
-<meta property="og:title" content="RERA Approved Projects in Lucknow 2026 — Verified UPRERA List" />
+<meta property="og:title" content="RERA Approved Projects in Lucknow 2027 — Verified UPRERA List" />
 <meta property="og:description" content="Verified directory of RERA approved projects in Lucknow — UPRERAPRJ numbers, prices, possession dates. Free verification by DSD Properties." />
 <meta property="og:url" content="https://dsdproperties.in/rera-approved-projects-lucknow" />
 <meta property="og:site_name" content="DSD Properties" />
 <meta property="og:locale" content="en_IN" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="RERA Approved Projects in Lucknow 2026 — Verified List" />
+<meta name="twitter:title" content="RERA Approved Projects in Lucknow 2027 — Verified List" />
 <meta name="twitter:description" content="Verified directory of UPRERA registered projects in Lucknow with prices, builder details & possession timelines." />
 
 {{-- ═══════════════════════════════════════════════════════════════
@@ -46,8 +46,8 @@
   "@type": "WebPage",
   "@id": "https://dsdproperties.in/rera-approved-projects-lucknow#webpage",
   "url": "https://dsdproperties.in/rera-approved-projects-lucknow",
-  "name": "RERA Approved Projects in Lucknow 2026 — Verified UPRERA List",
-  "description": "Verified directory of RERA approved projects in Lucknow 2026 with UPRERAPRJ numbers, prices, builder details and possession timelines.",
+  "name": "RERA Approved Projects in Lucknow 2027 — Verified UPRERA List",
+  "description": "Verified directory of RERA approved projects in Lucknow 2027 with UPRERAPRJ numbers, prices, builder details and possession timelines.",
   "inLanguage": "en-IN",
   "isPartOf": { "@type": "WebSite", "url": "https://dsdproperties.in", "name": "DSD Properties" },
   "datePublished": "2026-01-15",
@@ -72,7 +72,7 @@
 {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "name": "RERA Approved Projects in Lucknow 2026",
+  "name": "RERA Approved Projects in Lucknow 2027",
   "description": "Verified UPRERA registered residential, commercial and plotted projects in Lucknow.",
   "numberOfItems": {{ count($projects) }},
   "itemListElement": [
@@ -706,7 +706,7 @@
             </p>
 
             <h1>
-                <i class="fas fa-shield-alt" style="margin-right:.45rem;" aria-hidden="true"></i>RERA Approved Projects in Lucknow 2026 — {{ $totalProjects }} Verified UPRERA List
+                <i class="fas fa-shield-alt" style="margin-right:.45rem;" aria-hidden="true"></i>RERA Approved Projects in Lucknow 2027 — {{ $totalProjects }} Verified UPRERA List
             </h1>
 
             <p class="hero-sub">

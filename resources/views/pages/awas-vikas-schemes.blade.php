@@ -595,7 +595,7 @@
     <div class="av-links-bar">
         <p>
             <strong>Also explore:</strong>
-            <a href="/lda-schemes">LDA Schemes Lucknow 2026</a> &middot;
+            <a href="/lda-schemes">LDA Schemes Lucknow 2026-27</a> &middot;
             <a href="/services/property-advisory-lucknow">Free property advisory</a> &middot;
             <a href="/services/property-verification-lucknow">Property verification</a> &middot;
             <a href="/blog">Property guides &amp; articles</a> &middot;

@@ -38,7 +38,7 @@
     $sampleUrl = 'https://dsdproperties.in/public/downloads/DSD-Property-Verification-Sample-Report-Lucknow.pdf';
 
     $T = $hi ? [
-        'title' => 'स्टांप ड्यूटी कैलकुलेटर लखनऊ 2026: सर्किल रेट के साथ रजिस्ट्री खर्च निकालें',
+        'title' => 'स्टांप ड्यूटी कैलकुलेटर लखनऊ 2027: सर्किल रेट के साथ रजिस्ट्री खर्च निकालें',
         'desc' => 'लखनऊ में रजिस्ट्री का खर्च निकालें: अपना मोहल्ला चुनें, सर्किल रेट से न्यूनतम मूल्य अपने आप आएगा। पुरुष 7%, महिला 6% (₹1 करोड़ तक), रजिस्ट्री शुल्क 1%। IGRSUP से मिलाकर जांचा गया।',
         'h1' => 'स्टांप ड्यूटी और रजिस्ट्री शुल्क कैलकुलेटर — लखनऊ',
         'lead' => 'अपना मोहल्ला चुनें, प्रॉपर्टी का साइज़ डालें। सर्किल रेट (डीएम रेट) से न्यूनतम मूल्य अपने आप निकलेगा, और स्टांप ड्यूटी उसी पर या सौदे की कीमत पर लगेगी, जो ज़्यादा हो।',
@@ -81,7 +81,7 @@
         'verify_p' => 'सर्किल रेट सिर्फ़ न्यूनतम मूल्य बताता है, यह नहीं कि बेचने वाला सच में मालिक है। हम खतौनी, रजिस्ट्री की चेन, भार-मुक्त प्रमाणपत्र, कोर्ट केस और एलडीए/जिला पंचायत की मंज़ूरी जांच कर 48 घंटे में रिपोर्ट देते हैं — ₹5,000।',
         'see' => 'देखें हम क्या जांचते हैं',
     ] : [
-        'title' => 'Stamp Duty Calculator Lucknow 2026: Registry Cost with Mohalla Circle Rate',
+        'title' => 'Stamp Duty Calculator Lucknow 2027: Registry Cost with Mohalla Circle Rate',
         'desc' => 'Work out stamp duty and registry charges in Lucknow. Pick your mohalla and the DM circle-rate value fills in itself. Men 7%, women 6% up to ₹1 crore, registration 1%. Checked against IGRSUP.',
         'h1' => 'Stamp Duty & Registry Calculator — Lucknow',
         'lead' => 'Pick your mohalla and enter the size. The circle-rate (DM rate) minimum value fills in by itself, and stamp duty is charged on that or on your sale price, whichever is higher.',
