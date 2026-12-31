@@ -1,7 +1,7 @@
 @extends('layouts.user-app')
 
-@section('title', 'Awas Vikas Schemes Lucknow 2026 – UP Housing Board Projects | DSD Properties')
-@section('meta_description', 'Browse all UP Awas Vikas Parishad (UPAVP) housing schemes in Lucknow 2026 — plots, flats & townships. Updated prices, possession dates & availability. EWS, LIG, MIG, HIG categories.')
+@section('title', 'Awas Vikas Schemes Lucknow 2026-27 – UP Housing Board Projects | DSD Properties')
+@section('meta_description', 'Browse all UP Awas Vikas Parishad (UPAVP) housing schemes in Lucknow 2026-27 — plots, flats & townships. Updated prices, possession dates & availability. EWS, LIG, MIG, HIG categories.')
 @section('meta_keywords', 'Awas Vikas schemes Lucknow 2026, UP Awas Vikas Parishad, UPAVP Lucknow, government housing scheme Lucknow, Awas Vikas plots Lucknow, Awas Vikas flats Lucknow, EWS LIG MIG HIG Lucknow, UP housing board schemes, affordable housing Lucknow')
 
 @push('head')
@@ -296,7 +296,7 @@
                 <a href="/" style="color:inherit;text-decoration:none;">Home</a> &rsaquo; Awas Vikas Schemes
             </p>
             <h1>
-                <i class="fas fa-building" style="margin-right:.45rem;" aria-hidden="true"></i>Awas Vikas Schemes Lucknow 2026 — All UPAVP Housing &amp; Plot Projects
+                <i class="fas fa-building" style="margin-right:.45rem;" aria-hidden="true"></i>Awas Vikas Schemes Lucknow 2026-27 — All UPAVP Housing &amp; Plot Projects
             </h1>
             <p class="hero-sub">
                 Complete directory of UP Awas Vikas Parishad (UPAVP) housing schemes in Lucknow — EWS, LIG, MIG &amp; HIG plots, flats &amp; townships.

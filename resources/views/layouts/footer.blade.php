@@ -239,7 +239,7 @@
     </div>
 
     <div class="ft-bottom">
-      <p class="ft-copy">&copy; 2026 DSD Properties. All rights reserved. &middot; Lucknow, Uttar Pradesh</p>
+      <p class="ft-copy">&copy; {{ date('Y') }} DSD Properties. All rights reserved. &middot; Lucknow, Uttar Pradesh</p>
 
       <div class="ft-udyam">
         {{-- TODO: replace with official Udyam/MSME logo once file is provided — place at public/images/udyam-logo.png --}}

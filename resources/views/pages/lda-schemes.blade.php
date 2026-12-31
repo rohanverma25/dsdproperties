@@ -6,8 +6,8 @@
      queries), lead with "LDA New Scheme 2026" (1000+ impressions),
      hit "Plots / Flats / Ballot Dates" — the three transactional buckets.
      ═══════════════════════════════════════════════════════════════ --}}
-@section('title', 'LDA Lucknow Complete Guide 2026 — Schemes, Registration & Latest News')
-@section('meta_description', 'LDA new schemes Lucknow 2026: IT City, Wellness City, Anant Nagar, Park View Basant Kunj, Naimish Nagar, Varun Vihar. Live prices ₹2,045–₹5,069/sqft, ballot dates, units available. Updated weekly. Free advisory by DSD Properties.')
+@section('title', 'LDA Lucknow Complete Guide 2026-27 — Schemes, Registration & Latest News')
+@section('meta_description', 'LDA new schemes Lucknow 2026-27: IT City, Wellness City, Anant Nagar, Park View Basant Kunj, Naimish Nagar, Varun Vihar. Live prices ₹2,045–₹5,069/sqft, ballot dates, units available. Updated weekly. Free advisory by DSD Properties.')
 @section('meta_keywords', 'LDA new scheme 2026, LDA plot scheme Lucknow, LDA flats Lucknow, LDA new plot scheme 2026, LDA housing scheme, LDA lottery ballot date 2026, LDA online registration last date, LDA FCFS allotment, Lucknow Development Authority plots, Anant Nagar Yojna, IT City Sultanpur Road, Wellness City Lucknow, Park View Basant Kunj, Naimish Nagar Sitapur Road, Varun Vihar Faizabad Road, Atal Nagar Awasiya Yojana Phase II, LDA PMAY flats EWS LIG, LDA upcoming schemes, government plot scheme Lucknow')
 
 @push('head')
@@ -29,7 +29,7 @@
 {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "name": "LDA New Schemes Lucknow 2026",
+  "name": "LDA New Schemes Lucknow 2026-27",
   "description": "Active and upcoming Lucknow Development Authority housing, plot and township schemes",
   "numberOfItems": {{ count($schemes) }},
   "itemListElement": [
@@ -61,7 +61,7 @@
     },
     {
       "@type": "Question",
-      "name": "When is the next LDA ballot date in 2026?",
+      "name": "When is the next LDA ballot date in 2026-27?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Completed in 2026: Anant Nagar Phase 4 (12 June) and Phase 5 (5–6 October), Wellness City landowner draws (30 June and 17 November), Atal Nagar Phase II (1 July), Lake View Apartments (13 July), Varun Vihar and Naimish Nagar phase 1 (4–6 November, 4,539 plots, 38,457 applicants) and Park View Phase III (17 November). Next: Varun Vihar and Naimish Nagar phase 2 and Anant Nagar phase 6 (2,025 plots in all), whose registration runs from 16 December 2026 to 15 January 2027; the draw date is not yet announced."
@@ -80,7 +80,7 @@
       "name": "What is the last date for LDA online registration in Lucknow?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Last dates vary per scheme and are listed in the table on this page. Varun Vihar phase 2 (1,327 plots), Naimish Nagar phase 2 (193 plots) and Anant Nagar phase 6 (505 plots) are open from 16 December 2026 to 15 January 2027. LDA's Aditi Apartment registration runs till 17 December and Vageshwari Apartment till 26 December 2026. Park View Phase III closed on 7 October 2026. For the latest cutoff, always verify on ldalucknow.in or send us a query through the form on this page."
+        "text": "Last dates vary per scheme and are listed in the table on this page. Varun Vihar phase 2 (1,327 plots), Naimish Nagar phase 2 (193 plots) and Anant Nagar phase 6 (505 plots) are open from 16 December 2026 to 15 January 2027. Registration for LDA's Aditi and Vageshwari apartments has been extended to 25 January 2027. Park View Phase III closed on 7 October 2026. For the latest cutoff, always verify on ldalucknow.in or send us a query through the form on this page."
       }
     },
     {
@@ -726,7 +726,7 @@
             </p>
 
             <h1>
-                <i class="fas fa-city" style="margin-right:.45rem;" aria-hidden="true"></i>LDA New Schemes Lucknow 2026 — Plots, Flats, Ballot Dates &amp; Prices
+                <i class="fas fa-city" style="margin-right:.45rem;" aria-hidden="true"></i>LDA New Schemes Lucknow 2026-27 — Plots, Flats, Ballot Dates &amp; Prices
             </h1>
 
             <p class="hero-sub">
@@ -1139,7 +1139,7 @@
             </td>
             <td>Flats (2BHK)</td>
             <td>~₹35 lakh per flat</td>
-            <td><span class="status-open">Registration till 17 Dec 2026</span></td>
+            <td><span class="status-open">Registration till 25 Jan 2027</span></td>
             <td>Lottery (date TBA)</td>
             <td>Not announced</td>
         </tr>
@@ -1151,7 +1151,7 @@
             </td>
             <td>Flats (2BHK)</td>
             <td>~₹30 lakh per flat</td>
-            <td><span class="status-open">Registration till 26 Dec 2026</span></td>
+            <td><span class="status-open">Registration till 25 Jan 2027</span></td>
             <td>Lottery (date TBA)</td>
             <td>Not announced</td>
         </tr>
@@ -1321,13 +1321,13 @@
             <i class="fas fa-chevron-down faq-icon" aria-hidden="true"></i>
         </button>
         <div class="faq-a" id="faq-a1">
-            You can apply only through the official LDA portal at <a href="https://ldalucknow.in" target="_blank" rel="noopener noreferrer" style="color:#011f4b;font-weight:600;">ldalucknow.in</a> or <a href="https://registration.ldalucknow.in" target="_blank" rel="noopener noreferrer" style="color:#011f4b;font-weight:600;">registration.ldalucknow.in</a>. Open now: <strong>Varun Vihar</strong> phase 2 (1,327 plots), <strong>Naimish Nagar</strong> phase 2 (193 plots) and <strong>Anant Nagar</strong> phase 6 (505 plots), from 16 December 2026 to 15 January 2027, plus the <strong>Aditi</strong> (till 17 December) and <strong>Vageshwari</strong> (till 26 December 2026) apartments. Lake View, Park View and Atal Nagar Phase II have closed registration. Always check the live status on the official portal. DSD Properties can guide you through eligibility and documentation — <a href="/contact-us" style="color:#011f4b;font-weight:600;">contact us for a free consultation</a>.
+            You can apply only through the official LDA portal at <a href="https://ldalucknow.in" target="_blank" rel="noopener noreferrer" style="color:#011f4b;font-weight:600;">ldalucknow.in</a> or <a href="https://registration.ldalucknow.in" target="_blank" rel="noopener noreferrer" style="color:#011f4b;font-weight:600;">registration.ldalucknow.in</a>. Open now: <strong>Varun Vihar</strong> phase 2 (1,327 plots), <strong>Naimish Nagar</strong> phase 2 (193 plots) and <strong>Anant Nagar</strong> phase 6 (505 plots), from 16 December 2026 to 15 January 2027, plus the <strong>Aditi</strong> and <strong>Vageshwari</strong> apartments (extended to 25 January 2027). Lake View, Park View and Atal Nagar Phase II have closed registration. Always check the live status on the official portal. DSD Properties can guide you through eligibility and documentation — <a href="/contact-us" style="color:#011f4b;font-weight:600;">contact us for a free consultation</a>.
         </div>
     </div>
 
     <div class="faq-item">
         <button class="faq-q" aria-expanded="false" aria-controls="faq-a2" onclick="toggleFaq(this)">
-            When is the next LDA ballot date in 2026?
+            When is the next LDA ballot date in 2026-27?
             <i class="fas fa-chevron-down faq-icon" aria-hidden="true"></i>
         </button>
         <div class="faq-a" id="faq-a2">
@@ -1351,7 +1351,7 @@
             <i class="fas fa-chevron-down faq-icon" aria-hidden="true"></i>
         </button>
         <div class="faq-a" id="faq-a4">
-            Last dates vary per scheme and are listed in the <a href="#lda-flats-status" style="color:#011f4b;font-weight:600;">LDA Flats Registration Status table</a> above. Key closures: Lake View Apartments (18 June 2026), Atal Nagar Phase II (17 May 2026), Park View Phase II (30 June 2026), Anant Nagar Phase 5 (9 September 2026). Park View Phase III closed on 7 October 2026. <strong>Varun Vihar</strong> and <strong>Naimish Nagar</strong> phase 1 closed on 27 October 2026. Open now: Varun Vihar and Naimish Nagar phase 2 and <strong>Anant Nagar</strong> phase 6, till <strong>15 January 2027</strong>; Aditi Apartment till 17 December and Vageshwari Apartment till 26 December 2026. Always verify the latest cutoff on <a href="https://ldalucknow.in" target="_blank" rel="noopener noreferrer" style="color:#011f4b;font-weight:600;">ldalucknow.in</a> or <a href="#lda-enquiry" class="js-scheme-query" data-message="Hi, I want the latest registration cutoff for an LDA scheme." style="color:#011f4b;font-weight:600;">send us a query</a>.
+            Last dates vary per scheme and are listed in the <a href="#lda-flats-status" style="color:#011f4b;font-weight:600;">LDA Flats Registration Status table</a> above. Key closures: Lake View Apartments (18 June 2026), Atal Nagar Phase II (17 May 2026), Park View Phase II (30 June 2026), Anant Nagar Phase 5 (9 September 2026). Park View Phase III closed on 7 October 2026. <strong>Varun Vihar</strong> and <strong>Naimish Nagar</strong> phase 1 closed on 27 October 2026. Open now: Varun Vihar and Naimish Nagar phase 2 and <strong>Anant Nagar</strong> phase 6, till <strong>15 January 2027</strong>; Aditi and Vageshwari apartments till <strong>25 January 2027</strong> (extended). Always verify the latest cutoff on <a href="https://ldalucknow.in" target="_blank" rel="noopener noreferrer" style="color:#011f4b;font-weight:600;">ldalucknow.in</a> or <a href="#lda-enquiry" class="js-scheme-query" data-message="Hi, I want the latest registration cutoff for an LDA scheme." style="color:#011f4b;font-weight:600;">send us a query</a>.
         </div>
     </div>
 
