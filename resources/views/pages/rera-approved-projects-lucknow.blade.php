@@ -10,7 +10,7 @@
      Target: lift CTR from 2.2% → 5%+ at avg position 6.8.
      ═══════════════════════════════════════════════════════════════ --}}
 @section('title', 'RERA Approved Projects in Lucknow 2027 — Verified UPRERA List | DSD Properties')
-@section('meta_description', 'Verified directory of RERA approved projects in Lucknow 2027 — apartments, plots & commercial. UPRERAPRJ numbers, prices, possession dates. Free verification by DSD.')
+@section('meta_description', 'Verified directory of RERA approved projects in Lucknow 2027 — apartments, plots & commercial. UPRERAPRJ numbers, prices, possession dates.')
 @section('meta_keywords', 'rera approved projects in lucknow, rera lucknow, rera registered projects in lucknow, lucknow rera approved projects, uprera projects lucknow, rera approved flats lucknow, rera approved plots in lucknow, rera approved builders, up rera lucknow, uprera registered projects, rera verified projects lucknow 2026, rera approved residential projects lucknow, rera approved commercial projects lucknow, rera compliant projects gomti nagar, rera approved projects sultanpur road lucknow')
 
 @push('head')
@@ -23,7 +23,7 @@
 {{-- Open Graph (better social CTR) --}}
 <meta property="og:type" content="website" />
 <meta property="og:title" content="RERA Approved Projects in Lucknow 2027 — Verified UPRERA List" />
-<meta property="og:description" content="Verified directory of RERA approved projects in Lucknow — UPRERAPRJ numbers, prices, possession dates. Free verification by DSD Properties." />
+<meta property="og:description" content="Verified directory of RERA approved projects in Lucknow — UPRERAPRJ numbers, prices, possession dates." />
 <meta property="og:url" content="https://dsdproperties.in/rera-approved-projects-lucknow" />
 <meta property="og:site_name" content="DSD Properties" />
 <meta property="og:locale" content="en_IN" />
@@ -116,7 +116,7 @@
       "name": "How do I check if a project in Lucknow is RERA approved?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Visit the official UP RERA portal at up-rera.in and search by project name, builder name, or RERA registration number. Every RERA registered project in Lucknow will have a unique UPRERAPRJ number. You can also verify any project through DSD Properties — contact us for a free verification check."
+        "text": "Visit the official UP RERA portal at up-rera.in and search by project name, builder name, or RERA registration number. Every RERA registered project in Lucknow will have a unique UPRERAPRJ number."
       }
     },
     {
